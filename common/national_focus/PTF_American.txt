@@ -526,7 +526,36 @@ shared_focus = {
     }
     completion_reward = {
         log = "[GetDateText]: [Root.GetName]: focus PTF_forge_the_chain completion_reward"
-        custom_effect_tooltip = PTF_set_politics_for_asia
+        #custom_effect_tooltip = PTF_set_politics_for_asia
+        effect_tooltip = {
+            every_country = {
+                limit = {
+                    OR = {
+                        tag = JAP
+                        tag = KOR
+                        tag = RAJ
+                        tag = AST
+                        tag = NZL
+                    }
+                }
+                set_politics = {
+                    ruling_party = authoritarian_democrat
+                    elections_allowed = no
+                }
+                capital_scope = {
+                    create_unit = {
+                        division = "division_template = \"usa marrun\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
+                        owner = PTF
+                        count = 3
+                    }
+                }
+                set_temp_variable = {
+                    var = society_development_var_temp
+                    value = 0.15
+                }
+                add_society_development = yes
+            }
+        }
         hidden_effect = {
             JAP = {
                 division_template = {
@@ -608,7 +637,7 @@ shared_focus = {
                 capital_scope = {
                     create_unit = {
                         division = "division_template = \"usa marrun\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
-                        owner = AUS
+                        owner = AST
                         count = 3
                     }
                 }
