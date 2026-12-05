@@ -1,20 +1,19 @@
-    #!gfx:interface\New_left_Collection_of_files\goals\PRC_goals.gfx
-    #!gfx:interface\New_left_Collection_of_files\goals\RD_New_left_goals.gfx
+ #!gfx:interface\New_left_Collection_of_files\goals\PRC_goals.gfx
+ #!gfx:interface\New_left_Collection_of_files\goals\RD_New_left_goals.gfx
 
-    #重建国家计划委员会
-    shared_focus  = {
+    # 重建国计委
+    shared_focus = {
         id = nl_PRC_reconstruct_planning_commission
         icon = GFX_focus_PRC_reconstruct_planning_commission
 	 	allow_branch = {
             has_country_flag = Prc_NewLeft_focus_key
         }
+        cost = 4
+        x = 44
+        y = 1
         available = {
             has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
         }
-
-        cost = 4
-        x = 41
-        y = 1
         completion_reward = {
             country_event = prcs.128
             if = {
@@ -105,8 +104,8 @@
         }
     }
 
-    #科研机构再整合
-    shared_focus  = {
+    # 科研机构再整合
+    shared_focus = {
         id = nl_PRC_integrate_research_institutions
         icon = GFX_focus_PRC_integrate_research_institutions
         cost = 4
@@ -131,7 +130,7 @@
                 add_research_slot = 1
                 nems_level_effect = yes
             }
-            
+
             country_event = {
                 id = prcs.3092
                 days = 1
@@ -140,131 +139,8 @@
         }
     }
 
-    #产学研三结合
-    shared_focus  = {
-        id = nl_PRC_industry_education_research_combination
-        icon = GFX_focus_PRC_industry_education_research_combination
-        cost = 4
-        x = -1
-        y = 1
-        relative_position_id = nl_PRC_integrate_research_institutions
-        available = {
-            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
-        }
-        prerequisite = {
-            focus = nl_PRC_integrate_research_institutions
-        }
-        completion_reward = { 
-            set_temp_variable = {
-                var = nems_jindu_rating_var_temp
-                value = 2
-            }
-            nems_jindu = yes
-            add_tech_bonus = {
-                name = nl_PRC_industry_education_research_combination
-                category = industry
-                uses = 1
-                bonus = 1
-                ahead_reduction = 1
-            }
-            add_tech_bonus = {
-                name = nl_PRC_industry_education_research_combination
-                category = electronics
-                uses = 1
-                bonus = 1
-                ahead_reduction = 1
-            }
-            add_to_variable = {
-                PRC_mic_industrial_capacity_factory_dynamic_var = 0.05
-            }
-            add_to_variable = {
-                PRC_mic_production_factory_max_efficiency_factor_dynamic_var = 0.05
-            }
-            effect_tooltip = {
-                swap_ideas = {
-                    remove_idea = PRC_made_in_china_dummy_idea0
-                    add_idea = PRC_made_in_china_dummy_idea21
-                }
-            }
-            if = {
-                limit = { 
-                    NOT = {
-                        has_completed_focus = PRC_nl_rebuild_proletarian_dictatorship
-                    }
-                }
-                add_days_mission_timeout = {
-                    mission = PRC_damage_from_reactionary_mission
-                    days = 14
-                }
-            }
-        }
-    }
-
-    #整合全国物流链
-    shared_focus  = {
-        id = nl_PRC_integrate_national_logistics_network
-        icon = GFX_focus_PRC_integrate_national_logistics_network
-        cost = 4
-        x = 1
-        y = 1
-        relative_position_id = nl_PRC_industry_education_research_combination
-        available = {
-            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
-        }
-        prerequisite = {
-            focus = nl_PRC_industry_education_research_combination
-        }
-        completion_reward = { 
-            random_owned_state = {
-                limit = {
-                    infrastructure < 5
-                }
-                add_building_construction = {
-                    type = infrastructure
-                    level = 1
-                    instant_build = yes
-                }
-            }
-            random_owned_state = {
-                limit = {
-                    infrastructure < 5
-                }
-                add_building_construction = {
-                    type = infrastructure
-                    level = 1
-                    instant_build = yes
-                }
-            }
-            random_owned_state = {
-                limit = {
-                    infrastructure < 5
-                }
-                add_building_construction = {
-                    type = infrastructure
-                    level = 1
-                    instant_build = yes
-                }
-            }
-            add_to_variable = {
-                PRC_mic_supply_consumption_factor_dynamic_var = -0.1
-            }
-            add_to_variable = {
-                PRC_mic_supply_node_range_dynamic_var = 0.075
-            }
-            add_to_variable = {
-                PRC_mic_production_cost_infrastructure_factor_dynamic_var = -0.075
-            }
-            effect_tooltip = {
-                swap_ideas = {
-                    remove_idea = PRC_made_in_china_dummy_idea0
-                    add_idea = PRC_made_in_china_dummy_idea28
-                }
-            }
-        }
-    }
-
-    # 新三大改造运动
-    shared_focus  = {
+    # 新三大改造
+    shared_focus = {
         id = nl_PRC_new_three_major_transformations
         icon = GFX_focus_PRC_new_three_major_transformations
         cost = 4
@@ -302,19 +178,278 @@
         }
     }
 
-    # 深化乡村振兴
-    shared_focus  = {
-        id = nl_PRC_deepen_rural_revitalization
-        icon = GFX_focus_PRC_deepen_rural_revitalization
+    # 国家财政系统改革
+    shared_focus = {
+        id = nl_PRC_reform_national_finance
+        icon = GFX_focus_PRC_reform_national_finance
+        cost = 4
+        x = 2
+        y = 1
+        relative_position_id = nl_PRC_reconstruct_planning_commission
+        available = {
+            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
+            focus = nl_PRC_reconstruct_planning_commission
+        }
+        completion_reward = { 
+            if = {
+                limit = { 
+                    NOT = {
+                        has_completed_focus = PRC_nl_rebuild_proletarian_dictatorship
+                    }
+                }
+                add_days_mission_timeout = {
+                    mission = PRC_damage_from_reactionary_mission
+                    days = 21
+                }
+            }
+            set_variable = {
+                PRC_financial_inclusiveness_supervision_cost = 100
+            }
+            set_variable = {
+                PRC_investigate_state_owned_enterprises_cost = 75
+            }
+            set_variable = {
+                PRC_breaking_senior_official_corruption_bonds_cost = 75
+            }
+            set_variable = {
+                PRC_dynamic_fiscal_reporting_cost = 125
+            }
+            set_variable = {
+                PRC_unifying_national_fiscal_power_cost = 125
+            }
+            set_variable = {
+                PRC_budget_allocation_and_calculation_cost = 100
+            }
+            set_temp_variable = {
+                var = society_development_var_temp
+                value = -0.15
+            }
+            set_temp_variable = {
+                var = poverty_development_var_temp
+                value = 0.15
+            }
+            add_society_development = yes
+            add_poverty_development = yes
+            add_to_variable = {
+                PRC_mic_consumer_goods_factor_dynamic_var = 0.1
+            }
+            add_to_variable = {
+                PRC_mic_expense_growth_factor_dynamic_var = 0.05
+            }
+            add_to_variable = {
+                PRC_mic_inflation_monthly_dynamic_var = 0.001
+            }
+            effect_tooltip = {
+                swap_ideas = {
+                    remove_idea = PRC_made_in_china_dummy_idea0
+                    add_idea = PRC_made_in_china_dummy_idea23
+                }
+            }
+
+            custom_effect_tooltip = nl_PRC_reform_national_finance_tt
+        }
+    }
+
+    # 曙光计划
+    shared_focus = {
+        id = PRC_nl_dawn_project
+        icon = GFX_focus_PRC_touching_the_dawn
+        cost = 2
+        x = -3
+        y = 2
+        relative_position_id = nl_PRC_reconstruct_planning_commission
+        available = {
+            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
+            focus = nl_PRC_integrate_research_institutions
+        }
+        completion_reward = {
+            custom_effect_tooltip = PRC_nl_dawn_project_tt
+            add_political_power = 200
+            add_dynamic_modifier = {
+                modifier = PRC_research_dynamic
+            }
+            # unlock_decision_tooltip = PRC_project_the_long_march_phase_2
+            custom_effect_tooltip = generic_skip_one_line_tt
+            custom_effect_tooltip = PRC_nl_dawn_project_tt2
+        }
+    }
+
+    # 暂行“四马分肥条例”
+    shared_focus = {
+        id = nl_PRC_provisional_four_horse_profit_sharing
+        icon = GFX_focus_PRC_provisional_four_horse_profit_sharing
         cost = 4
         x = -1
-        y = 1
-        relative_position_id = nl_PRC_new_three_major_transformations
+        y = 2
+        relative_position_id = nl_PRC_reconstruct_planning_commission
+        available = {
+            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
+            focus = nl_PRC_integrate_research_institutions
+        }
         prerequisite = {
             focus = nl_PRC_new_three_major_transformations
         }
+        mutually_exclusive = {
+            focus = nl_PRC_modern_tax_system
+        }
+        completion_reward = {
+            set_country_flag = nl_PRC_provisional_four_horse_profit_sharing_flag
+            # TODO: 待补充国策效果
+        }
+    }
+
+    # 现代化税制体系
+    shared_focus = {
+        id = nl_PRC_modern_tax_system
+        icon = GFX_focus_PRC_modern_tax_system
+        cost = 4
+        x = 1
+        y = 2
+        relative_position_id = nl_PRC_reconstruct_planning_commission
         available = {
             has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
+            focus = nl_PRC_new_three_major_transformations
+        }
+        prerequisite = {
+            focus = nl_PRC_reform_national_finance
+        }
+        mutually_exclusive = {
+            focus = nl_PRC_provisional_four_horse_profit_sharing
+        }
+        completion_reward = {
+            if = {
+                limit = {
+                    has_active_mission = PRC_damage_from_reactionary_mission 
+                }
+                add_days_mission_timeout = {
+                    mission = PRC_damage_from_reactionary_mission
+                    days = 14
+                }
+                effect_tooltip = {
+                    swap_ideas = {
+                        remove_idea = PRC_made_in_china_dummy_idea0
+                        add_idea = PRC_made_in_china_dummy_idea65
+                    }
+                }
+                add_to_variable = {
+                    PRC_mic_political_power_gain_dynamic_var = -0.25
+                }
+                add_to_variable = {
+                    PRC_mic_tax_business_rate_factor_dynamic_var = 0.1
+                }
+                add_to_variable = {
+                    PRC_mic_tax_personal_rate_factor_dynamic_var = 0.1
+                }
+                add_to_variable = {
+                    PRC_mic_production_factory_max_efficiency_factor_dynamic_var = -0.05
+                }
+            }
+            else = {
+                effect_tooltip = {
+                    swap_ideas = {
+                        remove_idea = PRC_made_in_china_dummy_idea0
+                        add_idea = PRC_made_in_china_dummy_idea66
+                    }
+                }
+                add_to_variable = {
+                    PRC_mic_political_power_gain_dynamic_var = -0.3
+                }
+                add_to_variable = {
+                    PRC_mic_tax_business_rate_factor_dynamic_var = 0.25
+                }
+                add_to_variable = {
+                    PRC_mic_dtg_threshold_dynamic_var = 0.2
+                }
+                add_to_variable = {
+                    PRC_mic_production_factory_max_efficiency_factor_dynamic_var = -0.075
+                }
+                add_to_variable = {
+                    PRC_mic_production_factory_start_efficiency_factor_dynamic_var = 0.05
+                }
+            }
+        }
+    }
+
+    # 社会保障普惠化
+    shared_focus = {
+        id = nl_PRC_universal_social_security
+        icon = GFX_focus_PRC_universal_social_security
+        cost = 4
+        x = 3
+        y = 2
+        relative_position_id = nl_PRC_reconstruct_planning_commission
+        available = {
+            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
+            focus = nl_PRC_reform_national_finance
+        }
+        completion_reward = { 
+            if = {
+                limit = { 
+                    has_idea = higher_welfare
+                }
+                add_political_power = 100
+            }
+            else = {
+                increase_welfare = yes
+            }
+            add_to_variable = {
+                PRC_mic_stability_weekly_dynamic_var = 0.001
+            }
+            add_to_variable = {
+                PRC_mic_expense_growth_factor_dynamic_var = 0.1
+            }
+            add_to_variable = {
+                PRC_mic_experience_loss_factor_dynamic_var = -0.05
+            }
+            add_to_variable = {
+                PRC_mic_personal_expense_factor_dynamic_var = 0.1
+            }
+            effect_tooltip = {
+                swap_ideas = {
+                    remove_idea = PRC_made_in_china_dummy_idea0
+                    add_idea = PRC_made_in_china_dummy_idea24
+                }
+            }
+            # if = {
+            #     limit = { 
+            #         NOT = {
+            #             has_completed_focus = PRC_nl_rebuild_proletarian_dictatorship
+            #         }
+            #     }
+            #     add_days_mission_timeout = {
+            #         mission = PRC_damage_from_reactionary_mission
+            #         days = 14
+            #     }
+            # }
+        }
+    }
+
+    # 深化“乡村振兴”战略
+    shared_focus = {
+        id = nl_PRC_deepen_rural_revitalization
+        icon = GFX_focus_PRC_deepen_rural_revitalization
+        cost = 4
+        x = -2
+        y = 3
+        relative_position_id = nl_PRC_reconstruct_planning_commission
+        available = {
+            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
+            focus = PRC_nl_dawn_project
+            focus = nl_PRC_provisional_four_horse_profit_sharing
+            focus = nl_PRC_modern_tax_system
+            focus = nl_PRC_universal_social_security
         }
         completion_reward = { 
             add_political_power = 25
@@ -388,314 +523,22 @@
         }
     }
 
-    # 国家财政改革
-    shared_focus  = {
-        id = nl_PRC_reform_national_finance
-        icon = GFX_focus_PRC_reform_national_finance
-        cost = 4
-        x = 2
-        y = 1
-        relative_position_id = nl_PRC_reconstruct_planning_commission
-        prerequisite = {
-            focus = nl_PRC_reconstruct_planning_commission
-        }
-        available = {
-            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
-        }
-        completion_reward = { 
-            if = {
-                limit = { 
-                    NOT = {
-                        has_completed_focus = PRC_nl_rebuild_proletarian_dictatorship
-                    }
-                }
-                add_days_mission_timeout = {
-                    mission = PRC_damage_from_reactionary_mission
-                    days = 21
-                }
-            }
-            set_variable = {
-                PRC_financial_inclusiveness_supervision_cost = 100
-            }
-            set_variable = {
-                PRC_investigate_state_owned_enterprises_cost = 75
-            }
-            set_variable = {
-                PRC_breaking_senior_official_corruption_bonds_cost = 75
-            }
-            set_variable = {
-                PRC_dynamic_fiscal_reporting_cost = 125
-            }
-            set_variable = {
-                PRC_unifying_national_fiscal_power_cost = 125
-            }
-            set_variable = {
-                PRC_budget_allocation_and_calculation_cost = 100
-            }
-            set_temp_variable = {
-                var = society_development_var_temp
-                value = -0.15
-            }
-            set_temp_variable = {
-                var = poverty_development_var_temp
-                value = 0.15
-            }
-            add_society_development = yes
-            add_poverty_development = yes
-            add_to_variable = {
-                PRC_mic_consumer_goods_factor_dynamic_var = 0.1
-            }
-            add_to_variable = {
-                PRC_mic_expense_growth_factor_dynamic_var = 0.05
-            }
-            add_to_variable = {
-                PRC_mic_inflation_monthly_dynamic_var = 0.001
-            }
-            effect_tooltip = {
-                swap_ideas = {
-                    remove_idea = PRC_made_in_china_dummy_idea0
-                    add_idea = PRC_made_in_china_dummy_idea23
-                }
-            }
-
-            custom_effect_tooltip = nl_PRC_reform_national_finance_tt
-        }
-    }
-
-    #社会保障普惠化
-    shared_focus  = {
-        id = nl_PRC_universal_social_security
-        icon = GFX_focus_PRC_universal_social_security
-        cost = 4
-        x = -1
-        y = 1
-        relative_position_id = nl_PRC_reform_national_finance
-        prerequisite = {
-            focus = nl_PRC_reform_national_finance
-        }
-        available = {
-            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
-        }
-        completion_reward = { 
-            if = {
-                limit = { 
-                    has_idea = higher_welfare
-                }
-                add_political_power = 100
-            }
-            else = {
-                increase_welfare = yes
-            }
-            add_to_variable = {
-                PRC_mic_stability_weekly_dynamic_var = 0.001
-            }
-            add_to_variable = {
-                PRC_mic_expense_growth_factor_dynamic_var = 0.1
-            }
-            add_to_variable = {
-                PRC_mic_experience_loss_dynamic_var = -0.05
-            }
-            add_to_variable = {
-                PRC_mic_personal_expense_factor_dynamic_var = 0.1
-            }
-            effect_tooltip = {
-                swap_ideas = {
-                    remove_idea = PRC_made_in_china_dummy_idea0
-                    add_idea = PRC_made_in_china_dummy_idea24
-                }
-            }
-            # if = {
-            #     limit = { 
-            #         NOT = {
-            #             has_completed_focus = PRC_nl_rebuild_proletarian_dictatorship
-            #         }
-            #     }
-            #     add_days_mission_timeout = {
-            #         mission = PRC_damage_from_reactionary_mission
-            #         days = 14
-            #     }
-            # }
-        }
-    }
-
-    # 城乡一体化建设新方法
-    shared_focus  = {
-        id = nl_PRC_urban_rural_integration_new_methods
-        icon = GFX_focus_PRC_urban_rural_integration_new_methods
-        cost = 4
-        x = 0
-        y = 2
-        relative_position_id = nl_PRC_new_three_major_transformations
-        prerequisite = {
-            focus = nl_PRC_deepen_rural_revitalization
-        }
-        prerequisite = {
-            focus = nl_PRC_universal_social_security
-        }
-        available = {
-            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
-        }
-        completion_reward = { 
-            set_temp_variable = {
-                var = industrial_development_var_temp
-                value = 0.1
-            }
-            add_industrial_development = yes
-            random_owned_controlled_state = {
-                limit = {
-                    has_state_category = rural
-                }
-                add_extra_state_shared_building_slots = 1
-                add_building_construction = {
-                    type = industrial_complex
-                    level = 1
-                    instant_build = yes
-                }
-            }
-            random_owned_controlled_state = {
-                limit = {
-                    has_state_category = rural
-                }
-                add_extra_state_shared_building_slots = 1
-                add_building_construction = {
-                    type = industrial_complex
-                    level = 1
-                    instant_build = yes
-                }
-            }
-            random_owned_controlled_state = {
-                limit = {
-                    has_state_category = rural
-                }
-                add_extra_state_shared_building_slots = 1
-                add_building_construction = {
-                    type = industrial_complex
-                    level = 1
-                    instant_build = yes
-                }
-            }
-            add_to_variable = {
-                PRC_mic_production_speed_industrial_complex_factor_dynamic_var = 0.1
-            }
-            add_to_variable = {
-                PRC_mic_industrial_capacity_factory_dynamic_var = 0.075
-            }
-            add_to_variable = {
-                PRC_mic_personal_value_factor_dynamic_var = 0.075
-            }
-            add_to_variable = {
-                PRC_mic_society_development_monthly_dynamic_var = 0.005
-            }
-            effect_tooltip = {
-                swap_ideas = {
-                    remove_idea = PRC_made_in_china_dummy_idea0
-                    add_idea = PRC_made_in_china_dummy_idea25
-                }
-            }
-            if = {
-                limit = { 
-                    NOT = {
-                        has_completed_focus = PRC_nl_rebuild_proletarian_dictatorship
-                    }
-                }
-                add_days_mission_timeout = {
-                    mission = PRC_damage_from_reactionary_mission
-                    days = 14
-                }
-            }
-            country_event = {
-                id = prcs.3198
-                days = 1
-                random_hours = 15
-            }
-        }
-    }
-
-    # 全国社会服务一体化
-    shared_focus  = {
-        id = nl_PRC_national_social_service_integration
-        icon = GFX_focus_PRC_national_social_service_integration
-        cost = 4
-        x = 1
-        y = 1
-        relative_position_id = nl_PRC_reform_national_finance
-        prerequisite = {
-            focus = nl_PRC_reform_national_finance
-        }
-        available = {
-            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
-        }
-        completion_reward = { 
-            add_political_power = 100
-            random_owned_controlled_state = {
-                limit = {
-                    has_state_category = rural
-                }
-                add_extra_state_shared_building_slots = 2
-                increase_state_category = yes
-            }
-            random_owned_controlled_state = {
-                limit = {
-                    has_state_category = rural
-                }
-                add_extra_state_shared_building_slots = 2
-                increase_state_category = yes
-            }
-            random_owned_controlled_state = {
-                limit = {
-                    has_state_category = rural
-                }
-                add_extra_state_shared_building_slots = 2
-                increase_state_category = yes
-            }
-            add_to_variable = {
-                PRC_mic_political_power_gain_dynamic_var = -0.1
-            }
-            add_to_variable = {
-                PRC_mic_stability_factor_dynamic_var = 0.04
-            }
-            add_to_variable = {
-                PRC_mic_line_change_production_efficiency_factor_dynamic_var = 0.075
-            }
-            add_to_variable = {
-                PRC_mic_production_factory_efficiency_gain_factor_dynamic_var = 0.075
-            }
-            effect_tooltip = {
-                swap_ideas = {
-                    remove_idea = PRC_made_in_china_dummy_idea0
-                    add_idea = PRC_made_in_china_dummy_idea26
-                }
-            }
-            # if = {
-            #     limit = { 
-            #         NOT = {
-            #             has_completed_focus = PRC_nl_rebuild_proletarian_dictatorship
-            #         }
-            #     }
-            #     add_days_mission_timeout = {
-            #         mission = PRC_damage_from_reactionary_mission
-            #         days = 14
-            #     }
-            # }
-        }
-    }
-
-    # 现代化社会服务体系
-    shared_focus  = {
+    # 现代化公共服务系统
+    shared_focus = {
         id = nl_PRC_modern_social_service_system
         icon = GFX_focus_PRC_modern_social_service_system
         cost = 4
-        x = 0
-        y = 2
-        relative_position_id = nl_PRC_reform_national_finance
+        x = 2
+        y = 3
+        relative_position_id = nl_PRC_reconstruct_planning_commission
         available = {
             has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
         }
         prerequisite = {
+            focus = PRC_nl_dawn_project
+            focus = nl_PRC_provisional_four_horse_profit_sharing
+            focus = nl_PRC_modern_tax_system
             focus = nl_PRC_universal_social_security
-        }
-        prerequisite = {
-            focus = nl_PRC_national_social_service_integration
         }
         completion_reward = { 
             set_country_flag = nl_PRC_modern_social_service_system_flag
@@ -741,14 +584,14 @@
         }
     }
 
-    # 布局“十五五”规划
-    shared_focus  = {
+    # 布局十五五规划
+    shared_focus = {
         id = nl_PRC_PRC_layout_15th_five_year_plan
         icon = GFX_focus_PRC_layout_15th_five_year_plan
         cost = 1
         x = 0
-        y = 1
-        relative_position_id = nl_PRC_urban_rural_integration_new_methods
+        y = 4
+        relative_position_id = nl_PRC_reconstruct_planning_commission
         available = {
             has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
             OR = {
@@ -758,13 +601,10 @@
             }
         }
         prerequisite = {
-            focus = nl_PRC_integrate_national_logistics_network
+            focus = nl_PRC_deepen_rural_revitalization
         }
         prerequisite = {
             focus = nl_PRC_modern_social_service_system
-        }
-        prerequisite = {
-            focus = nl_PRC_urban_rural_integration_new_methods
         }
         completion_reward = { 
             add_political_power = 100
@@ -811,8 +651,8 @@
         }
     }
 
-    # 推动产业革新
-    shared_focus  = {
+    # 产业革新新时代
+    shared_focus = {
         id = nl_PRC_promote_industrial_innovation
         icon = GFX_focus_PRC_promote_industrial_innovation
         cost = 4
@@ -872,13 +712,13 @@
             }
         }
     }
-    
-    # 硅晶自给
-    shared_focus  = {
-        id = nl_PRC_silicon_self_sufficiency
-        icon = GFX_focus_PRC_silicon_self_sufficiency
+
+    # 外贸控制与垄断
+    shared_focus = {
+        id = nl_PRC_foreign_trade_control_and_monopoly
+        icon = GFX_focus_PRC_foreign_trade_control_and_monopoly
         cost = 4
-        x = -1
+        x = -3
         y = 1
         relative_position_id = nl_PRC_promote_industrial_innovation
         available = {
@@ -886,6 +726,180 @@
         }
         prerequisite = {
             focus = nl_PRC_promote_industrial_innovation
+        }
+        completion_reward = {
+            # TODO: 待补充国策效果
+        }
+    }
+
+    # 搭建信息交易平台
+    shared_focus = {
+        id = nl_PRC_info_trading_platform
+        icon = GFX_focus_PRC_info_trading_platform
+        cost = 4
+        x = 0
+        y = 1
+        relative_position_id = nl_PRC_promote_industrial_innovation
+        available = {
+            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
+            focus = nl_PRC_promote_industrial_innovation
+        }
+        completion_reward = { 
+            add_to_variable = {
+                PRC_mic_expense_growth_factor_dynamic_var = 0.1
+            }
+            add_to_variable = {
+                PRC_mic_personal_value_factor_dynamic_var = 0.05
+            }
+            add_to_variable = {
+                PRC_mic_business_value_factor_dynamic_var = 0.05
+            }
+            effect_tooltip = {
+                swap_ideas = {
+                    remove_idea = PRC_made_in_china_dummy_idea0
+                    add_idea = PRC_made_in_china_dummy_idea41
+                }
+            }
+            set_temp_variable = {
+                var = nems_jindu_rating_var_temp
+                value = 3
+            }
+            nems_jindu = yes
+            nems_level_effect = yes
+        }
+    }
+
+    # 整合全国物流链
+    shared_focus = {
+        id = nl_PRC_integrate_national_logistics_network
+        icon = GFX_focus_PRC_integrate_national_logistics_network
+        cost = 4
+        x = 2
+        y = 1
+        relative_position_id = nl_PRC_promote_industrial_innovation
+        available = {
+            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
+            focus = nl_PRC_promote_industrial_innovation
+        }
+        completion_reward = { 
+            random_owned_state = {
+                limit = {
+                    infrastructure < 5
+                }
+                add_building_construction = {
+                    type = infrastructure
+                    level = 1
+                    instant_build = yes
+                }
+            }
+            random_owned_state = {
+                limit = {
+                    infrastructure < 5
+                }
+                add_building_construction = {
+                    type = infrastructure
+                    level = 1
+                    instant_build = yes
+                }
+            }
+            random_owned_state = {
+                limit = {
+                    infrastructure < 5
+                }
+                add_building_construction = {
+                    type = infrastructure
+                    level = 1
+                    instant_build = yes
+                }
+            }
+            add_to_variable = {
+                PRC_mic_supply_consumption_factor_dynamic_var = -0.1
+            }
+            add_to_variable = {
+                PRC_mic_supply_node_range_dynamic_var = 0.075
+            }
+            add_to_variable = {
+                PRC_mic_production_cost_infrastructure_factor_dynamic_var = -0.075
+            }
+            effect_tooltip = {
+                swap_ideas = {
+                    remove_idea = PRC_made_in_china_dummy_idea0
+                    add_idea = PRC_made_in_china_dummy_idea28
+                }
+            }
+        }
+    }
+
+    # 海疆珍宝
+    shared_focus = {
+        id = nl_PRC_sea_border_treasures
+        icon = GFX_focus_PRC_sea_border_treasures
+        cost = 4
+        x = -5
+        y = 2
+        relative_position_id = nl_PRC_promote_industrial_innovation
+        available = {
+            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
+            focus = nl_PRC_foreign_trade_control_and_monopoly
+        }
+        completion_reward = { 
+            set_temp_variable = {
+                var = PRC_enviromental_progress_temp
+                value = -0.05
+            }
+            PRC_add_enviromental_progress = yes
+            add_resource = {
+                type = oil
+                amount = 36
+                state = 1161
+            }
+            add_resource = {
+                type = aluminium
+                amount = 25
+                state = 605
+            }
+            add_resource = {
+                type = tungsten
+                amount = 17
+                state = 1190
+            }
+            add_to_variable = {
+                PRC_mic_local_resources_factor_dynamic_var = 0.1
+            }
+            add_to_variable = {
+                PRC_mic_line_change_production_efficiency_factor_dynamic_var = 0.05
+            }
+            add_to_variable = {
+                PRC_mic_research_speed_factor_dynamic_var = 0.005
+            }
+            effect_tooltip = {
+                swap_ideas = {
+                    remove_idea = PRC_made_in_china_dummy_idea0
+                    add_idea = PRC_made_in_china_dummy_idea55
+                }
+            }
+        }
+    }
+
+    # 推动硅晶产业自给
+    shared_focus = {
+        id = nl_PRC_silicon_self_sufficiency
+        icon = GFX_focus_PRC_silicon_self_sufficiency
+        cost = 4
+        x = -3
+        y = 2
+        relative_position_id = nl_PRC_promote_industrial_innovation
+        available = {
+            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
+            focus = nl_PRC_foreign_trade_control_and_monopoly
         }
         completion_reward = { 
             custom_effect_tooltip = nl_PRC_silicon_self_sufficiency_tt
@@ -929,86 +943,34 @@
         }
     }
 
-    # 全国性工业物联网
-    shared_focus  = {
-        id = nl_PRC_national_industrial_iot
-        icon = GFX_focus_PRC_national_industrial_iot
+    # 普及智能生产设备
+    shared_focus = {
+        id = nl_PRC_popularize_smart_production_tools
+        icon = GFX_focus_PRC_popularize_smart_production_tools
         cost = 4
-        x = 0
+        x = -1
         y = 2
-        relative_position_id = nl_PRC_silicon_self_sufficiency
+        relative_position_id = nl_PRC_promote_industrial_innovation
         available = {
             has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
         }
         prerequisite = {
-            focus = nl_PRC_silicon_self_sufficiency
+            focus = nl_PRC_info_trading_platform
         }
         completion_reward = { 
             set_temp_variable = {
-                var = nems_jindu_rating_var_temp
-                value = 3
+                income_var_temp = -100
             }
-            nems_jindu = yes
-            nems_level_effect = yes
-
-            custom_effect_tooltip = nl_PRC_national_industrial_iot_tt
-        }
-    }
-
-    #触及曙光
-    shared_focus  = {
-        id = PRC_nl_dawn_project
-        icon = GFX_focus_PRC_touching_the_dawn
-        cost = 2
-        x = 0
-        y = 2
-        relative_position_id = nl_PRC_promote_industrial_innovation
-        available = {
-            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
-        }
-        prerequisite = {
-            focus = nl_PRC_promote_industrial_innovation
-        }
-        completion_reward = {
-            custom_effect_tooltip = PRC_nl_dawn_project_tt
-            add_political_power = 200
-            add_dynamic_modifier = {
-                modifier = PRC_research_dynamic
-            }
-            # unlock_decision_tooltip = PRC_project_the_long_march_phase_2
-            custom_effect_tooltip = generic_skip_one_line_tt
-            custom_effect_tooltip = PRC_nl_dawn_project_tt2
-        }
-    }
-
-    # 搭建信息化交易平台
-    shared_focus  = {
-        id = nl_PRC_info_trading_platform
-        icon = GFX_focus_PRC_info_trading_platform
-        cost = 4
-        x = 1
-        y = 1
-        relative_position_id = nl_PRC_promote_industrial_innovation
-        available = {
-            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
-        }
-        prerequisite = {
-            focus = nl_PRC_promote_industrial_innovation
-        }
-        completion_reward = { 
-            add_to_variable = {
-                PRC_mic_expense_growth_factor_dynamic_var = 0.1
-            }
-            add_to_variable = {
-                PRC_mic_personal_value_factor_dynamic_var = 0.05
-            }
-            add_to_variable = {
-                PRC_mic_business_value_factor_dynamic_var = 0.05
-            }
-            effect_tooltip = {
-                swap_ideas = {
-                    remove_idea = PRC_made_in_china_dummy_idea0
-                    add_idea = PRC_made_in_china_dummy_idea41
+            add_income_with_inflation = yes
+            random_owned_state = {
+                limit = {
+                    is_coastal = no
+                }
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = {
+                    type = office_park
+                    level = 1
+                    instant_build = yes
                 }
             }
             set_temp_variable = {
@@ -1016,18 +978,35 @@
                 value = 3
             }
             nems_jindu = yes
-            nems_level_effect = yes
+            add_to_variable = {
+                PRC_mic_production_speed_office_park_factor_dynamic_var = 0.125
+            }
+            add_to_variable = {
+                PRC_mic_expense_growth_factor_dynamic_var = 0.015
+            }
+            add_to_variable = {
+                PRC_mic_business_value_factor_dynamic_var = 0.07
+            }
+            add_to_variable = {
+                PRC_mic_industrial_capacity_factory_dynamic_var = 0.025
+            }
+            effect_tooltip = {
+                swap_ideas = {
+                    remove_idea = PRC_made_in_china_dummy_idea0
+                    add_idea = PRC_made_in_china_dummy_idea59
+                }
+            }
         }
     }
 
-    # 扩张信息基建
-    shared_focus  = {
+    # 扩张信息化基建
+    shared_focus = {
         id = nl_PRC_expand_info_infrastructure
         icon = GFX_focus_PRC_expand_info_infrastructure
         cost = 4
-        x = 0
+        x = 1
         y = 2
-        relative_position_id = nl_PRC_info_trading_platform
+        relative_position_id = nl_PRC_promote_industrial_innovation
         available = {
             has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
         }
@@ -1108,20 +1087,145 @@
         }
     }
 
-    # 算力长征
-    shared_focus  = {
-        id = nl_PRC_computing_power_long_march
-        icon = GFX_focus_PRC_computing_power_long_march
+    # 采摘能源桂冠
+    shared_focus = {
+        id = nl_PRC_pluck_the_energy_crown
+        icon = GFX_focus_PRC_pluck_the_energy_crown
         cost = 4
-        x = 0
-        y = 2
-        relative_position_id = PRC_nl_dawn_project
+        x = -4
+        y = 3
+        relative_position_id = nl_PRC_promote_industrial_innovation
         available = {
             has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
         }
         prerequisite = {
-            focus = nl_PRC_national_industrial_iot
+            focus = nl_PRC_sea_border_treasures
+        }
+        prerequisite = {
+            focus = nl_PRC_silicon_self_sufficiency
+        }
+        completion_reward = {
+            # TODO: 待补充国策效果
+        }
+    }
+
+    # 产学研三结合
+    shared_focus = {
+        id = nl_PRC_industry_education_research_combination
+        icon = GFX_focus_PRC_industry_education_research_combination
+        cost = 4
+        x = -2
+        y = 3
+        relative_position_id = nl_PRC_promote_industrial_innovation
+        available = {
+            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
+            focus = nl_PRC_popularize_smart_production_tools
+        }
+        completion_reward = { 
+            set_temp_variable = {
+                var = nems_jindu_rating_var_temp
+                value = 2
+            }
+            nems_jindu = yes
+            add_tech_bonus = {
+                name = nl_PRC_industry_education_research_combination
+                category = industry
+                uses = 1
+                bonus = 1
+                ahead_reduction = 1
+            }
+            add_tech_bonus = {
+                name = nl_PRC_industry_education_research_combination
+                category = electronics
+                uses = 1
+                bonus = 1
+                ahead_reduction = 1
+            }
+            add_to_variable = {
+                PRC_mic_industrial_capacity_factory_dynamic_var = 0.05
+            }
+            add_to_variable = {
+                PRC_mic_production_factory_max_efficiency_factor_dynamic_var = 0.05
+            }
+            effect_tooltip = {
+                swap_ideas = {
+                    remove_idea = PRC_made_in_china_dummy_idea0
+                    add_idea = PRC_made_in_china_dummy_idea21
+                }
+            }
+            if = {
+                limit = { 
+                    NOT = {
+                        has_completed_focus = PRC_nl_rebuild_proletarian_dictatorship
+                    }
+                }
+                add_days_mission_timeout = {
+                    mission = PRC_damage_from_reactionary_mission
+                    days = 14
+                }
+            }
+        }
+    }
+
+    # 电力，科技，进步
+    shared_focus = {
+        id = nl_PRC_electricity_technology_progress
+        icon = GFX_focus_PRC_electricity_technology_progress
+        cost = 4
+        x = 0
+        y = 3
+        relative_position_id = nl_PRC_promote_industrial_innovation
+        available = {
+            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
+            focus = nl_PRC_info_trading_platform
+        }
+        completion_reward = {
+            # TODO: 待补充国策效果
+        }
+    }
+
+    # 构建全国物流网
+    shared_focus = {
+        id = nl_PRC_build_national_logistics_grid
+        icon = GFX_focus_PRC_build_national_logistics_grid
+        cost = 4
+        x = 2
+        y = 3
+        relative_position_id = nl_PRC_promote_industrial_innovation
+        available = {
+            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
             focus = nl_PRC_expand_info_infrastructure
+        }
+        completion_reward = {
+            # TODO: 待补充国策效果
+        }
+    }
+
+    # 算力长征
+    shared_focus = {
+        id = nl_PRC_computing_power_long_march
+        icon = GFX_focus_PRC_computing_power_long_march
+        cost = 4
+        x = 0
+        y = 5
+        relative_position_id = nl_PRC_promote_industrial_innovation
+        available = {
+            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
+            focus = nl_PRC_industry_education_research_combination
+        }
+        prerequisite = {
+            focus = nl_PRC_electricity_technology_progress
+        }
+        prerequisite = {
+            focus = nl_PRC_build_national_logistics_grid
         }
         completion_reward = { 
             set_temp_variable = {
@@ -1143,10 +1247,10 @@
         }
     }
 
-    # 培正固本政策
-    shared_focus  = {
-        id = nl_PRC_rectify_and_strengthen_foundation
-        icon = GFX_focus_PRC_rectify_and_strengthen_foundation
+    # 城乡问题再审视
+    shared_focus = {
+        id = nl_PRC_reexamine_urban_rural_issues
+        icon = GFX_focus_PRC_reexamine_urban_rural_issues
         cost = 4
         x = 0
         y = 1
@@ -1157,96 +1261,639 @@
         prerequisite = {
             focus = nl_PRC_PRC_layout_15th_five_year_plan
         }
+        completion_reward = {
+            # TODO: 完成国策后解锁动态决议“平衡地区发展政策”及发展任务“缩减城乡差距”（时限365天）
+        }
+    }
+
+    # 链接中枢神经
+    shared_focus = {
+        id = nl_PRC_link_central_nervous_system
+        icon = GFX_focus_PRC_link_central_nervous_system
+        cost = 4
+        x = -1
+        y = 1
+        relative_position_id = nl_PRC_reexamine_urban_rural_issues
+        available = {
+            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
+            focus = nl_PRC_reexamine_urban_rural_issues
+        }
+        mutually_exclusive = {
+            focus = nl_PRC_flesh_and_soul
+        }
+        completion_reward = {
+            # TODO: 待补充国策效果
+            every_owned_controlled_state = {
+                limit = {
+                    OR = {
+                        has_state_category = large_suburb
+                        has_state_category = suburb
+                    }
+                }
+                add_extra_state_shared_building_slots = 2
+                add_dynamic_modifier = {
+                    modifier = RD_socialist_core_city
+                }
+            }
+            random_owned_controlled_state = {
+                limit = {
+                    OR = {
+                        has_state_category = large_suburb
+                        has_state_category = suburb
+                    }
+                }
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = {
+                    type = industrial_complex
+                    level = 1
+                    instant_build = yes
+                }
+            }
+            random_owned_controlled_state = {
+                limit = {
+                    OR = {
+                        has_state_category = large_suburb
+                        has_state_category = suburb
+                    }
+                }
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = {
+                    type = industrial_complex
+                    level = 1
+                    instant_build = yes
+                }
+            }
+
+        }
+    }
+
+    # 血肉与灵魂
+    shared_focus = {
+        id = nl_PRC_flesh_and_soul
+        icon = GFX_focus_PRC_flesh_and_soul
+        cost = 4
+        x = 1
+        y = 1
+        relative_position_id = nl_PRC_reexamine_urban_rural_issues
+        available = {
+            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
+            focus = nl_PRC_reexamine_urban_rural_issues
+        }
+        mutually_exclusive = {
+            focus = nl_PRC_link_central_nervous_system
+        }
+        completion_reward = {
+            every_owned_controlled_state = {
+                limit = {
+                    OR = {
+                        has_state_category = rural
+                        has_state_category = pastoral
+                    }
+                }
+                add_dynamic_modifier = {
+                    modifier = RD_rural_renaissance
+                }
+            }
+            random_owned_controlled_state = {
+                limit = {
+                    OR = {
+                        has_state_category = rural
+                        has_state_category = pastoral
+                    }
+                }
+                add_extra_state_shared_building_slots = 2
+            }
+            random_owned_controlled_state = {
+                limit = {
+                    OR = {
+                        has_state_category = rural
+                        has_state_category = pastoral
+                    }
+                }
+                add_extra_state_shared_building_slots = 2
+            }
+            random_owned_controlled_state = {
+                limit = {
+                    OR = {
+                        has_state_category = rural
+                        has_state_category = pastoral
+                    }
+                }
+                add_extra_state_shared_building_slots = 2
+            }
+            random_owned_controlled_state = {
+                limit = {
+                    OR = {
+                        has_state_category = rural
+                        has_state_category = pastoral
+                    }
+                }
+                add_extra_state_shared_building_slots = 2
+            }
+        }
+    }
+
+    # 天际线
+    shared_focus = {
+        id = nl_PRC_skyline
+        icon = GFX_focus_PRC_skyline
+        cost = 4
+        x = -2
+        y = 2
+        relative_position_id = nl_PRC_reexamine_urban_rural_issues
+        available = {
+            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
+            focus = nl_PRC_integrate_national_logistics_network
+        }
+        prerequisite = {
+            focus = nl_PRC_link_central_nervous_system
+        }
+        completion_reward = {
+            random_owned_controlled_state = {
+                limit = {
+                    infrastructure < 5
+                }
+                add_building_construction = {
+                    type = infrastructure
+                    level = 1
+                    instant_build = yes
+                }
+                add_extra_state_shared_building_slots = 1
+            }
+            random_owned_controlled_state = {
+                limit = {
+                    infrastructure < 5
+                }
+                add_building_construction = {
+                    type = infrastructure
+                    level = 1
+                    instant_build = yes
+                }
+                add_extra_state_shared_building_slots = 1
+            }
+            random_owned_controlled_state = {
+                limit = {
+                    infrastructure < 5
+                }
+                add_building_construction = {
+                    type = infrastructure
+                    level = 1
+                    instant_build = yes
+                }
+                add_extra_state_shared_building_slots = 1
+            }
+        }
+    }
+
+    # 大国大城...
+    shared_focus = {
+        id = nl_PRC_great_country_great_cities
+        icon = GFX_focus_PRC_great_country_great_cities
+        cost = 4
+        x = 0
+        y = 2
+        relative_position_id = nl_PRC_reexamine_urban_rural_issues
+        available = {
+            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
+            focus = nl_PRC_reexamine_urban_rural_issues
+        }
         completion_reward = { 
-            add_political_power = 50
-            unlock_decision_tooltip = PRC_industrial_expension_east_china
-            unlock_decision_tooltip = PRC_industrial_expension_south_china
-            unlock_decision_tooltip = PRC_industrial_expension_northwest_china
-            unlock_decision_tooltip = PRC_industrial_expension_northeast_china
+            custom_effect_tooltip = nl_PRC_great_country_great_cities_tt
+            add_political_power = 175
+            set_temp_variable = {
+                society_development_var_temp = 0.05
+            }
+            add_society_development = yes
+            unlock_decision_tooltip = PRC_industrialize_the_countryside
+            unlock_decision_tooltip = PRC_beijing_shanghai_railway
+            unlock_decision_tooltip = PRC_kela_power_station
             add_to_variable = {
-                PRC_mic_production_lack_of_resource_penalty_factor_dynamic_var = -0.1
+                PRC_mic_political_power_gain_dynamic_var = 0.1
             }
             add_to_variable = {
-                PRC_mic_industrial_capacity_dockyard_dynamic_var = 0.075
+                PRC_mic_monthly_population_dynamic_var = 0.05
             }
             add_to_variable = {
-                PRC_mic_personal_value_factor_dynamic_var = -0.125
+                PRC_mic_production_factory_efficiency_gain_factor_dynamic_var = 0.06
             }
             add_to_variable = {
-                PRC_mic_business_value_factor_dynamic_var = -0.125
+                PRC_mic_income_growth_factor_dynamic_var = 0.08
             }
             add_to_variable = {
-                PRC_mic_industrial_capacity_factory_dynamic_var = 0.1
+                PRC_mic_production_factory_max_efficiency_factor_dynamic_var = 0.05
             }
             effect_tooltip = {
                 swap_ideas = {
                     remove_idea = PRC_made_in_china_dummy_idea0
-                    add_idea = PRC_made_in_china_dummy_idea52
+                    add_idea = PRC_made_in_china_dummy_idea56
+                }
+            }
+            country_event = {
+                id = prcs.23
+                days = 1
+                random_hours = 20
+            }
+        }
+    }
+
+    # 返程车票
+    shared_focus = {
+        id = nl_PRC_return_ticket
+        icon = GFX_focus_PRC_return_ticket
+        cost = 4
+        x = 2
+        y = 2
+        relative_position_id = nl_PRC_reexamine_urban_rural_issues
+        available = {
+            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
+            focus = nl_PRC_flesh_and_soul
+        }
+        prerequisite = {
+            focus = nl_PRC_socialization_surges_forward
+        }
+        completion_reward = {
+            random_owned_controlled_state = {
+                limit = {
+                    office_park > 0
+                }
+                remove_building = {
+                    type = office_park
+					level = 1
+                }
+            }
+            random_owned_controlled_state = {
+                limit = {
+                    office_park > 0
+                }
+                remove_building = {
+                    type = office_park
+					level = 1
+                }
+            }
+            random_owned_controlled_state = {
+                limit = {
+                    OR = {
+                        has_state_category = rural
+                        has_state_category = pastoral
+                    }
+                }
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = {
+                    type = industrial_complex
+                    level = 1
+                    instant_build = yes
+                }
+            }
+            random_owned_controlled_state = {
+                limit = {
+                    OR = {
+                        has_state_category = rural
+                        has_state_category = pastoral
+                    }
+                }
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = {
+                    type = industrial_complex
+                    level = 1
+                    instant_build = yes
+                }
+            }
+            random_owned_controlled_state = {
+                limit = {
+                    OR = {
+                        has_state_category = rural
+                        has_state_category = pastoral
+                    }
+                }
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = {
+                    type = industrial_complex
+                    level = 1
+                    instant_build = yes
+                }
+            }
+            random_owned_controlled_state = {
+                limit = {
+                    OR = {
+                        has_state_category = rural
+                        has_state_category = pastoral
+                    }
+                }
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = {
+                    type = industrial_complex
+                    level = 1
+                    instant_build = yes
                 }
             }
         }
     }
 
-    # 探索社会主义新村模式
-    shared_focus  = {
-        id = nl_PRC_new_socialist_countryside_construction
-        icon = GFX_focus_PRC_new_socialist_countryside_construction
+    # 小憩片刻
+    shared_focus = {
+        id = nl_PRC_a_brief_respite
+        icon = GFX_focus_PRC_a_brief_respite
         cost = 4
-        x = -2
-        y = 1
-        relative_position_id = nl_PRC_rectify_and_strengthen_foundation
+        x = -1
+        y = 3
+        relative_position_id = nl_PRC_reexamine_urban_rural_issues
         available = {
             has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
         }
         prerequisite = {
-            focus = nl_PRC_rectify_and_strengthen_foundation
+            focus = nl_PRC_link_central_nervous_system
         }
-        completion_reward = { 
-            add_political_power = 75
-            set_temp_variable = {
-                var = PRC_enviromental_progress_temp
-                value = 0.05
+        completion_reward = {
+            effect_tooltip = {
+                swap_ideas = {
+                    remove_idea = PRC_made_in_china_dummy_idea0
+                    add_idea = PRC_made_in_china_dummy_idea67
+                }
             }
-            PRC_add_enviromental_progress = yes
-            set_temp_variable = {
-                var = farming_development_var_temp
-                value = 0.1
-            }
-            add_farming_development = yes
             add_to_variable = {
-                PRC_mic_income_growth_factor_dynamic_var = 0.07
+                PRC_mic_consumer_goods_factor_dynamic_var = -0.05
+            }
+            add_to_variable = {
+                PRC_mic_production_speed_industrial_complex_factor_dynamic_var = -0.05
+            }
+            add_to_variable = {
+                PRC_mic_supply_node_range_dynamic_var = 0.05
+            }
+        }
+    }
+
+    # 新公社
+    shared_focus = {
+        id = nl_PRC_new_commune
+        icon = GFX_focus_PRC_new_commune
+        cost = 4
+        x = 1
+        y = 3
+        relative_position_id = nl_PRC_reexamine_urban_rural_issues
+        available = {
+            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
+            focus = nl_PRC_flesh_and_soul
+        }
+        completion_reward = {
+            effect_tooltip = {
+                swap_ideas = {
+                    remove_idea = PRC_made_in_china_dummy_idea0
+                    add_idea = PRC_made_in_china_dummy_idea68
+                }
+            }
+            add_to_variable = {
+                PRC_mic_production_cost_infrastructure_factor_dynamic_var = -0.075
+            }
+            add_to_variable = {
+                PRC_mic_production_cost_office_park_factor_dynamic_var = -0.075
             }
             add_to_variable = {
                 PRC_mic_personal_value_factor_dynamic_var = 0.05
             }
-            add_to_variable = {
-                PRC_mic_farming_development_monthly_dynamic_var = 0.005
+            random_owned_controlled_state = {
+                limit = {
+                    OR = {
+                        has_state_category = town
+                        has_state_category = rural
+                        has_state_category = village
+                    }
+                }
+                add_dynamic_modifier = {
+                    modifier = RD_people_commune
+                }
+            }
+            random_owned_controlled_state = {
+                limit = {
+                    OR = {
+                        has_state_category = town
+                        has_state_category = rural
+                        has_state_category = village
+                    }
+                }
+                add_dynamic_modifier = {
+                    modifier = RD_people_commune
+                }
+            }
+            random_owned_controlled_state = {
+                limit = {
+                    OR = {
+                        has_state_category = town
+                        has_state_category = rural
+                        has_state_category = village
+                    }
+                }
+                add_dynamic_modifier = {
+                    modifier = RD_people_commune
+                }
+            }
+            random_owned_controlled_state = {
+                limit = {
+                    OR = {
+                        has_state_category = town
+                        has_state_category = rural
+                        has_state_category = village
+                    }
+                }
+                add_dynamic_modifier = {
+                    modifier = RD_people_commune
+                }
+            }
+            random_owned_controlled_state = {
+                limit = {
+                    OR = {
+                        has_state_category = town
+                        has_state_category = rural
+                        has_state_category = village
+                    }
+                }
+                add_dynamic_modifier = {
+                    modifier = RD_people_commune
+                }
+            }
+            random_owned_controlled_state = {
+                limit = {
+                    OR = {
+                        has_state_category = town
+                        has_state_category = rural
+                        has_state_category = village
+                    }
+                }
+                add_dynamic_modifier = {
+                    modifier = RD_people_commune
+                }
+            }
+        }
+    }
+
+    # 现代化前线
+    shared_focus = {
+        id = nl_PRC_modernization_frontline
+        icon = GFX_focus_PRC_modernization_frontline
+        cost = 4
+        x = -2
+        y = 4
+        relative_position_id = nl_PRC_reexamine_urban_rural_issues
+        available = {
+            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
+            focus = nl_PRC_skyline
+        }
+        completion_reward = {
+            random_owned_controlled_state = {
+                limit = {
+                    OR = {
+                        has_state_category = rural
+                        has_state_category = village
+                    }
+                }
+                add_building_construction = {
+                    type = office_park
+                    level = 1
+                    instant_build = yes
+                }
+                add_building_construction = {
+                    type = industrial_complex
+                    level = 1
+                    instant_build = yes
+                }
+            }
+            random_owned_controlled_state = {
+                limit = {
+                    OR = {
+                        has_state_category = rural
+                        has_state_category = village
+                    }
+                }
+                add_building_construction = {
+                    type = office_park
+                    level = 1
+                    instant_build = yes
+                }
+                add_building_construction = {
+                    type = industrial_complex
+                    level = 1
+                    instant_build = yes
+                }
+            }
+            random_owned_controlled_state = {
+                limit = {
+                    OR = {
+                        has_state_category = rural
+                        has_state_category = village
+                    }
+                }
+                add_building_construction = {
+                    type = office_park
+                    level = 1
+                    instant_build = yes
+                }
+                add_building_construction = {
+                    type = industrial_complex
+                    level = 1
+                    instant_build = yes
+                }
+            }
+            random_owned_controlled_state = {
+                limit = {
+                    OR = {
+                        has_state_category = rural
+                        has_state_category = village
+                    }
+                }
+                add_building_construction = {
+                    type = office_park
+                    level = 1
+                    instant_build = yes
+                }
+                add_building_construction = {
+                    type = industrial_complex
+                    level = 1
+                    instant_build = yes
+                }
             }
             effect_tooltip = {
                 swap_ideas = {
                     remove_idea = PRC_made_in_china_dummy_idea0
-                    add_idea = PRC_made_in_china_dummy_idea54
+                    add_idea = PRC_made_in_china_dummy_idea69
                 }
+            }
+            add_to_variable = {
+                PRC_mic_income_growth_factor_dynamic_var = 0.05
+            }
+            add_to_variable = {
+                PRC_mic_line_change_production_efficiency_factor_dynamic_var = 0.04
+            }
+        }
+    }
+
+    # ...与它们的建设者
+    shared_focus = {
+        id = nl_PRC_and_their_builders
+        icon = GFX_focus_PRC_and_their_builders
+        cost = 4
+        x = 0
+        y = 4
+        relative_position_id = nl_PRC_reexamine_urban_rural_issues
+        available = {
+            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
+            focus = nl_PRC_great_country_great_cities
+        }
+        completion_reward = {
+            effect_tooltip = {
+                swap_ideas = {
+                    remove_idea = PRC_made_in_china_dummy_idea0
+                    add_idea = PRC_made_in_china_dummy_idea69
+                }
+            }
+            add_to_variable = {
+                PRC_mic_industry_air_dynamic_var = -0.1
+            }
+            add_to_variable = {
+                PRC_mic_global_building_slots_dynamic_var = 1
+            }
+            add_to_variable = {
+                PRC_mic_inflation_monthly_dynamic_var = 0.001
+            }
+            add_to_variable = {
+                PRC_mic_expense_growth_factor_dynamic_var = 0.08
+            }
+            add_to_variable = {
+                PRC_mic_supply_node_range_dynamic_var = 0.05
+            }
+            add_to_variable = {
+                PRC_mic_experience_loss_factor_dynamic_var = -0.05
             }
         }
     }
 
     # 绿色智能农业
-    shared_focus  = {
+    shared_focus = {
         id = nl_PRC_green_smart_agriculture
         icon = GFX_focus_PRC_green_smart_agriculture
         cost = 4
-        x = -1
-        y = 1
-        relative_position_id = nl_PRC_new_socialist_countryside_construction
+        x = 2
+        y = 4
+        relative_position_id = nl_PRC_reexamine_urban_rural_issues
         available = {
             has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
         }
         prerequisite = {
-            focus = nl_PRC_info_trading_platform
-        }
-        prerequisite = {
-            focus = nl_PRC_new_socialist_countryside_construction
+            focus = nl_PRC_return_ticket
         }
         completion_reward = { 
             random_owned_controlled_state = {
@@ -1317,209 +1964,66 @@
         }
     }
 
-    # 海疆珍宝
-    shared_focus  = {
-        id = nl_PRC_sea_border_treasures
-        icon = GFX_focus_PRC_sea_border_treasures
+    # 第二次上山下乡
+    shared_focus = {
+        id = nl_PRC_second_down_to_the_countryside
+        icon = GFX_focus_PRC_second_down_to_the_countryside
         cost = 4
-        x = 2
-        y = 1
-        relative_position_id = nl_PRC_rectify_and_strengthen_foundation
+        x = 0
+        y = 5
+        relative_position_id = nl_PRC_reexamine_urban_rural_issues
         available = {
             has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
         }
         prerequisite = {
-            focus = nl_PRC_rectify_and_strengthen_foundation
+            focus = nl_PRC_and_their_builders
         }
-        completion_reward = { 
-            set_temp_variable = {
-                var = PRC_enviromental_progress_temp
-                value = -0.05
-            }
-            PRC_add_enviromental_progress = yes
-            add_resource = {
-                type = oil
-                amount = 36
-                state = 1161
-            }
-            add_resource = {
-                type = aluminium
-                amount = 25
-                state = 605
-            }
-            add_resource = {
-                type = tungsten
-                amount = 17
-                state = 1190
-            }
-            add_to_variable = {
-                PRC_mic_local_resources_factor_dynamic_var = 0.1
-            }
-            add_to_variable = {
-                PRC_mic_line_change_production_efficiency_factor_dynamic_var = 0.05
-            }
-            add_to_variable = {
-                PRC_mic_research_speed_factor_dynamic_var = 0.005
+        prerequisite = {
+            focus = nl_PRC_modernization_frontline
+            focus = nl_PRC_green_smart_agriculture
+        }
+        completion_reward = {
+            every_owned_controlled_state = {
+                limit = {
+                    OR = {
+                        has_state_category = rural
+                        has_state_category = village
+                    }
+                }
+                increase_state_category = yes
+                increase_state_category = yes
+                add_extra_state_shared_building_slots = 1
             }
             effect_tooltip = {
                 swap_ideas = {
                     remove_idea = PRC_made_in_china_dummy_idea0
-                    add_idea = PRC_made_in_china_dummy_idea55
+                    add_idea = PRC_made_in_china_dummy_idea71
                 }
-            }
-        }
-    }
-
-    # 应用新型建筑模式
-    shared_focus  = {
-        id = nl_PRC_new_construction_methods
-        icon = GFX_focus_PRC_new_construction_methods
-        cost = 4
-        x = 0
-        y = 2
-        relative_position_id = nl_PRC_rectify_and_strengthen_foundation
-        available = {
-            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
-        }
-        prerequisite = {
-            focus = nl_PRC_rectify_and_strengthen_foundation
-        }
-        completion_reward = { 
-            random_owned_controlled_state = {
-                limit = {
-                    is_coastal = no
-                }
-                add_extra_state_shared_building_slots = 2
-                add_building_construction = {
-                    type = industrial_complex
-                    level = 1
-                    instant_build = yes
-                }
-                add_building_construction = {
-                    type = office_park
-                    level = 1
-                    instant_build = yes
-                }
-            }
-            random_owned_controlled_state = {
-                limit = {
-                    is_coastal = no
-                }
-                add_extra_state_shared_building_slots = 2
-                add_building_construction = {
-                    type = industrial_complex
-                    level = 1
-                    instant_build = yes
-                }
-                add_building_construction = {
-                    type = office_park
-                    level = 1
-                    instant_build = yes
-                }
-            }
-            random_owned_controlled_state = {
-                limit = {
-                    is_coastal = no
-                }
-                add_extra_state_shared_building_slots = 2
-                add_building_construction = {
-                    type = industrial_complex
-                    level = 1
-                    instant_build = yes
-                }
-                add_building_construction = {
-                    type = office_park
-                    level = 1
-                    instant_build = yes
-                }
-            }
-            set_temp_variable = {
-                industrial_development_var_temp = 0.1
-            }
-            add_industrial_development = yes
-            add_to_variable = {
-                PRC_mic_industry_air_damage_factor_dynamic_var = -0.1
             }
             add_to_variable = {
-                PRC_mic_global_building_slots_dynamic_var = 1
+                PRC_mic_research_speed_factor_dynamic_var = -0.05
             }
             add_to_variable = {
-                PRC_mic_production_factory_max_efficiency_factor_dynamic_var = 0.1
+                PRC_mic_industrial_capacity_factory_dynamic_var = 0.05
             }
             add_to_variable = {
-                PRC_mic_production_cost_industrial_complex_factor_dynamic_var = -0.075
+                PRC_mic_production_speed_office_park_factor_dynamic_var = 0.15
             }
             add_to_variable = {
-                PRC_mic_production_cost_infrastructure_factor_dynamic_var = -0.075
-            }
-            effect_tooltip = {
-                swap_ideas = {
-                    remove_idea = PRC_made_in_china_dummy_idea0
-                    add_idea = PRC_made_in_china_dummy_idea53
-                }
-            }
-        }
-    }
-    
-    # 大国大城
-    shared_focus  = {
-        id = nl_PRC_great_country_great_cities
-        icon = GFX_focus_PRC_great_country_great_cities
-        cost = 4
-        x = 0
-        y = 2
-        relative_position_id = nl_PRC_new_construction_methods
-        available = {
-            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
-        }
-        prerequisite = {
-            focus = nl_PRC_new_construction_methods
-        }
-        completion_reward = { 
-            custom_effect_tooltip = nl_PRC_great_country_great_cities_tt
-            add_political_power = 175
-            set_temp_variable = {
-                society_development_var_temp = 0.05
-            }
-            add_society_development = yes
-            unlock_decision_tooltip = PRC_industrialize_the_countryside
-            unlock_decision_tooltip = PRC_beijing_shanghai_railway
-            unlock_decision_tooltip = PRC_kela_power_station
-            add_to_variable = {
-                PRC_mic_political_power_gain_dynamic_var = 0.1
-            }
-            add_to_variable = {
-                PRC_mic_monthly_population_dynamic_var = 0.05
-            }
-            add_to_variable = {
-                PRC_mic_production_factory_efficiency_gain_factor_dynamic_var = 0.06
-            }
-            add_to_variable = {
-                PRC_mic_income_growth_factor_dynamic_var = 0.08
+                PRC_mic_local_resources_factor_var = 0.15
             }
             add_to_variable = {
                 PRC_mic_production_factory_max_efficiency_factor_dynamic_var = 0.05
             }
-            effect_tooltip = {
-                swap_ideas = {
-                    remove_idea = PRC_made_in_china_dummy_idea0
-                    add_idea = PRC_made_in_china_dummy_idea56
-                }
-            }
-            country_event = {
-                id = prcs.23
-                days = 1
-                random_hours = 20
-            }
         }
     }
 
-    # 奠基劳工社会
-    shared_focus  = {
+    # 奠基劳动者社会
+    shared_focus = {
         id = nl_PRC_founding_labor_society
         icon = GFX_focus_PRC_founding_labor_society
         cost = 4
-        x = 6
+        x = 5
         y = 1
         relative_position_id = nl_PRC_PRC_layout_15th_five_year_plan
         available = {
@@ -1552,12 +2056,12 @@
         }
     }
 
-    # 建设学习型社会
-    shared_focus  = {
-        id = nl_PRC_build_learning_society
-        icon = GFX_focus_PRC_build_learning_society
+    # 社会化滚滚向前
+    shared_focus = {
+        id = nl_PRC_socialization_surges_forward
+        icon = GFX_focus_PRC_socialization_surges_forward
         cost = 4
-        x = -2
+        x = 0
         y = 1
         relative_position_id = nl_PRC_founding_labor_society
         available = {
@@ -1565,6 +2069,69 @@
         }
         prerequisite = {
             focus = nl_PRC_founding_labor_society
+        }
+        mutually_exclusive = {
+            focus = nl_PRC_seek_common_ground_while_reserving_differences
+        }
+        completion_reward = {
+            # TODO: 待补充国策效果
+        }
+    }
+
+    # 求同存异
+    shared_focus = {
+        id = nl_PRC_seek_common_ground_while_reserving_differences
+        icon = GFX_focus_PRC_seek_common_ground_while_reserving_differences
+        cost = 4
+        x = 6
+        y = 1
+        relative_position_id = nl_PRC_founding_labor_society
+        available = {
+            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
+            focus = nl_PRC_founding_labor_society
+        }
+        mutually_exclusive = {
+            focus = nl_PRC_socialization_surges_forward
+        }
+        completion_reward = {
+            add_timed_idea = {
+                idea = PRC_strengthening_cooperation_across_industries
+                days = 365 
+            }
+            set_temp_variable = {
+                farming_development_var_temp = 0.075
+            }
+            set_temp_variable = {
+                industrial_development_var_temp = 0.075
+            }
+            set_temp_variable = {
+                academic_development_var_temp = 0.075
+            }
+            add_farming_development = yes
+            add_industrial_development = yes
+            add_academic_development = yes
+            swap_ideas = {
+                remove_idea = ZZZ_automation_socialism
+                add_idea = ZZZ_automation_socialism1
+            }
+        }
+    }
+
+    # 构建终生学习社会
+    shared_focus = {
+        id = nl_PRC_build_learning_society
+        icon = GFX_focus_PRC_build_learning_society
+        cost = 4
+        x = -1
+        y = 2
+        relative_position_id = nl_PRC_founding_labor_society
+        available = {
+            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
+            focus = nl_PRC_socialization_surges_forward
         }
         completion_reward = { 
             set_temp_variable = {
@@ -1599,14 +2166,210 @@
         }
     }
 
-    # “锻造太阳”
-    shared_focus  = {
+    # 重塑劳工社会支持系统
+    shared_focus = {
+        id = nl_PRC_supportive_society
+        icon = GFX_focus_PRC_supportive_society
+        cost = 4
+        x = 1
+        y = 2
+        relative_position_id = nl_PRC_founding_labor_society
+        available = {
+            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
+            focus = nl_PRC_socialization_surges_forward
+        }
+        mutually_exclusive = {
+            focus = nl_PRC_entries_and_exits
+        }
+        completion_reward = { 
+            add_political_power = 75
+            add_timed_idea = {
+                idea = PRC_beyond_coldness
+                days = 140
+            }
+            custom_effect_tooltip = generic_skip_one_line_tt
+            custom_effect_tooltip = on_idea_removal_tt
+            custom_effect_tooltip = generic_skip_one_line_tt
+
+            effect_tooltip = {
+                swap_ideas = {
+                    remove_idea = PRC_made_in_china_dummy_idea0
+                    add_idea = PRC_made_in_china_dummy_idea60
+                }
+            }
+        }
+    }
+
+    # 有进有出
+    shared_focus = {
+        id = nl_PRC_entries_and_exits
+        icon = GFX_focus_PRC_entries_and_exits
+        cost = 4
+        x = 3
+        y = 2
+        relative_position_id = nl_PRC_founding_labor_society
+        available = {
+            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
+            focus = nl_PRC_socialization_surges_forward
+            focus = nl_PRC_seek_common_ground_while_reserving_differences
+        }
+        mutually_exclusive = {
+            focus = nl_PRC_supportive_society
+            focus = nl_PRC_promote_inter_industry_cooperation
+        }
+        completion_reward = {
+            effect_tooltip = {
+                swap_ideas = {
+                    remove_idea = PRC_made_in_china_dummy_idea0
+                    add_idea = PRC_made_in_china_dummy_idea72
+                }
+            }
+            add_to_variable = {
+                PRC_mic_MODIFIER_TRADE_OPINION_FACTOR_dynamic_var = 0.3
+            }
+            add_to_variable = {
+                PRC_mic_consumer_goods_factor_dynamic_var = -0.04
+            }
+            add_to_variable = {
+                PRC_mic_income_growth_factor_dynamic_var = 0.12
+            }
+            add_to_variable = {
+                PRC_mic_research_speed_factor_dynamic_var = -0.03
+            }
+            add_to_variable = {
+                PRC_mic_business_value_factor_dynamic_var = -0.1
+            }
+            add_to_variable = {
+                PRC_mic_industrial_capacity_factory_dynamic_var = -0.05
+            }
+        }
+    }
+
+    # 促进行业间合作
+    shared_focus = {
+        id = nl_PRC_promote_inter_industry_cooperation
+        icon = GFX_focus_PRC_promote_inter_industry_cooperation
+        cost = 4
+        x = 5
+        y = 2
+        relative_position_id = nl_PRC_founding_labor_society
+        available = {
+            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
+            focus = nl_PRC_seek_common_ground_while_reserving_differences
+        }
+        mutually_exclusive = {
+            focus = nl_PRC_entries_and_exits
+        }
+        completion_reward = {
+            random_owned_controlled_state = {
+                add_building_construction = {
+                    type = arms_factory
+                    level = 1
+                    instant_build = yes
+                }
+                add_building_construction = {
+                    type = industrial_complex
+                    level = 1
+                    instant_build = yes
+                }
+                add_extra_state_shared_building_slots = 2
+            }
+            random_owned_controlled_state = {
+                add_building_construction = {
+                    type = arms_factory
+                    level = 1
+                    instant_build = yes
+                }
+                add_building_construction = {
+                    type = industrial_complex
+                    level = 1
+                    instant_build = yes
+                }
+                add_extra_state_shared_building_slots = 2
+            }
+            random_owned_controlled_state = {
+                add_building_construction = {
+                    type = office_park
+                    level = 1
+                    instant_build = yes
+                }
+                add_building_construction = {
+                    type = energy_farm
+                    level = 1
+                    instant_build = yes
+                }
+            }
+            random_owned_controlled_state = {
+                add_building_construction = {
+                    type = office_park
+                    level = 1
+                    instant_build = yes
+                }
+                add_building_construction = {
+                    type = energy_farm
+                    level = 1
+                    instant_build = yes
+                }
+            }
+        }
+    }
+
+    # 社会化市政机构
+    shared_focus = {
+        id = nl_PRC_socialized_municipal_institutions
+        icon = GFX_focus_PRC_socialized_municipal_institutions
+        cost = 4
+        x = 7
+        y = 2
+        relative_position_id = nl_PRC_founding_labor_society
+        available = {
+            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
+            focus = nl_PRC_seek_common_ground_while_reserving_differences
+        }
+        completion_reward = {
+            1215 = {
+                increase_state_category = yes
+            }
+            1189 = {
+                increase_state_category = yes
+            }
+            add_to_variable = {
+                PRC_mic_political_power_gain_dynamic_var = 0.15
+            }
+            add_to_variable = {
+                PRC_mic_income_growth_factor_dynamic_var = 0.05
+            }
+            add_to_variable = {
+                PRC_mic_personal_value_factor_dynamic_var = -0.05
+            }
+            add_to_variable = {
+                PRC_mic_society_development_monthly_dynamic_var = 0.005
+            }
+            effect_tooltip = {
+                swap_ideas = {
+                    remove_idea = PRC_made_in_china_dummy_idea0
+                    add_idea = PRC_made_in_china_dummy_idea73
+                }
+            }
+        }
+    }
+
+    # 新中国，新劳动者
+    shared_focus = {
         id = nl_PRC_forging_the_sun
         icon = GFX_focus_PRC_forging_the_sun
         cost = 4
-        x = -1
-        y = 1
-        relative_position_id = nl_PRC_build_learning_society
+        x = -2
+        y = 3
+        relative_position_id = nl_PRC_founding_labor_society
         available = {
             has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
         }
@@ -1632,105 +2395,19 @@
         }
     }
 
-    # 普及智能化生产设备
-    shared_focus  = {
-        id = nl_PRC_popularize_smart_production_tools
-        icon = GFX_focus_PRC_popularize_smart_production_tools
+    # 鼓励互助生产方式
+    shared_focus = {
+        id = nl_PRC_encourage_mutual_aid_lifestyle
+        icon = GFX_focus_PRC_encourage_mutual_aid_lifestyle
         cost = 4
-        x = 1
-        y = 1
-        relative_position_id = nl_PRC_build_learning_society
-        available = {
-            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
-        }
-        prerequisite = {
-            focus = nl_PRC_build_learning_society
-        }
-        completion_reward = { 
-            set_temp_variable = {
-                income_var_temp = -100
-            }
-            add_income_with_inflation = yes
-            random_owned_state = {
-                limit = {
-                    is_coastal = no
-                }
-                add_extra_state_shared_building_slots = 1
-                add_building_construction = {
-                    type = office_park
-                    level = 1
-                    instant_build = yes
-                }
-            }
-            set_temp_variable = {
-                var = nems_jindu_rating_var_temp
-                value = 3
-            }
-            nems_jindu = yes
-            add_to_variable = {
-                PRC_mic_production_speed_office_park_factor_dynamic_var = 0.125
-            }
-            add_to_variable = {
-                PRC_mic_expense_growth_factor_dynamic_var = 0.015
-            }
-            add_to_variable = {
-                PRC_mic_business_value_factor_dynamic_var = 0.07
-            }
-            add_to_variable = {
-                PRC_mic_industrial_capacity_factory_dynamic_var = 0.025
-            }
-            effect_tooltip = {
-                swap_ideas = {
-                    remove_idea = PRC_made_in_china_dummy_idea0
-                    add_idea = PRC_made_in_china_dummy_idea59
-                }
-            }
-        }
-    }
-
-    # 重塑支持型社会
-    shared_focus  = {
-        id = nl_PRC_supportive_society
-        icon = GFX_focus_PRC_supportive_society
-        cost = 4
-        x = 2
-        y = 1
+        x = 0
+        y = 3
         relative_position_id = nl_PRC_founding_labor_society
         available = {
             has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
         }
         prerequisite = {
-            focus = nl_PRC_founding_labor_society
-        }
-        completion_reward = { 
-            add_political_power = 75
-            add_timed_idea = {
-                idea = PRC_beyond_coldness
-                days = 140
-            }
-            custom_effect_tooltip = generic_skip_one_line_tt
-            custom_effect_tooltip = on_idea_removal_tt
-            custom_effect_tooltip = generic_skip_one_line_tt
-           
-            effect_tooltip = {
-                swap_ideas = {
-                    remove_idea = PRC_made_in_china_dummy_idea0
-                    add_idea = PRC_made_in_china_dummy_idea60
-                }
-            }
-        }
-    }
-
-    # 鼓励互助生活方式
-    shared_focus  = {
-        id = nl_PRC_encourage_mutual_aid_lifestyle
-        icon = GFX_focus_PRC_encourage_mutual_aid_lifestyle
-        cost = 4
-        x = -1
-        y = 1
-        relative_position_id = nl_PRC_supportive_society
-        available = {
-            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+            focus = nl_PRC_build_learning_society
         }
         prerequisite = {
             focus = nl_PRC_supportive_society
@@ -1818,19 +2495,20 @@
         }
     }
 
-    # 信息化就业方式
-    shared_focus  = {
+    # 信息化就业模式
+    shared_focus = {
         id = nl_PRC_informatized_employment
         icon = GFX_focus_PRC_informatized_employment
         cost = 4
-        x = 1
-        y = 1
-        relative_position_id = nl_PRC_supportive_society
+        x = 2
+        y = 3
+        relative_position_id = nl_PRC_founding_labor_society
         available = {
             has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
         }
         prerequisite = {
             focus = nl_PRC_supportive_society
+            focus = nl_PRC_entries_and_exits
         }
         completion_reward = { 
             set_temp_variable = {
@@ -1879,8 +2557,132 @@
         }
     }
 
+    # 强化工会组织
+    shared_focus = {
+        id = nl_PRC_strengthen_trade_unions
+        icon = GFX_focus_PRC_strengthen_trade_unions
+        cost = 4
+        x = 4
+        y = 3
+        relative_position_id = nl_PRC_founding_labor_society
+        available = {
+            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
+            focus = nl_PRC_entries_and_exits
+            focus = nl_PRC_promote_inter_industry_cooperation
+        }
+        completion_reward = {
+            set_country_flag = nl_PRC_strengthen_trade_unions_flag
+            add_offsite_building = {
+                type = industrial_complex
+                level = 3
+            }
+            custom_effect_tooltip = change_safety_law_tooltip
+            show_ideas_tooltip = PRC_labor_union_command
+            hidden_effect = {
+                add_ideas = PRC_labor_union_command
+            }
+            
+        }
+    }
+
+    # 制度化老带新政策
+    shared_focus = {
+        id = nl_PRC_institutionalize_mentorship_policy
+        icon = GFX_focus_PRC_institutionalize_mentorship_policy
+        cost = 4
+        x = 6
+        y = 3
+        relative_position_id = nl_PRC_founding_labor_society
+        available = {
+            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
+            focus = nl_PRC_promote_inter_industry_cooperation
+        }
+        prerequisite = {
+            focus = nl_PRC_socialized_municipal_institutions
+        }
+        completion_reward = {
+            effect_tooltip = {
+                swap_ideas = {
+                    remove_idea = PRC_made_in_china_dummy_idea0
+                    add_idea = PRC_made_in_china_dummy_idea75
+                }
+            }
+            add_to_variable = {
+                PRC_mic_research_speed_factor_dynamic_var = 0.03
+            }
+            add_to_variable = {
+                PRC_mic_line_change_production_efficiency_factor_dynamic_var = 0.05
+            }
+            add_to_variable = {
+                PRC_mic_production_factory_start_efficiency_factor_dynamic_var = 0.025
+            }
+            add_to_variable = {
+                PRC_mic_industrial_development_monthly_dynamic_var = 0.003
+            }
+        }
+    }
+
+    # 规范国家投资资金池
+    shared_focus = {
+        id = nl_PRC_regulate_national_investment_pool
+        icon = GFX_focus_PRC_regulate_national_investment_pool
+        cost = 4
+        x = 8
+        y = 3
+        relative_position_id = nl_PRC_founding_labor_society
+        available = {
+            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
+            focus = nl_PRC_socialized_municipal_institutions
+        }
+        completion_reward = {
+            random_owned_controlled_state = {
+                add_building_construction = {
+                    type = office_park
+                    level = 1
+                    instant_build = yes
+                }
+                add_building_construction = {
+                    type = office_park
+                    level = 1
+                    instant_build = yes
+                }
+            }
+            effect_tooltip = {
+                swap_ideas = {
+                    remove_idea = PRC_made_in_china_dummy_idea0
+                    add_idea = PRC_made_in_china_dummy_idea76
+                }
+            }
+            add_to_variable = {
+                PRC_mic_stability_factor_dynamic_var = 0.04
+            }
+            add_to_variable = {
+                PRC_mic_production_factory_max_efficiency_factor_dynamic_var = -0.05
+            }
+            add_to_variable = {
+                PRC_mic_personal_expense_factor_dynamic_var = -0.15
+            }
+            random = {
+                chance = 50
+                random_owned_controlled_state = {
+                    add_building_construction = {
+                        type = office_park
+                        level = 1
+                        instant_build = yes
+                    }
+                }
+            }
+        }
+    }
+
     # 劳动革命
-    shared_focus  = {
+    shared_focus = {
         id = nl_PRC_labor_revolution
         icon = GFX_focus_PRC_labor_revolution
         cost = 4
@@ -1892,10 +2694,11 @@
         }
         prerequisite = {
             focus = nl_PRC_forging_the_sun
-            focus = nl_PRC_popularize_smart_production_tools
         }
         prerequisite = {
             focus = nl_PRC_encourage_mutual_aid_lifestyle
+        }
+        prerequisite = {
             focus = nl_PRC_informatized_employment
         }
         completion_reward = { 
@@ -1934,14 +2737,142 @@
         }
     }
 
-    ## 中国经济新时代
-    shared_focus  = {
+    # 生产革命
+    shared_focus = {
+        id = nl_PRC_production_revolution
+        icon = GFX_focus_PRC_production_revolution
+        cost = 4
+        x = 3
+        y = 4
+        relative_position_id = nl_PRC_founding_labor_society
+        available = {
+            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
+            focus = nl_PRC_informatized_employment
+        }
+        prerequisite = {
+            focus = nl_PRC_strengthen_trade_unions
+        }
+        completion_reward = {
+            add_tech_bonus = {
+                name = nl_PRC_production_revolution
+                uses = 2
+                bonue = 0.5
+                category = industry
+            }
+            set_temp_variable = {
+                nems_jindu_rating_var_temp = 2
+            }
+            nems_jindu = yes
+            effect_tooltip = {
+                swap_ideas = {
+                    remove_idea = PRC_made_in_china_dummy_idea0
+                    add_idea = PRC_made_in_china_dummy_idea74
+                }
+            }
+            add_to_variable = {
+                PRC_mic_party_popularity_stability_factor_dynamic_var = 0.05
+            }
+            add_to_variable = {
+                PRC_mic_industrial_capacity_factory_dynamic_var = 0.05
+            }
+        }
+    }
+
+    # 自主性变革
+    shared_focus = {
+        id = nl_PRC_autonomous_transformation
+        icon = GFX_focus_PRC_autonomous_transformation
+        cost = 4
+        x = 6
+        y = 4
+        relative_position_id = nl_PRC_founding_labor_society
+        available = {
+            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
+            focus = nl_PRC_strengthen_trade_unions
+        }
+        prerequisite = {
+            focus = nl_PRC_institutionalize_mentorship_policy
+        }
+        prerequisite = {
+            focus = nl_PRC_regulate_national_investment_pool
+        }
+        completion_reward = {
+            add_tech_bonus = {
+                name = nl_PRC_production_revolution
+                uses = 2
+                bonue = 0.5
+                category = industry
+            }
+            set_temp_variable = {
+                nems_jindu_rating_var_temp = 2
+            }
+            nems_jindu = yes
+            effect_tooltip = {
+                swap_ideas = {
+                    remove_idea = PRC_made_in_china_dummy_idea0
+                    add_idea = PRC_made_in_china_dummy_idea77
+                }
+            }
+            add_to_variable = {
+                PRC_mic_stability_factor_dynamic_var = 0.05
+            }
+            add_to_variable = {
+                PRC_mic_global_building_slots_factor_dynamic_var = 0.05
+            }
+        }
+    }
+
+    # 我的地址是中国！
+    shared_focus = {
+        id = nl_PRC_my_address_is_china
+        icon = GFX_focus_PRC_my_address_is_china
+        cost = 4
+        x = 3
+        y = 5
+        relative_position_id = nl_PRC_founding_labor_society
+        available = {
+            has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        }
+        prerequisite = {
+            focus = nl_PRC_labor_revolution
+            focus = nl_PRC_production_revolution
+            focus = nl_PRC_autonomous_transformation
+        }
+        completion_reward = {
+            if = {
+                limit = {
+                    has_completed_focus = nl_PRC_socialization_surges_forward
+                }
+                random_owned_controlled_state = {
+                    add_building_construction = {
+                        type = industrial_complex
+                        level = 3
+                        instant_build = yes
+                    }
+                    add_extra_state_shared_building_slots = 3
+                }
+            }
+            else_if = {
+                limit = {
+                    has_completed_focus = nl_PRC_autonomous_transformation
+                }
+                
+            }
+        }
+    }
+
+    # 敢叫日月换新天
+    shared_focus = {
         id = nl_PRC_china_economic_new_era
         icon = GFX_focus_PRC_china_economic_new_era
         cost = 4
         x = 0
-        y = 1
-        relative_position_id = nl_PRC_great_country_great_cities
+        y = 6
+        relative_position_id = nl_PRC_reexamine_urban_rural_issues
         available = {
             has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
         }
@@ -1949,10 +2880,10 @@
             focus = nl_PRC_computing_power_long_march
         }
         prerequisite = {
-            focus = nl_PRC_great_country_great_cities
+            focus = nl_PRC_second_down_to_the_countryside
         }
         prerequisite = {
-            focus = nl_PRC_labor_revolution
+            focus = nl_PRC_my_address_is_china
         }
         completion_reward = { 
             custom_effect_tooltip = nl_PRC_china_economic_new_era_tt
