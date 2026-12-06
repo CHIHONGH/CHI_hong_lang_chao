@@ -1,0 +1,2992 @@
+add_namespace = rd_war
+
+country_event = {
+    id = rd_war.1
+    picture = GFX_taiwan_new_soldiers
+    title = rd_war.1.t
+    desc = rd_war.1.d
+    is_triggered_only = yes
+    option = {
+        name = rd_war.1.a
+    }
+}
+
+country_event = {
+    id = rd_war.2
+    picture = GFX_event_oh_no_jap
+    title = rd_war.2.t
+    desc = rd_war.2.d
+    is_triggered_only = yes
+    option = {
+        name = rd_war.2.a
+    }
+}
+
+country_event = {
+    #####台北自驾之旅（台海三年后触发）#####
+    id = rd_war.3
+    title = rd_war.3.t
+    desc = rd_war.3.d
+    picture = GFX_PRC_taiwan_hills
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_war.3.a
+        add_political_power = 1
+    }
+}
+
+country_event = {
+    id = rd_war.4
+    title = rd_war.4.t
+    desc = rd_war.4.d
+    picture = GFX_Event_red_flag_rises
+    is_triggered_only = yes
+    option = {
+        name = rd_war.4.a
+    }
+}
+
+#审判（41，43）
+country_event = {
+    id = rd_war.5
+    title = rd_war.5.t
+    desc = rd_war.5.desc
+    picture = GFX_PRC_prison_bus
+    is_triggered_only = yes
+    immediate = {
+    }
+    option = {
+        name = rd_war.5.a
+        hidden_effect = {
+            country_event = {
+                id = rd_war.7
+                days = 3
+            }
+        }
+        ai_chance = {
+            base = 50
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.6
+    title = rd_war.6.t
+    desc = rd_war.6.desc
+    picture = GFX_PRC_killer_glass
+    is_triggered_only = yes
+    option = {
+        name = rd_war.6.a
+        add_manpower = -1
+        ai_chance = {
+            base = 50
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.7
+    title = rd_war.7.t
+    desc = rd_war.7.desc
+    picture = GFX_PRC_court
+    is_triggered_only = yes
+    option = {
+        name = rd_war.7.a
+        ai_chance = {
+            base = 50
+        }
+        hidden_effect = {
+            country_event = {
+                id = rd_war.6
+                days = 3
+            }
+            country_event = {
+                id = rd_war.8
+                days = 5
+            }
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.8
+    title = rd_war.8.t
+    desc = rd_war.8.desc
+    picture = GFX_PRC_dead_end
+    is_triggered_only = yes
+    option = {
+        custom_effect_tooltip = PRCcczi
+        name = rd_war.8.a
+        ai_chance = {
+            base = 50
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.9
+    title = rd_war.9.t
+    desc = rd_war.9.d
+    picture = GFX_PRC_hong_kong_future
+    is_triggered_only = yes
+    option = {
+        name = rd_war.9.a
+        add_political_power = 50
+        custom_effect_tooltip = PRC_tfr_nl_china_old_hkway_tt
+        country_event = {
+            id = rd_war.15
+            days = 120
+        }
+    }
+    option = {
+        name = rd_war.9.b
+        add_political_power = -50
+        custom_effect_tooltip = PRC_tfr_nl_china_new_hkway_tt
+        country_event = {
+            id = rd_war.12
+            days = 180
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.10
+    title = rd_war.10.t
+    desc = rd_war.10.d
+    picture = GFX_PRC_blue_flower
+    is_triggered_only = yes
+    option = {
+        name = rd_war.10.a
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_party_rectification_campaign_empty
+                add_idea = PRC_party_rectification_campaign_lanlianhua
+            }
+        }
+        add_to_variable = {
+            PPRC_pp_g_var = 0.05
+        }
+        add_to_variable = {
+            PPRC_st_var = 0.15
+        }
+        add_to_variable = {
+            PPRC_society_dev_var = -0.003
+        }
+        remove_ideas = {
+            PRC_the_separatist_problem
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.11
+    title = rd_war.11.t
+    desc = rd_war.11.d
+    picture = GFX_PRC_hong_kong_canteen
+    is_triggered_only = yes
+    option = {
+        name = rd_war.11.a
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_party_rectification_campaign_empty
+                add_idea = PRC_party_rectification_campaign_jiuhuansimeng
+            }
+        }
+        add_to_variable = {
+            PPRC_pp_var = -0.03
+        }
+        add_to_variable = {
+            PPRC_factory_output_var = 0.03
+        }
+        add_to_variable = {
+            PPRC_max_efficiency_var = -0.03
+        }
+        add_to_variable = {
+            PPRC_ad_drift_var = -0.05
+        }
+        add_to_variable = {
+            PPRC_nt_drift_var = -0.05
+        }
+        remove_ideas = {
+            PRC_the_separatist_problem
+        }
+    }
+    option = {
+        name = rd_war.11.b
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_party_rectification_campaign_empty
+                add_idea = PRC_party_rectification_campaign_jiuhuansimeng
+            }
+        }
+        add_to_variable = {
+            PPRC_pp_var = -0.03
+        }
+        add_to_variable = {
+            PPRC_factory_output_var = 0.03
+        }
+        add_to_variable = {
+            PPRC_max_efficiency_var = -0.03
+        }
+        add_to_variable = {
+            PPRC_ad_drift_var = -0.05
+        }
+        add_to_variable = {
+            PPRC_nt_drift_var = -0.05
+        }
+        remove_ideas = {
+            PRC_the_separatist_problem
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.12
+    title = rd_war.12.t
+    desc = rd_war.12.d
+    picture = GFX_PRC_blue_flower
+    is_triggered_only = yes
+    option = {
+        name = rd_war.12.a
+        custom_effect_tooltip = PRC_tfr_nl_china_third_core_tt
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_party_rectification_campaign_empty
+                add_idea = PRC_party_rectification_campaign_jiushiminxinturang
+            }
+        }
+        add_to_variable = {
+            PPRC_pp_var = -0.1
+        }
+        add_to_variable = {
+            PPRC_st_var = -0.05
+        }
+        add_to_variable = {
+            PPRC_max_efficiency_var = -0.03
+        }
+        add_to_variable = {
+            PPRC_expense_var = 0.05
+        }
+        add_to_variable = {
+            PPRC_expense_factor = 0.05
+        }
+        add_to_variable = {
+            PPRC_ad_drift_var = -0.05
+        }
+        add_to_variable = {
+            PPRC_nt_drift_var = -0.05
+        }
+        country_event = {
+            id = rd_war.13
+            days = 240
+        }
+    }
+    option = {
+        name = rd_war.12.b
+        custom_effect_tooltip = PRC_tfr_nl_china_fifth_city_tt
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_party_rectification_campaign_empty
+                add_idea = PRC_party_rectification_campaign_jiushiminxinturang
+            }
+        }
+        add_to_variable = {
+            PPRC_pp_var = -0.1
+        }
+        add_to_variable = {
+            PPRC_st_var = -0.05
+        }
+        add_to_variable = {
+            PPRC_max_efficiency_var = -0.03
+        }
+        add_to_variable = {
+            PPRC_expense_var = 0.05
+        }
+        add_to_variable = {
+            PPRC_expense_factor = 0.05
+        }
+        add_to_variable = {
+            PPRC_ad_drift_var = -0.05
+        }
+        add_to_variable = {
+            PPRC_nt_drift_var = -0.05
+        }
+        country_event = {
+            id = rd_war.14
+            days = 240
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.13
+    title = rd_war.13.t
+    desc = rd_war.13.d
+    picture = GFX_PRC_hong_kong_future2
+    is_triggered_only = yes
+    option = {
+        name = rd_war.13.a
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_party_rectification_campaign_empty
+                add_idea = PRC_party_rectification_campaign_shizishanxia
+            }
+        }
+        add_to_variable = {
+            PPRC_business_value_var = 0.1
+        }
+        add_to_variable = {
+            PPRC_research_var = 0.05
+        }
+        add_to_variable = {
+            PPRC_building_var = 0.05
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.14
+    title = rd_war.14.t
+    desc = rd_war.14.d
+    picture = GFX_PRC_hong_kong_future3
+    is_triggered_only = yes
+    option = {
+        name = rd_war.14.a
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_party_rectification_campaign_empty
+                add_idea = PRC_party_rectification_campaign_zijinhuazaikai
+            }
+        }
+        add_to_variable = {
+            PPRC_pp_var = -0.05
+        }
+        add_to_variable = {
+            PPRC_st_var = 0.05
+        }
+        add_to_variable = {
+            PPRC_personal_value_var = 0.05
+        }
+        add_to_variable = {
+            PPRC_ad_drift_var = -0.05
+        }
+        add_to_variable = {
+            PPRC_society_dev_var = 0.003
+        }
+        remove_ideas = {
+            PRC_the_separatist_problem
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.15
+    title = rd_war.15.t
+    desc = rd_war.15.d
+    picture = GFX_PRC_hong_kong_future4
+    is_triggered_only = yes
+    option = {
+        name = rd_war.15.a
+        custom_effect_tooltip = PRC_tfr_nl_china_pandem_tt
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_party_rectification_campaign_empty
+                add_idea = PRC_party_rectification_campaign_mituzhizi
+            }
+        }
+        add_to_variable = {
+            PPRC_pp_g_var = -0.07
+        }
+        add_to_variable = {
+            PPRC_st_var = 0.1
+        }
+        add_to_variable = {
+            PPRC_business_value_var = 0.05
+        }
+        add_to_variable = {
+            PPRC_com_drift_var = 0.03
+        }
+        add_to_variable = {
+            PPRC_ad_drift_var = -0.03
+        }
+        add_to_variable = {
+            PPRC_nt_drift_var = -0.03
+        }
+
+        country_event = {
+            id = rd_war.10
+            days = 120
+        }
+    }
+    option = {
+        name = rd_war.15.b
+        custom_effect_tooltip = PRC_tfr_nl_china_hksyndica_tt
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_party_rectification_campaign_empty
+                add_idea = PRC_party_rectification_campaign_mituzhizi
+            }
+        }
+        add_to_variable = {
+            PPRC_pp_g_var = -0.07
+        }
+        add_to_variable = {
+            PPRC_st_var = 0.1
+        }
+        add_to_variable = {
+            PPRC_business_value_var = 0.05
+        }
+        add_to_variable = {
+            PPRC_com_drift_var = 0.03
+        }
+        add_to_variable = {
+            PPRC_ad_drift_var = -0.03
+        }
+        add_to_variable = {
+            PPRC_nt_drift_var = -0.03
+        }
+        country_event = {
+            id = rd_war.11
+            days = 240
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.16
+    title = rd_war.16.t
+    desc = rd_war.16.d
+    picture = GFX_Event_USA_fleet
+    is_triggered_only = yes
+    option = {
+        name = rd_war.16.a
+        hidden_effect = {
+            country_event = {
+                id = rd_war.17
+                days = 8
+            }
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.17
+    title = rd_war.17.t
+    desc = rd_war.17.d
+    picture = GFX_Event_fleet_comfront
+    is_triggered_only = yes
+    option = {
+        name = rd_war.17.a
+        country_event = {
+            id = rd_war.18
+            days = 8
+        }
+    }
+    option = {
+        name = rd_war.17.b
+        country_event = {
+            id = rd_war.18
+            days = 8
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.18
+    title = rd_war.18.t
+    desc = rd_war.18.d
+    picture = GFX_Event_mobilizing
+    is_triggered_only = yes
+    option = {
+        name = rd_war.18.a
+        country_event = {
+            id = rd_war.19
+            days = 8
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.19
+    title = rd_war.19.t
+    desc = rd_war.19.d
+    picture = GFX_Event_USA_soldiers
+    is_triggered_only = yes
+    option = {
+        name = rd_war.19.a
+        custom_effect_tooltip = PRC_tfr_nl_china_laozu_tt
+        country_event = {
+            id = rd_war.20
+            days = 8
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.20
+    title = rd_war.20.t
+    desc = rd_war.20.d
+    picture = GFX_Event_air_comfront
+    is_triggered_only = yes
+    option = {
+        name = rd_war.20.a
+        trigger = {
+            PRC = {
+                OR = {
+                    has_tech = advanced_small_airframe
+                    has_tech = unmanned_aircraft
+                    has_completed_focus = PLA_KongJunZhuangbei_Fazhan
+                    if = {
+                        limit = {
+                            country_exists = PTF
+                        }
+                        check_variable = {
+                            PRC.num_deployed_planes > PTF.num_deployed_planes
+                        }
+                    }
+                    if = {
+                        limit = {
+                            country_exists = USB
+                        }
+                        check_variable = {
+                            PRC.num_deployed_planes > USB.num_deployed_planes
+                        }
+                    }
+                }
+            }
+        }
+        hidden_effect = {
+            country_event = {
+                id = rd_war.22
+                hours = 10
+            }
+            set_variable = {
+                prcs_nanhai_duigong = 1
+            }
+            country_event = { id = rd_war.21 days = 2 }
+        }
+    }
+    option = {
+        name = rd_war.20.b
+        trigger = {
+            if = {
+                limit = {
+                    country_exists = PTF
+                }
+                check_variable = {
+                    PRC.num_deployed_planes > PTF.num_deployed_planes
+                }
+            }
+            if = {
+                limit = {
+                    country_exists = USB
+                }
+                check_variable = {
+                    PRC.num_deployed_planes > USB.num_deployed_planes
+                }
+            }
+            PRC = {
+                NOT = {
+                    OR = {
+                        has_tech = advanced_small_airframe
+                        has_tech = unmanned_aircraft
+                        has_completed_focus = PLA_KongJunZhuangbei_Fazhan
+                    }
+                } 
+            } 
+        }
+        set_variable = {
+            prcs_nanhai_duigong = 0
+        }
+        hidden_effect = {
+            country_event = { id = rd_war.21 days = 2 }
+        }
+    }
+    option = {
+        name = rd_war.20.c
+        
+        set_variable = {
+            prcs_nanhai_duigong = -1
+        }
+        hidden_effect = {
+            country_event = { id = rd_war.21 days = 2 }
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.21
+    title = rd_war.21.t
+    desc = rd_war.21.d
+    picture = GFX_Event_air_comfront2
+    is_triggered_only = yes
+    option = {
+        name = rd_war.21.a
+        trigger = {
+            PRC = {
+                OR = {
+                    has_tech = engines_3
+                    has_tech = advanced_small_airframe
+                }
+                has_tech = advanced_ballistic_missile
+            }
+        }
+        add_to_variable = {
+            prcs_nanhai_duigong = 1
+        }
+        hidden_effect = {
+            country_event = { id = rd_war.25 days = 2 }
+        }
+    }
+    option = {
+        name = rd_war.21.b
+        trigger = {
+            NOT = {
+                OR = {
+                    has_tech = engines_3
+                    has_tech = advanced_small_airframe
+                }
+            }
+            OR = {
+                has_tech = aa_hmg2
+                if = {
+                    limit = {
+                        country_exists = PTF
+                    }
+                    check_variable = {
+                        PRC.num_deployed_planes > PTF.num_deployed_planes
+                    }
+                }
+                if = {
+                    limit = {
+                        country_exists = USB
+                    }
+                    check_variable = {
+                        PRC.num_deployed_planes > USB.num_deployed_planes
+                    }
+                }
+            }
+        }
+        hidden_effect = {
+            country_event = { id = rd_war.25 days = 2 }
+        }
+    }
+    option = {
+        name = rd_war.21.c
+        trigger = {
+            NOT = {
+                OR = {
+                    has_tech = engines_3
+                    has_tech = advanced_small_airframe
+                    has_tech = aa_hmg2
+                    if = {
+                        limit = {
+                            country_exists = PTF
+                        }
+                        check_variable = {
+                            PRC.num_deployed_planes > PTF.num_deployed_planes
+                        }
+                    }
+                    if = {
+                        limit = {
+                            country_exists = USB
+                        }
+                        check_variable = {
+                            PRC.num_deployed_planes > USB.num_deployed_planes
+                        }
+                    }
+                }
+            }
+        }
+        add_to_variable = {
+            prcs_nanhai_duigong = -1
+        }
+        hidden_effect = {
+            country_event = { id = rd_war.25 days = 2 }
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.22
+    title = rd_war.22.t
+    desc = rd_war.22.d
+    picture = GFX_Event_air_ghost
+    is_triggered_only = yes
+    option = {
+        name = rd_war.22.a
+        # hidden_effect = {
+        #     country_event = { id = rd_war.23 days = 20 }
+        # }
+    }
+}
+
+# 银杏叶
+country_event = {
+    id = rd_war.23
+    title = rd_war.23.t
+    desc = rd_war.23.d
+    picture = GFX_Event_PRC_jets
+    is_triggered_only = yes
+    option = {
+        name = rd_war.23.a
+    }
+}
+
+country_event = {
+    id = rd_war.24
+    title = {
+        text = rd_war.24.c.t
+        trigger = { has_country_flag = NHDG_PRC_victory_hidden_flag }
+    }
+    title = {
+        text = rd_war.24.t.t
+        trigger = { has_country_flag = NHDG_Tie_hidden_flag }
+    }
+    title = {
+        text = rd_war.24.a.t
+        trigger = { has_country_flag = NHDG_USA_victory_hidden_flag }
+    }
+    desc = {
+        text = rd_war.24.c.d
+        trigger = { has_country_flag = NHDG_PRC_victory_hidden_flag }
+    }
+    desc = {
+        text = rd_war.24.t.d
+        trigger = { has_country_flag = NHDG_Tie_hidden_flag }
+    }
+    desc = {
+        text = rd_war.24.a.d
+        trigger = { has_country_flag = NHDG_USA_victory_hidden_flag }
+    }
+
+    is_triggered_only = yes
+    picture = GFX_Event_dragon_soars
+    immediate = {
+        hidden_effect = {
+            if = {
+                limit = {
+                    country_exists = PTF
+                }
+                PTF = {
+                    country_event = {
+                        id = prc_elec_warfare.101
+                        days = 7
+                    }
+                }
+            }
+            if = {
+                limit = {
+                    country_exists = USB
+                }
+                USB = {
+                    country_event = {
+                        id = prc_elec_warfare.101
+                        days = 7
+                    }
+                }
+            }
+        }
+    }
+    option = {
+        name = rd_war.24.a
+        trigger = { has_country_flag = NHDG_PRC_victory_hidden_flag }
+        PRC = {
+            add_war_support = 0.025
+            add_political_power = 10
+            hidden_effect = {
+                country_event = {
+                    id = prc_elec_warfare.201
+                    days = 14
+                }
+            }
+        }
+        if = {
+            limit = {
+                country_exists = PTF
+            }
+            PTF = {
+                add_war_support = -0.15
+                add_political_power = -30
+                set_temp_variable = {
+                    var = debt_var_temp
+                    value = -192
+                }
+                add_debt = yes
+            }
+        }
+        if = {
+            limit = {
+                country_exists = USB
+            }
+            USB = {
+                add_war_support = -0.15
+                add_political_power = -30
+                set_temp_variable = {
+                    var = debt_var_temp
+                    value = -192
+                }
+                add_debt = yes
+            }
+        }
+        
+    }
+    option = {
+        name = rd_war.24.b
+        trigger = { has_country_flag = NHDG_Tie_hidden_flag }
+        PRC = {
+            add_political_power = -20
+        }
+        if = {
+            limit = {
+                country_exists = PTF
+            }
+            PTF = {
+                add_political_power = -20
+            }
+        }
+        else = {
+            USB = {
+                add_political_power = -20
+            }
+        }
+        
+    }
+    option = {
+        name = rd_war.24.c
+        trigger = { has_country_flag = NHDG_USA_victory_hidden_flag }
+        if = {
+            limit = {
+                country_exists = PTF
+            }
+            PTF = {
+                add_war_support = 0.025
+                add_political_power = 10
+            }
+        }
+        else = {
+            USB = {
+                add_war_support = 0.025
+                add_political_power = 10
+            }
+        }
+        PRC = {
+            add_war_support = -0.15
+            add_political_power = -30
+            set_temp_variable = {
+				var = debt_var_temp
+				value = -171
+			}
+			add_debt = yes
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.25
+    title = rd_war.25.t
+    desc = rd_war.25.d
+    picture = GFX_Event_air_comfront3
+    is_triggered_only = yes
+    option = {
+        name = rd_war.25.a
+        if = {
+            limit = {
+                check_variable = {
+                    prcs_nanhai_duigong > 0
+                }
+            }
+            set_country_flag = NHDG_PRC_victory_hidden_flag
+        }
+        else_if = {
+            limit = {
+                check_variable = {
+                    prcs_nanhai_duigong = 0
+                }
+            }
+            set_country_flag = NHDG_Tie_hidden_flag
+        }
+        else_if = {
+            limit = {
+                check_variable = {
+                    prcs_nanhai_duigong < 0
+                }
+            }
+            set_country_flag = NHDG_USA_victory_hidden_flag         
+        }
+        hidden_effect = {
+            country_event = {
+                id = rd_war.24
+                days = 1
+            }
+        }
+        
+    }
+}
+
+country_event = {
+    id = rd_war.26
+    picture = GFX_Indian_mourn
+    title = rd_war.26.t
+    desc = rd_war.26.d
+    is_triggered_only = yes
+    option = {
+        name = rd_war.26.a
+    }
+}
+
+country_event = {
+    id = rd_war.27
+    title = rd_war.27.t
+    desc = rd_war.27.d
+    picture = GFX_SOV_secret_documents
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = rd_war.27.a
+        ai_chance = { factor = 10 }
+        set_country_flag = NAX_War_whether_to_choose_flag
+        set_country_flag = NAX_raj_Guerrilla_war_flag
+        clr_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        focus_unlock = yes
+        custom_effect_tooltip = NAX_raj_Guerrilla_war_1_tt
+        country_event = {
+            id = rd_war.28
+            days = 7
+        }
+        custom_effect_tooltip = generic_skip_one_line_tt
+        custom_effect_tooltip = rd_war_27_tt
+        add_days_mission_timeout = {
+            mission = PRC_damage_from_reactionary_mission
+            days = 150
+        }
+    }
+    option = {
+        name = rd_war.27.b
+        ai_chance = { factor = 30 }
+        add_to_variable = {
+            NAX_and_raj_war_var = 1
+        }
+        set_country_flag = NAX_raj_Guerrilla_war_flag
+        clr_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
+        focus_unlock = yes
+        custom_effect_tooltip = NAX_raj_Guerrilla_war_2_tt
+        country_event = {
+            id = rd_war.29
+            days = 10
+        }
+        custom_effect_tooltip = generic_skip_one_line_tt
+        custom_effect_tooltip = rd_war_27_tt
+        add_days_mission_timeout = {
+            mission = PRC_damage_from_reactionary_mission
+            days = 130
+        }
+    }
+    option = {
+        name = rd_war.27.c
+        ai_chance = { factor = 60 }
+        add_to_variable = {
+            NAX_and_raj_war_var = 1
+        }
+        set_country_flag = NAX_raj_Guerrilla_war_flag
+        focus_unlock = yes
+        custom_effect_tooltip = NAX_raj_Guerrilla_war_3_tt
+        country_event = {
+            id = rd_war.30
+            days = 8
+        }
+        custom_effect_tooltip = generic_skip_one_line_tt
+        custom_effect_tooltip = rd_war_27_tt
+
+        add_days_mission_timeout = {
+            mission = PRC_damage_from_reactionary_mission
+            days = 110
+        }
+    }
+    
+    after = {
+        custom_effect_tooltip = rd_war_27_tt2
+    }
+}
+
+# rd_war.28
+country_event = {
+    id = rd_war.28
+    title = rd_war.28.t
+    desc = rd_war.28.d
+    picture = GFX_SOV_secret_documents
+
+    is_triggered_only = yes
+    immediate = {
+        hidden_effect = {
+            NAX = {
+                transfer_state = 1369
+                1369 = {
+                    add_core_of = NAX
+                }
+            }
+        }
+    }
+    option = {
+        name = rd_war.28.a
+        ai_chance = { factor = 100 }
+        hidden_effect = {
+            complete_national_focus = PRC_Southwestern_border_in_critical_condition
+        }
+    }
+}
+
+# rd_war.29
+country_event = {
+    id = rd_war.29
+    title = rd_war.29.t
+    desc = rd_war.29.d
+    picture = GFX_SOV_secret_documents
+
+    is_triggered_only = yes
+    immediate = {
+        hidden_effect = {
+            set_country_flag = PRC_NAX_indian_wool_war_ongoing
+            NAX = {
+                transfer_state = 1369
+                1369 = {
+                    add_core_of = NAX
+                }
+                set_country_flag = NAX_raj_Guerrilla_war_flag
+                focus_unlock = yes
+            }
+        }
+    }
+    option = {
+        name = rd_war.29.a
+        ai_chance = { factor = 100 }
+        set_country_flag = {
+            flag = NAX_raj_Guerrilla_war_time_flag
+            days = 120
+        }
+        unlock_decision_category_tooltip = NAX_aiding_the_Naxalites_category
+        hidden_effect = {
+            activate_mission = NAX_Limited_Time_Mission
+            NAX = {
+                complete_national_focus = PRC_Southwestern_border_in_critical_condition
+            }
+            complete_national_focus = PRC_Southwestern_border_in_critical_condition
+        }
+    }
+}
+
+# rd_war.30
+country_event = {
+    id = rd_war.30
+    title = rd_war.30.t
+    desc = rd_war.30.d
+    picture = GFX_SOV_secret_documents
+
+    is_triggered_only = yes
+    immediate = {
+        hidden_effect = {
+            set_country_flag = PRC_NAX_indian_wool_war_ongoing
+            NAX = {
+                set_country_flag = NAX_raj_Guerrilla_war_flag
+                focus_unlock = yes
+                transfer_state = 1369
+                1369 = {
+                    add_core_of = NAX
+                }
+            }
+        }
+    }
+    option = {
+        name = rd_war.30.a
+        ai_chance = { factor = 100 }
+        set_country_flag = {
+            flag = NAX_raj_Guerrilla_war_time_flag
+            days = 120
+        }
+        unlock_decision_category_tooltip = NAX_aiding_the_Naxalites_category
+        hidden_effect = {
+            activate_mission = NAX_Limited_Time_Mission
+            NAX = {
+                complete_national_focus = PRC_Southwestern_border_in_critical_condition
+            }
+            complete_national_focus = PRC_Southwestern_border_in_critical_condition
+        }
+    }
+}
+
+# rd_war.31
+country_event = {
+    id = rd_war.31
+    title = rd_war.31.t
+    desc = rd_war.31.d
+
+    is_triggered_only = yes
+
+    option = {
+        name = rd_war.31.a
+        add_to_variable = {
+            War_situation_var = 1
+        }
+        ai_chance = { factor = 1000 }
+    }
+}
+
+country_event = {
+    id = rd_war.32
+    title = rd_war.32.t
+    desc = rd_war.32.d
+
+    is_triggered_only = yes
+
+    option = {
+        name = rd_war.32.a
+        set_country_flag = War_situation_flag
+        add_to_variable = {
+            War_situation_var = 1
+        }
+        NAX = {
+            set_country_flag = War_situation_flag
+            add_to_variable = {
+                War_situation_var = 1
+            }
+        }
+        ai_chance = { factor = 1000 }
+    }
+}
+
+country_event = {
+    id = rd_war.33
+    title = rd_war.33.t
+    desc = rd_war.33.d
+
+    is_triggered_only = yes
+
+    option = {
+        name = rd_war.33.a
+        add_to_variable = {
+            set_country_flag = War_situation_flag
+            War_situation_var = 1
+        }
+        NAX = {
+            set_country_flag = War_situation_flag
+            add_to_variable = {
+                War_situation_var = 1
+            }
+        }
+        ai_chance = { factor = 1000 }
+    }
+}
+
+country_event = {
+    id = rd_war.34
+    title = rd_war.34.t
+    desc = rd_war.34.d
+
+    is_triggered_only = yes
+
+    option = {
+        name = rd_war.34.a
+        add_to_variable = {
+            set_country_flag = War_situation_flag
+            War_situation_var = 1
+        }
+        NAX = {
+            add_to_variable = {
+                set_country_flag = War_situation_flag
+                War_situation_var = 1
+            }
+        }
+        ai_chance = { factor = 1000 }
+    }
+}
+
+country_event = {
+    #从林之会
+    id = rd_war.35
+    title = rd_war.35.t
+    desc = rd_war.35.d
+    #picture = GFX_Chinese_soldiers
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_war.35.a
+    }
+}
+
+country_event = {
+    id = rd_war.36
+    title = rd_war.36.t
+    desc = rd_war.36.d
+    picture = GFX_Event_Template53
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = rd_war.36.a
+        country_event = {
+            id = rd_war.37
+            days = 5
+        }
+        custom_effect_tooltip = PRC_tfr_nl_china_nanyachidaluyi_tt
+    }
+}
+
+country_event = {
+    id = rd_war.37
+    title = rd_war.37.t
+    desc = rd_war.37.d
+    picture = GFX_Event_Template54
+    is_triggered_only = yes
+    option = {
+        name = rd_war.37.a
+        country_event = {
+            id = rd_war.38
+            days = 7
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.38
+    title = rd_war.38.t
+    desc = rd_war.38.d
+    picture = GFX_Event_Template55
+    is_triggered_only = yes
+    option = {
+        name = rd_war.38.a
+        country_event = {
+            id = rd_war.39
+            days = 5
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.39
+    title = rd_war.39.t
+    desc = rd_war.39.d
+    picture = GFX_Event_Template56
+    is_triggered_only = yes
+    option = {
+        name = rd_war.39.a
+        country_event = {
+            id = rd_war.40
+            days = 5
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.40
+    title = rd_war.40.t
+    desc = rd_war.40.d
+    picture = GFX_Event_Template57
+    is_triggered_only = yes
+    option = {
+        name = rd_war.40.a
+        country_event = {
+            id = rd_war.41
+            days = 5
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.41
+    title = rd_war.41.t
+    desc = rd_war.41.d
+    picture = GFX_Event_Template60
+    is_triggered_only = yes
+    option = {
+        name = rd_war.41.a
+        country_event = {
+            id = rd_war.42
+            days = 5
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.42
+    title = rd_war.42.t
+    desc = rd_war.42.d
+    picture = GFX_Event_Template60
+    is_triggered_only = yes
+    option = {
+        name = rd_war.42.a
+        country_event = {
+            id = rd_war.43
+            days = 5
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.43
+    title = rd_war.43.t
+    desc = rd_war.43.d
+    picture = GFX_Event_Template59
+    is_triggered_only = yes
+    option = {
+        name = rd_war.43.a
+        country_event = {
+            id = rd_war.44
+            days = 5
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.44
+    title = rd_war.44.t
+    desc = rd_war.44.d
+    picture = GFX_Event_Template61
+    is_triggered_only = yes
+    option = {
+        name = rd_war.44.a
+        country_event = {
+            id = rd_war.45
+            days = 5
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.45
+    title = rd_war.45.t
+    desc = rd_war.45.d
+    picture = GFX_Event_Template58
+    is_triggered_only = yes
+    option = {
+        name = rd_war.45.a
+        add_manpower = 1
+    }
+}
+
+news_event = {
+    id = rd_war.47
+    title = rd_war.47.t
+    desc = rd_war.47.d
+    picture = GFX_Chinese_soldiers_news
+    is_triggered_only = yes
+    major = yes
+    option = {
+        name = rd_war.47.a
+        trigger = {
+            original_tag = PRC
+        }
+    }
+    option = {
+        name = rd_war.47.b
+        trigger = {
+            NOT = {
+                original_tag = PRC
+            }
+        }
+    }
+}
+
+country_event = {
+    #####归乡之路#####
+    id = rd_war.48
+    title = rd_war.48.t
+    desc = rd_war.48.d
+    picture = GFX_PRC_PRK_train
+    is_triggered_only = yes
+    option = {
+        name = rd_war.48.a
+        country_event = rd_soc.8
+        add_manpower = -1
+        PRK = {
+            add_manpower = 1
+        }
+    }
+}
+
+news_event = {
+    id = rd_war.49
+    title = rd_war.49.t
+    desc = rd_war.49.d
+    picture = GFX_another_day_in_the_bronx
+    is_triggered_only = yes
+    major = yes
+    option = {
+        name = rd_war.49.a
+
+    }
+}
+
+country_event = {
+    id = rd_war.50
+    title = rd_war.50.t
+    desc = rd_war.50.d
+    picture = GFX_APA_soviet_flag
+    is_triggered_only = yes
+
+    option = {
+        name = rd_war.50.a
+            
+    }
+}
+
+news_event = {
+    id = rd_war.51
+    title = rd_war.51.t
+    desc = rd_war.51.d
+    picture = GFX_news_battle_of_pyongyang
+    is_triggered_only = yes
+    major = yes
+    option = {
+        name = rd_war.51.a
+            
+    }
+}
+
+country_event = {
+    #射日线事件拂晓
+    id = rd_war.52
+    title = rd_war.52.t
+    desc = rd_war.52.d
+    picture = GFX_PRK_soliders
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_war.52.a
+    }
+}
+
+country_event = {
+    #射日线击败朝鲜后立即触发事件破碎的神话
+    id = rd_war.53
+    title = rd_war.53.t
+    desc = rd_war.53.d
+    picture = GFX_PRK_dprk_flag
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_war.53.a
+        hidden_effect = {
+            country_event = {
+                id = rd_war.54
+                days = 7
+            }
+        }
+    }
+}
+
+country_event = {
+    #诉苦大会
+    id = rd_war.54
+    title = rd_war.54.t
+    desc = rd_war.54.d
+    picture = GFX_Saudi_Refugees
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_war.54.a
+        hidden_effect = {
+            country_event = {
+                id = rd_war.55
+                days = 7
+            }
+        }
+    }
+}
+
+country_event = {
+    #落日
+    id = rd_war.55
+    title = rd_war.55.t
+    desc = rd_war.55.d
+    picture = GFX_ptf_new_social_standarts
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_war.55.a
+        PRK = {
+            retire_character = PRK_kim_jongun
+            add_manpower = -1
+        }
+    }
+    option = {
+        PRK = {
+            add_stability = 0.1
+        }
+        name = rd_war.55.b
+    }
+}
+
+country_event = {
+    #解冻
+    id = rd_war.56
+    title = rd_war.56.t
+    desc = rd_war.56.d
+    #picture = GFX_Chinese_soldiers
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_war.56.a
+    }
+}
+
+country_event = {
+    #新时代的志愿军
+    id = rd_war.57
+    title = rd_war.57.t
+    desc = rd_war.57.d
+    picture = GFX_APA_marx_lenin
+    is_triggered_only = yes
+    fire_only_once = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_war.57.a
+    }
+}
+
+country_event = {
+    #在gaw开战后30天触发事件解放军协助朝鲜人民军夺权
+    id = rd_war.58
+    title = rd_war.58.t
+    desc = rd_war.58.d
+    #picture = GFX_Chinese_soldiers
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_war.58.a
+        hidden_effect = {
+            country_event = {
+                id = rd_war.59
+                days = 7
+            }
+        }
+    }
+}
+
+#在解放军协助朝鲜人民军夺权事件触发7天后触发事件，金正恩的命运
+country_event = {
+    id = rd_war.59
+    title = rd_war.59.t
+    desc = rd_war.59.d
+    #picture = GFX_Chinese_soldiers
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_war.59.a
+    }
+    option = {
+        name = rd_war.59.b
+        add_manpower = 1
+    }
+}
+
+country_event = {
+    id = rd_war.60
+    title = rd_war.60.t
+    desc = rd_war.60.d
+    picture = GFX_Event_Template64
+    is_triggered_only = yes
+    option = {
+        name = rd_war.60.a
+        add_war_support = 0.035
+    }
+}
+
+country_event = {
+    id = rd_war.61
+    title = rd_war.61.t
+    desc = rd_war.61.desc
+    picture = GFX_PRC_the_people
+    is_triggered_only = yes
+    option = {
+        name = rd_war.61.a
+        ai_chance = {
+            base = 50
+        }
+        hidden_effect = {
+            country_event = {
+                id = rd_war.62
+                days = 4
+                random_hours = 13
+            }
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.62
+    title = rd_war.62.t
+    desc = rd_war.62.desc
+    picture = GFX_PRC_lighting_light
+    is_triggered_only = yes
+    option = {
+        name = rd_war.62.a
+        custom_effect_tooltip = rd_war_62_tt
+        ai_chance = {
+            base = 50
+        }
+        hidden_effect = {
+            country_event = {
+                id = rd_war.63
+                days = 4
+                random_hours = 10
+            }
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.63
+    title = rd_war.63.t
+    desc = rd_war.63.desc
+    picture = GFX_PRC_GAW3
+    is_triggered_only = yes
+    option = {
+        name = rd_war.63.a
+        ai_chance = {
+            base = 50
+        }
+        custom_effect_tooltip = rd_war_63_tt
+        hidden_effect = {
+            country_event = {
+                id = rd_war.64
+                days = 3
+                random_hours = 18
+            }
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.64
+    title = rd_war.64.t
+    desc = rd_war.64.desc
+    picture = GFX_PRC_GAW4
+    is_triggered_only = yes
+    option = {
+        name = rd_war.64.a
+        ai_chance = {
+            base = 50
+        }
+        hidden_effect = {
+            country_event = {
+                id = rd_war.65
+                days = 4
+                random_hours = 13
+            }
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.65
+    title = rd_war.65.t
+    desc = rd_war.65.desc
+    picture = GFX_PRC_GAW5
+    is_triggered_only = yes
+    option = {
+        name = rd_war.65.a
+        custom_effect_tooltip = rd_war_65_tt
+        ai_chance = {
+            base = 50
+        }
+        hidden_effect = {
+            country_event = {
+                id = rd_war.66
+                days = 4
+                random_hours = 13
+            }
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.66
+    title = rd_war.66.t
+    desc = rd_war.66.desc
+    picture = GFX_PRC_GAW6
+    is_triggered_only = yes
+    option = {
+        name = rd_war.66.a
+        custom_effect_tooltip = rd_war_66_tt
+        PRC = {
+            add_manpower = -1
+        }
+        ai_chance = {
+            base = 50
+        }
+        hidden_effect = {
+            country_event = {
+                id = rd_war.67
+                days = 3
+                random_hours = 13
+            }
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.67
+    title = rd_war.67.t
+    desc = rd_war.67.desc
+    picture = GFX_PRC_GAW7
+    is_triggered_only = yes
+    option = {
+        name = rd_war.67.a
+        ai_chance = {
+            base = 50
+        }
+        hidden_effect = {
+            country_event = {
+                id = rd_war.68
+                days = 4
+                random_hours = 13
+            }
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.68
+    title = rd_war.68.t
+    desc = rd_war.68.desc
+    picture = GFX_PRC_GAW8
+    is_triggered_only = yes
+    option = {
+        name = rd_war.68.a
+        JAP = {
+            add_manpower = -432
+        }
+        custom_effect_tooltip = rd_war_68_tt
+        ai_chance = {
+            base = 50
+        }
+    }
+}
+
+news_event = {
+    id = rd_war.69
+    title = rd_war.69.t
+    desc = rd_war.69.d
+    picture = GFX_Chinese_soldiers_news
+    is_triggered_only = yes
+    major = yes
+    option = {
+        name = rd_war.69.a
+        trigger = {
+            original_tag = PRC
+        }
+    }
+}
+
+news_event = {
+    #Formation of East Asian Defense Intiative
+    id = rd_war.70
+    title = rd_war.70.t
+    desc = rd_war.70.d
+    picture = GFX_Chinese_soldiers_news
+    is_triggered_only = yes
+    major = yes
+    option = {
+        name = rd_war.70.a
+    }
+}
+
+news_event = {
+    id = rd_war.71
+    title = rd_war.71.t
+    desc = rd_war.71.d
+    picture = GFX_chineseships
+    is_triggered_only = yes
+    major = yes
+    immediate = {
+        PRC = {
+            set_country_flag = prc_asia_civil_war_flag
+        }
+    }
+    option = {
+        name = rd_war.71.a
+        hidden_effect = {
+            ROP = {
+                set_capital = {
+                    state = 1274
+                }
+            }
+            SRI = {
+                set_capital = {
+                    state = 1387
+                }
+            }
+            SMA = {
+                set_capital = {
+                    state = 1386
+                }
+            }
+        }
+    }
+}
+
+news_event = {
+    id = rd_war.72
+    title = rd_war.72.t
+    desc = rd_war.72.d
+    picture = GFX_pla_mongolia_news
+    major = yes
+    is_triggered_only = yes
+    option = {
+        name = rd_war.72.a
+        trigger = {
+            NOT = {
+                original_tag = PRC
+            }
+        }
+    }
+    option = {
+        name = rd_war.72.b
+        trigger = {
+            original_tag = PRC
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.73
+    picture = GFX_event_tiananmen
+    title = rd_war.73.t
+    desc = rd_war.73.d
+    is_triggered_only = yes
+
+    option = {
+        name = rd_war.73.a
+        hidden_effect = {
+            set_country_flag = PRC_china_gaw_victor
+            focus_unlock = yes
+        }
+        if = {
+            limit = {
+                check_variable = {
+                    var = party_popularity@communist
+                    value = party_popularity@libertarian_socialist
+                    compare = less_than_or_equals
+                }
+            }
+            country_event = {
+                id = rd_riot.39
+                days = 1
+            }
+        }
+        else_if = {
+            limit = {
+                check_variable = {
+                    var = party_popularity@libertarian_socialist
+                    value = party_popularity@communist
+                    compare = less_than_or_equals
+                }
+            }
+            country_event = {
+                id = rd_soc.23
+                days = 1
+            }
+        }
+    }
+}
+
+country_event = {
+    #####触发外交线事件#####
+    id = rd_war.74
+    title = rd_war.74.t
+    desc = rd_war.74.d
+    picture = GFX_SOV_secret_documents
+    is_triggered_only = yes
+    option = {
+        name = rd_war.74.a
+        custom_effect_tooltip = PRC_for_policy_tree_available_true
+        set_country_flag = PRC_for_policy_tree_available
+        hidden_effect = {
+            complete_national_focus = PRC_nl_road_to_revolution
+        }
+    }
+}
+
+news_event = {
+    #####对缅甸解放作战#####
+    id = rd_war.75
+    title = rd_war.75.t
+    desc = rd_war.75.d
+    picture = GFX_pla_mongolia_news
+    major = yes
+    is_triggered_only = yes
+    option = {
+        name = rd_war.75.a
+    }
+}
+
+news_event = {
+    id = rd_war.76
+    title = rd_war.76.t
+    desc = rd_war.76.d
+    picture = GFX_Chinese_soldiers_news
+    is_triggered_only = yes
+    major = yes
+    option = {
+        name = rd_war.76.a
+    }
+}
+
+news_event = {
+    id = rd_war.77
+    title = rd_war.77.t
+    desc = rd_war.77.d
+    picture = GFX_chinese_flag
+    is_triggered_only = yes
+    major = yes
+    option = {
+        name = rd_war.77.a
+    }
+}
+
+country_event = {
+    id = rd_war.78
+    title = rd_war.78.t
+    desc = rd_war.78.d
+    picture = GFX_Event_PRC_prcs_107_cal
+    is_triggered_only = yes
+    option = {
+        name = rd_war.78.a
+        custom_effect_tooltip = rd_war.78.a.tt
+    }
+}
+
+country_event = {
+    id = rd_war.79
+    title = rd_war.79.t
+    desc = rd_war.79.d
+    picture = GFX_Event_PRC_prcs_108_cal
+    is_triggered_only = yes
+    option = {
+        name = rd_war.79.a
+        custom_effect_tooltip = rd_war.79.a.tt
+    }
+}
+
+country_event = {
+    id = rd_war.80
+    title = rd_war.80.t
+    desc = rd_war.80.d
+    trigger = {
+        has_full_control_of_state = 1332
+    }
+    is_triggered_only = yes
+    option = {
+        name = rd_war.80.a
+    }
+}
+
+country_event = {
+    id = rd_war.81
+    title = rd_war.81.t
+    desc = rd_war.81.d
+    is_triggered_only = yes
+    option = {
+        name = rd_war.81.a
+    }
+}
+
+country_event = {
+    id = rd_war.82
+    title = rd_war.82.t
+    desc = rd_war.82.d
+    picture = GFX_Event_PRC_JAP_prcs_117_cal
+    is_triggered_only = yes
+    option = {
+        name = rd_war.82.a
+        country_event = {
+            days = 1
+            id = rd_war.83
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.83
+    title = rd_war.83.t
+    desc = rd_war.83.d
+    picture = GFX_Event_PRC_JAP_prcs_118_cal
+    is_triggered_only = yes
+    option = {
+        name = rd_war.83.a
+        country_event = {
+            random = 6
+            id = rd_war.84
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.84
+    title = rd_war.84.t
+    desc = rd_war.84.d
+    picture = GFX_Event_PRC_JAP_prcs_119_cal
+    is_triggered_only = yes
+    option = {
+        name = rd_war.84.a
+    }
+}
+
+country_event = {
+    id = rd_war.85
+    title = rd_war.85.t
+    desc = rd_war.85.d
+    picture = GFX_Event_Template35
+    is_triggered_only = yes
+    option = {
+        name = rd_war.85.a
+        country_event = {
+            id = rd_war.91
+            hours = 8
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.86
+    title = rd_war.86.t
+    desc = rd_war.86.d
+    picture = GFX_Event_anti_imperialism
+    is_triggered_only = yes
+    option = {
+        name = rd_war.86.a
+    }
+}
+
+country_event = {
+    id = rd_war.87
+    title = rd_war.87.t
+    desc = rd_war.87.d
+    picture = GFX_Event_dissolve_imperial_tower
+    is_triggered_only = yes
+    option = {
+        name = rd_war.87.a
+    }
+}
+
+country_event = {
+    id = rd_war.88
+    title = rd_war.88.t
+    desc = rd_war.88.d
+    picture = GFX_PRC_gaw_start
+    is_triggered_only = yes
+    option = {
+        name = rd_war.88.a
+        focus_unlock = yes
+        complete_national_focus = APC_day_of_liberation
+    }
+}
+
+news_event = {
+    id = rd_war.89
+    title = rd_war.89.t
+    desc = rd_war.89.d
+    picture = GFX_chinese_flag
+    is_triggered_only = yes
+    major = yes
+    immediate = {
+    }
+    option = {
+        name = rd_war.89.a
+        hidden_effect = {
+            if = {
+                limit = {
+                    is_ai = no
+                }
+                set_country_flag = TFR_china_to_mars_flag
+                scoped_sound_effect = TFR_se_eadi_victory
+                scoped_play_song = "one_minute_of_silence_another"
+            }
+        }
+    }
+}
+
+news_event = {
+    id = rd_war.90
+    title = rd_war.90.t
+    desc = rd_war.90.d
+    picture = GFX_chinese_protestors
+    is_triggered_only = yes
+    major = yes
+    option = {
+        name = rd_war.90.a
+        hidden_effect = {
+            if = {
+                limit = {
+                    is_ai = no
+                }
+                set_country_flag = PRC_great_asian_war_super_event_flag
+                scoped_sound_effect = TFR_se_gaw
+                scoped_play_song = "one_minute_of_silence_another"
+            }
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.91
+    title = rd_war.91.t
+    desc = rd_war.91.d
+    picture = GFX_Event_Template27
+    is_triggered_only = yes
+    immediate = {
+        hidden_effect = {
+            news_event = {
+                id = rd_for.33
+                days = 4
+            }
+        }
+    }
+    option = {
+        name = rd_war.91.a
+        news_event = {
+            id = rd_war.90
+            hours = 8
+        }
+        hidden_effect = {
+            PRC_gaw_start = yes
+            random_list = {
+                99 = {
+                    country_event = {
+                        id = rd_war.93
+                        hours = 10
+                    }
+                }
+                1 = {
+                    country_event = {
+                        id = rd_war.88
+                        hours = 10
+                    }
+                }
+            }
+        }
+        hidden_effect = {
+            PRC = {
+                add_to_faction = PRK
+            }
+            news_event = news.346
+            declare_war_on = {
+                target = KOR
+                type = annex_everything
+            }
+            every_country = {
+                limit = {
+                    is_in_faction_with = JAP
+                }
+                every_country = {
+                    limit = {
+                        is_in_faction_with = PRC
+                    }
+                    declare_war_on = {
+                        target = PREV
+                        type = annex_everything
+                    }
+                }
+            }
+            AST = {
+                add_ideas = AST_just_fucking_surrender_idea
+            }
+        }
+    }
+}
+
+news_event = {
+    id = rd_war.92
+    title = rd_war.92.t
+    desc = rd_war.92.d
+    picture = GFX_Event_news_USA_logged_in
+    is_triggered_only = yes
+    major = yes
+    immediate = {
+        hidden_effect = {
+            scoped_play_song = "S16 - Hell March Medley"
+        }
+    }
+    option = {
+        name = rd_war.92.a
+    }
+}
+
+country_event = {
+    id = rd_war.93
+    title = rd_war.93.t
+    desc = rd_war.93.d
+    picture = GFX_Event_Template23
+    is_triggered_only = yes
+    option = {
+        name = rd_war.93.a
+        focus_unlock = yes
+        complete_national_focus = APC_day_of_liberation
+    }
+}
+
+country_event = {
+    id = rd_war.94
+    title = rd_war.94.t
+    desc = rd_war.94.d
+    picture = GFX_Event_sino_US_negotiation
+    is_triggered_only = yes
+    fire_only_once = yes
+    option = {
+        name = rd_war.94.a
+        country_event = {
+            id = rd_war.95
+            days = 1
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.95
+    title = rd_war.95.t
+    desc = rd_war.95.d
+    picture = GFX_Event_pen
+    is_triggered_only = yes
+    option = {
+        name = rd_war.95.a
+        PTF = {
+            add_war_support = -0.25
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.96
+    title = rd_war.96.t
+    desc = rd_war.96.d
+    picture = GFX_Event_army_2
+    is_triggered_only = yes
+    option = {
+        name = rd_war.96.a
+    }
+}
+
+country_event = {
+    #启程再出发
+    id = rd_war.97
+    title = rd_war.97.t
+    desc = rd_war.97.d
+    picture = GFX_PRC_cpc_flags
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_war.97.a
+    }
+}
+
+country_event = {
+    #从未消逝的星火
+    id = rd_war.98
+    title = rd_war.98.t
+    desc = rd_war.98.d
+    #picture = GFX_Chinese_soldiers
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_war.98.a
+    }
+}
+
+country_event = {
+    id = rd_war.99
+    title = rd_war.99.t
+    desc = rd_war.99.d
+    picture = GFX_USB_cia_guys
+    is_triggered_only = yes
+    option = {
+        name = rd_war.99.a
+        custom_effect_tooltip = rd_war_99_tt
+        unlock_decision_category_tooltip = PRC_USB_battle_for_allies_cat
+        set_country_flag = PRC_USB_battle_for_allies_cat_flag
+        set_variable = {
+            global.PRC_USB_battle_for_allies_cat_var = 1
+        }
+        set_country_flag = USB_NSS_brainwash_start_flag
+    }
+}
+
+country_event = {
+    id = rd_war.100
+    title = rd_war.100.t
+    desc = rd_war.100.d
+    picture = GFX_USB_cameras
+    is_triggered_only = yes
+    option = {
+        name = rd_war.100.a
+        
+    }
+}
+
+country_event = {
+    id = rd_war.101
+    title = rd_war.101.t
+    desc = {
+        trigger = {
+            any_country = {
+                has_country_flag = NSS_cog_mission_flag
+            }
+        }
+        text = rd_war.101.d.1
+    }
+
+    desc = {
+        trigger = {
+            all_country = {
+                NOT = {
+                    has_country_flag = NSS_cog_mission_flag
+                }
+            }
+        }
+        text = rd_war.101.d.2
+    }
+    picture = GFX_USB_caligula_bernie_sanders
+    is_triggered_only = yes
+    option = {
+        name = rd_war.101.a
+        every_allied_country = {
+            limit = {
+                has_country_flag = NSS_release_cog_bomb_flag
+                NOT = {
+                    has_country_flag = NSS_cog_mission_flag
+                }
+            }
+            custom_effect_tooltip = rd_war_101_tt
+            if = {
+                limit = {
+                    PRC = {
+                        has_country_flag = PRC_anti_moyin_research_flag
+                    }
+                }
+                if = {
+                    limit = { 
+                        check_variable = {
+                            PRC_share_NSS_info_with_allies_var = 3
+                        }
+                    }
+                    set_country_flag = PRC_free_from_NSS_flag
+	                add_to_variable = { global.NSS_secured_tags = 1 }
+                    PRC = {
+                        set_variable = {
+                            NSS_attack_time_var = 250
+                        }
+                    }
+                    
+                }
+                else = {
+                    
+                    PRC = {
+                        set_variable = {
+                            NSS_attack_time_var = 250
+                        }
+                        activate_mission = NSS_cog_mission
+                    }
+                }
+            }
+            if = {
+                limit = { 
+                    check_variable = {
+                        PRC_share_NSS_info_with_allies_var = 1
+                    }
+                }
+                PRC = {
+                    set_variable = {
+                        NSS_attack_time_var = 100
+                    }
+                    activate_mission = NSS_cog_mission
+                }
+            }
+            else_if = {
+                limit = { 
+                    check_variable = {
+                        PRC_share_NSS_info_with_allies_var = 2
+                    }
+                }
+                PRC = {
+                    set_variable = {
+                        NSS_attack_time_var = 250
+                    }
+                    activate_mission = NSS_cog_mission
+                }
+            }
+            else_if = {
+                limit = { 
+                    check_variable = {
+                        PRC_share_NSS_info_with_allies_var = 3
+                    }
+                }
+                set_country_flag = PRC_free_from_NSS_flag
+                custom_effect_tooltip = rd_war_101_tt3
+                PRC = {
+                    set_variable = {
+                        NSS_attack_time_var = 250
+                    }
+                }
+            }
+            else = {
+                PRC = {
+                    set_variable = {
+                        NSS_attack_time_var = 30
+                    }
+                    activate_mission = NSS_cog_mission
+                }
+            }
+            #set_country_flag = NSS_cog_mission_flag
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.102
+    title = rd_war.102.t
+    desc = rd_war.102.d
+    picture = GFX_USB_cruelty_squad
+    is_triggered_only = yes
+    option = {
+        name = rd_war.102.a
+        effect_tooltip = {
+            add_days_mission_timeout = {
+                mission = NSS_cog_mission
+                days = -15
+            }
+        }        
+    }
+}
+
+country_event = {
+    id = rd_war.103
+    title = rd_war.103.t
+    desc = rd_war.103.d
+    picture = GFX_USB_northwest
+    is_triggered_only = yes
+    option = {
+        name = rd_war.103.a
+        effect_tooltip = {
+            every_country = {
+                limit = {
+                    has_country_flag = NSS_timed_bomb_flag
+                }
+                add_stability = -0.5
+                add_war_support = -0.5
+                transfer_units_fraction = {
+                    target = USB
+                    size = 0.5
+                    stockpile_ratio = 0.5
+                    army_ratio = 0.5
+                    navy_ratio = 0.5
+                    air_ratio = 0.5
+                }
+            }
+        }        
+    }
+}
+
+country_event = {
+    id = rd_war.104
+    title = rd_war.104.t
+    desc = rd_war.104.d
+    picture = GFX_USB_cruelty_squad
+    is_triggered_only = yes
+    option = {
+        name = rd_war.104.a
+        set_country_flag = USB_NSS_brainwash_steal_flag
+        unlock_decision_tooltip = PRC_share_NSS_info_with_allies
+    }
+}
+
+country_event = {
+    id = rd_war.105
+    title = rd_war.105.t
+    desc = rd_war.105.d
+    picture = GFX_USB_megalopolis
+    is_triggered_only = yes
+    fire_only_once = yes
+    immediate = {
+        hidden_effect = {
+            country_event = {
+                id = rd_war.106
+                days = 40
+            }
+        }
+    }
+    option = {
+        name = rd_war.105.a
+        effect_tooltip = {
+            every_enemy_country = {
+                add_timed_idea = {
+                    idea = USB_nlp_idea1
+                    days = 20
+                }
+            }
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.106
+    title = rd_war.106.t
+    desc = rd_war.106.d
+    picture = GFX_USB_naked_lunch
+    is_triggered_only = yes
+    fire_only_once = yes
+    immediate = {
+        hidden_effect = {
+            country_event = {
+                id = rd_war.107
+                days = 30
+            }
+        }
+    }
+    option = {
+        name = rd_war.106.a
+        effect_tooltip = {
+            every_enemy_country = {
+                add_timed_idea = {
+                    idea = USB_nlp_idea2
+                    days = 40
+                }
+            }
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.107
+    title = rd_war.107.t
+    desc = rd_war.107.d
+    picture = GFX_USB_release
+    is_triggered_only = yes
+    fire_only_once = yes
+    immediate = {
+        hidden_effect = {
+            country_event = {
+                id = rd_war.108
+                days = 15
+            }
+        }
+    }
+    option = {
+        name = rd_war.107.a
+        effect_tooltip = {
+            every_enemy_country = {
+                add_timed_idea = {
+                    idea = USB_nlp_idea3
+                    days = 30
+                }
+            }
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.108
+    title = rd_war.108.t
+    desc = rd_war.108.d
+    picture = GFX_USB_lost_soul
+    is_triggered_only = yes
+    fire_only_once = yes
+
+    option = {
+        name = rd_war.108.a
+        effect_tooltip = {
+            every_enemy_country = {
+                add_timed_idea = {
+                    idea = USB_nlp_idea4
+                    days = 15
+                }
+            }
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.109
+    title = rd_war.109.t
+    desc = rd_war.109.d
+    hidden = yes
+    timeout_days = 7
+    trigger = {
+        PAK = {
+            is_in_faction_with = PRC
+        }
+        BHU = {
+            is_in_faction_with = PRC
+        }
+        NEP = {
+            is_in_faction_with = PRC
+        }
+        BAN = {
+            is_in_faction_with = PRC
+        }
+        SRL = {
+            is_in_faction_with = PRC
+        }
+    }
+    fire_only_once = yes
+    mean_time_to_happen = {
+        days = 7
+    }
+    option = {
+        name = rd_war.109.a
+        if = {
+            limit = {
+                NOT = {
+                    has_country_flag = fuck_off_news1
+                }
+            }
+            news_event = {
+                id = rd_news.8
+            }
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.110
+    title = rd_war.110.t
+    desc = rd_war.110.d
+    hidden = yes
+    timeout_days = 7
+    trigger = {
+        VIN = {
+            is_in_faction_with = PRC
+        }
+        ROP = {
+            is_in_faction_with = PRC
+        }
+        PRT = {
+            is_in_faction_with = PRC
+        }
+        SMA = {
+            is_in_faction_with = PRC
+        }
+        SRI = {
+            is_in_faction_with = PRC
+        }
+        SIG = {
+            is_in_faction_with = PRC
+        }
+        CAM = {
+            is_in_faction_with = PRC
+        }
+        LAO = {
+            is_in_faction_with = PRC
+        }
+        BRM = {
+            is_in_faction_with = PRC
+        }
+    }
+    fire_only_once = yes
+    mean_time_to_happen = {
+        days = 7
+    }
+    option = {
+        name = rd_war.110.a
+        if = {
+            limit = {
+                NOT = {
+                    has_country_flag = fuck_off_news2
+                }
+            }
+            news_event = {
+                id = rd_news.9
+            }
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.111
+    title = rd_war.111.t
+    desc = rd_war.111.d
+    hidden = yes
+    timeout_days = 2
+    trigger = {
+        ROP = {
+            is_in_faction_with = PRC
+        }
+        SRI = {
+            is_in_faction_with = PRC
+        }
+        SMA = {
+            is_in_faction_with = PRC
+        }
+    }
+    fire_only_once = yes
+    mean_time_to_happen = {
+        days = 1
+    }
+    option = {
+        name = rd_war.111.a
+        if = {
+            limit = {
+                NOT = {
+                    has_country_flag = prc_asia_civil_war_flag
+                }
+            }
+            news_event = {
+                id = rd_war.71
+            }
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.112
+    title = rd_war.112.t
+    desc = rd_war.112.d
+    hidden = yes
+    trigger = {
+        tag = PRC
+        ROP = {
+            is_in_faction_with = PRC
+        }
+        SRI = {
+            is_in_faction_with = PRC
+        }
+        SMA = {
+            is_in_faction_with = PRC
+        }
+        CAM = {
+            is_in_faction_with = PRC
+        }
+        VIN = {
+            is_in_faction_with = PRC
+        }
+    }
+    fire_only_once = yes
+    timeout_days = 1
+    mean_time_to_happen = {
+        days = 5
+    }
+    option = {
+        name = rd_war.112.a        
+        news_event = {
+            id = rd_war.77
+            days = 10
+        }
+    }
+}
+
+# rd_war.113
+country_event = {
+    id = rd_war.113
+    title = rd_war.113.t
+    desc = rd_war.113.d
+    hidden = yes
+    timeout_days = 10
+    trigger = {
+        AND = {
+            has_completed_focus = PRC_Mobilize_the_military
+            has_country_flag = NAX_War_whether_to_choose_flag
+        }
+    }
+    fire_only_once = yes
+    mean_time_to_happen = {
+        days = 10
+    }
+    option = {
+        country_event = rd_war.31
+        add_war_support = -0.045
+    }
+}
+
+country_event = {
+    #GAW
+    id = rd_war.114
+    title = china.1000.t
+    desc = china.1000.d
+    picture = GFX_PRC_china_day
+    is_triggered_only = yes
+    trigger = {
+    }
+    option = {
+        name = china.1000.a
+        set_global_flag = pan_asian_war_ongoing
+        PRC = {
+            declare_war_on = {
+                target = JAP
+                type = annex_everything
+            }
+        }
+        hidden_effect = {
+            if = {
+                limit = {
+                    has_country_flag = PRC_reunite_red_india
+                }
+                country_event = {
+                    id = rd_war.119
+                    days = 1
+                }
+            }
+        }
+    }
+}
+
+#从1701开始
+country_event = {
+    #外交事件提示
+    id = rd_war.115
+    title = rd_war.115.t
+    desc = rd_war.115.d
+    #picture = GFX_Chinese_soldiers
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        set_country_flag = PRC_mongolia_hetong
+        name = rd_war.115.a
+        set_country_flag = PRC_waijiao
+    }
+}
+
+country_event = {
+    #推动世界解放国际经济一体化
+    id = rd_war.116
+    title = rd_war.116.t
+    desc = rd_war.116.d
+    #picture = GFX_Chinese_soldiers
+    is_triggered_only = yes
+    option = {
+        name = rd_war.116.a
+        hidden_effect = {
+            if = {
+                limit = {
+                    has_country_flag = integration_of_WLI_1
+                    has_country_flag = integration_of_WLI_2
+                }
+                country_event = {
+                    id = rd_war.118
+                    days = 1
+                }
+                clr_country_flag = integration_of_WLI_1
+                clr_country_flag = integration_of_WLI_2
+            }
+        }
+    }
+}
+
+country_event = {
+    #消除政治隔阂
+    id = rd_war.117
+    title = rd_war.117.t
+    desc = rd_war.117.d
+    #picture = GFX_Chinese_soldiers
+    is_triggered_only = yes
+    option = {
+        name = rd_war.117.a
+        hidden_effect = {
+            if = {
+                limit = {
+                    has_country_flag = integration_of_WLI_1
+                    has_country_flag = integration_of_WLI_2
+                }
+                country_event = {
+                    id = rd_war.118
+                    days = 1
+                }
+                clr_country_flag = integration_of_WLI_1
+                clr_country_flag = integration_of_WLI_2
+            }
+        }
+    }
+}
+
+country_event = {
+    #世界解放国际一体化
+    id = rd_war.118
+    title = rd_war.118.t
+    desc = rd_war.118.d
+    #picture = GFX_Chinese_soldiers
+    is_triggered_only = yes
+    option = {
+        name = rd_war.118.a
+        every_country = {
+            if = {
+                limit = {
+                    is_in_faction_with = PRC
+                }
+                add_ideas = PRC_integration_of_WLI
+            }
+        }
+    }
+}
+
+country_event = {
+    #火星兵印度
+    id = rd_war.119
+    title = rd_war.119.t
+    desc = rd_war.119.d
+    #picture = GFX_Chinese_soldiers
+    is_triggered_only = yes
+    option = {
+        name = rd_war.119.a
+        431 = {
+            create_unit = {
+                division = "name = \"Militia\" division_template = \"Militia Brigade\"  start_experience_factor = 0.1"
+                allow_spawning_on_enemy_provs = yes
+                owner = PRC
+                count = PRC_india_maoism_count
+            }
+        }
+        424 = {
+            create_unit = {
+                division = "name = \"Militia\" division_template = \"Militia Brigade\"  start_experience_factor = 0.1"
+                allow_spawning_on_enemy_provs = yes
+                owner = PRC
+                count = PRC_india_maoism_count
+            }
+        }
+    }
+}
+
+country_event = {
+    id = rd_war.120
+    title = rd_war.120.t
+    desc = rd_war.120.d
+
+    is_triggered_only = yes
+    option = {
+        name = rd_war.120.a
+    }
+}
+
+country_event = {
+    id = rd_war.121
+    title = rd_war.121.t
+    desc = rd_war.121.d
+
+    is_triggered_only = yes
+    option = {
+        name = rd_war.121.a
+    }
+}

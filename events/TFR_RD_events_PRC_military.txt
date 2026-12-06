@@ -1,0 +1,579 @@
+add_namespace = rd_mil
+
+country_event = {
+    id = rd_mil.1
+    title = rd_mil.1.t
+    desc = rd_mil.1.d
+    picture = GFX_PLAP
+    is_triggered_only = yes
+    option = {
+        add_war_support = 0.05
+        hidden_effect = {
+            set_country_flag = PRC_pla_xibubianqu
+        }
+        name = rd_mil.1.a
+    }
+}
+
+country_event = {
+    id = rd_mil.2
+    picture = GFX_PLA_marching1
+    title = rd_mil.2.t
+    desc = rd_mil.2.d
+    is_triggered_only = yes
+    option = {
+        name = rd_mil.2.a
+    }
+}
+
+country_event = {
+    id = rd_mil.3
+    picture = GFX_event_PLA_marching2
+    title = rd_mil.3.t
+    desc = rd_mil.3.d
+    is_triggered_only = yes
+    option = {
+        name = rd_mil.3.a
+    }
+}
+
+country_event = {
+    id = rd_mil.4
+    picture = GFX_PRC_pcgame
+    title = rd_mil.4.t
+    desc = rd_mil.4.d
+    is_triggered_only = yes
+    option = {
+        name = rd_mil.4.a
+    }
+}
+
+country_event = {
+    id = rd_mil.5
+    picture = GFX_PRC_pcgame
+    title = rd_mil.5.t
+    desc = rd_mil.5.d
+    is_triggered_only = yes
+    option = {
+        name = rd_mil.5.a
+    }
+}
+
+country_event = {
+    id = rd_mil.6
+    picture = GFX_PRC_tank_stars
+    title = rd_mil.6.t
+    desc = rd_mil.6.d
+    is_triggered_only = yes
+    option = {
+        name = rd_mil.6.a
+        country_event = rd_mil.8
+    }
+}
+
+country_event = {
+    id = rd_mil.7
+    picture = GFX_PRC_tank_stars
+    title = rd_mil.7.t
+    desc = rd_mil.7.d
+    is_triggered_only = yes
+    option = {
+        name = rd_mil.7.a
+        country_event = rd_mil.8
+    }
+}
+
+country_event = {
+    id = rd_mil.8
+    picture = GFX_PLA_yilong
+    title = rd_mil.8.t
+    desc = rd_mil.8.d
+    is_triggered_only = yes
+    option = {
+        name = rd_mil.8.a
+    }
+}
+
+country_event = {
+    #####授勋仪式#####
+    id = rd_mil.9
+    title = rd_mil.9.t
+    desc = rd_mil.9.d
+    picture = GFX_PRC_PLA_honor
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_mil.9.a
+    }
+}
+
+country_event = {
+    id = rd_mil.10
+    title = rd_mil.10.t
+    desc = rd_mil.10.d
+    is_triggered_only = yes
+    picture = GFX_PRC_PLA_honor
+    option = {
+        name = rd_mil.10.a
+    }
+}
+
+country_event = {
+    id = rd_mil.11
+    title = rd_mil.11.t
+    desc = rd_mil.11.d
+    is_triggered_only = yes
+    option = {
+        name = rd_mil.11.a
+    }
+}
+
+country_event = {
+    id = rd_mil.12
+    title = rd_mil.12.t
+    desc = rd_mil.12.d
+    picture = GFX_Event_Template9
+
+    is_triggered_only = yes
+
+    option = {
+        name = rd_mil.12.a
+        hidden_effect = {
+            load_oob = PRC_usa_seattle
+        }
+    }
+}
+
+country_event = {
+    id = rd_mil.13
+    title = rd_mil.13.t
+    desc = rd_mil.13.d
+    picture = GFX_Event_Template20
+
+    is_triggered_only = yes
+
+    option = {
+        name = rd_mil.13.a
+    }
+}
+
+country_event = {
+    #点完三个决议修筑东北防御体系，修筑蒙古防御体系，修筑西北防御体系会立即触发事件新长城
+    id = rd_mil.14
+    title = rd_mil.14.t
+    desc = rd_mil.14.d
+    picture = GFX_Generic_PLAN
+    trigger = {
+        original_tag = PRC
+        has_country_flag = PRC_defense_north
+        has_country_flag = PRC_defense_westnorth
+        has_country_flag = PRC_defense_eastnorth
+    }
+    fire_only_once = yes
+    option = {
+        name = rd_mil.14.a
+    }
+}
+
+###############################################################
+country_event = {
+    #碉堡仙人
+    id = rd_mil.15
+    title = rd_mil.15.t
+    desc = rd_mil.15.d
+    #picture = GFX_Chinese_soldiers
+    fire_only_once = yes
+    trigger = {
+        tag = PRC
+        has_war_with = SOV
+        NOT = {
+            has_full_control_of_state = 618
+            has_full_control_of_state = 617
+            has_full_control_of_state = 1161
+            has_full_control_of_state = 1160
+            has_full_control_of_state = 619
+            has_full_control_of_state = 1390
+            has_full_control_of_state = 330
+            has_full_control_of_state = 1388
+            has_full_control_of_state = 1167
+            has_full_control_of_state = 714
+            has_full_control_of_state = 1416
+            has_full_control_of_state = 1415
+        }
+        has_country_flag = defense_north
+        has_country_flag = defense_westnorth
+        has_country_flag = defense_eastnorth
+    }
+    option = {
+        name = rd_mil.15.a
+        add_manpower = -1
+    }
+}
+
+country_event = {
+    id = rd_mil.16
+    title = rd_mil.16.t
+    desc = rd_mil.16.d
+    picture = GFX_Event_fleet
+    is_triggered_only = yes
+    option = {
+        name = rd_mil.16.a
+    }
+}
+
+country_event = {
+    id = rd_mil.17
+    title = rd_mil.17.t
+    desc = rd_mil.17.d
+    picture = GFX_Event_PL_15
+    is_triggered_only = yes
+    option = {
+        name = rd_mil.17.a
+    }
+}
+
+country_event = {
+    id = rd_mil.18
+    title = rd_mil.18.t
+    desc = rd_mil.18.d
+    picture = GFX_Event_navy
+    is_triggered_only = yes
+    option = {
+        name = rd_mil.18.a
+    }
+}
+
+country_event = {
+    id = rd_mil.19
+    title = rd_mil.19.t
+    desc = rd_mil.19.d
+    picture = GFX_Event_h6n
+    is_triggered_only = yes
+    option = {
+        name = rd_mil.19.a
+    }
+}
+
+country_event = {
+    id = rd_mil.20
+    title = rd_mil.20.t
+    desc = rd_mil.20.d
+    picture = GFX_Event_PRC_RUS_air
+    is_triggered_only = yes
+    option = {
+        name = rd_mil.20.a
+    }
+}
+
+country_event = {
+    id = rd_mil.21
+    title = rd_mil.21.t
+    desc = rd_mil.21.d
+    picture = GFX_Event_raptor_danger
+    is_triggered_only = yes
+    option = {
+        name = rd_mil.21.a
+    }
+}
+
+country_event = {
+    id = rd_mil.22
+    title = rd_mil.22.t
+    desc = rd_mil.22.d
+    picture = GFX_Event_space_force
+    is_triggered_only = yes
+    option = {
+        name = rd_mil.22.a
+        country_event = {
+            id = rd_mil.23
+            days = 7
+        }
+    }
+}
+
+country_event = {
+    id = rd_mil.23
+    title = rd_mil.23.t
+    desc = rd_mil.23.d
+    picture = GFX_Event_space_force2
+    is_triggered_only = yes
+    option = {
+        name = rd_mil.23.a
+    }
+}
+
+country_event = {
+    id = rd_mil.24
+    title = rd_mil.24.t
+    desc = rd_mil.24.d
+    picture = GFX_Event_Template65
+    is_triggered_only = yes
+    option = {
+        name = rd_mil.24.a
+    }
+}
+
+# 高原补给
+country_event = {
+    id = rd_mil.25
+    title = rd_mil.25.t
+    desc = rd_mil.25.d
+    picture = GFX_Event_Template103
+    is_triggered_only = yes
+    option = {
+        name = rd_mil.25.a
+    }
+}
+
+country_event = {
+    #####航天食品改革#####
+    id = rd_mil.26
+    title = rd_mil.26.t
+    desc = rd_mil.26.d
+    picture = GFX_PRC_space_food
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_mil.26.a
+        hidden_effect = {
+            country_event = {
+                id = rd_mil.27
+                days = 100
+                random_days = 20
+            }
+        }
+    }
+}
+
+country_event = {
+    #####新式航天飞行器设计#####
+    id = rd_mil.27
+    title = rd_mil.27.t
+    desc = rd_mil.27.d
+    picture = GFX_PRC_space_jet
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_mil.27.a
+    }
+}
+
+country_event = {
+    #####天火项目#####
+    id = rd_mil.28
+    title = rd_mil.28.t
+    desc = rd_mil.28.d
+    picture = GFX_PRC_planA
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_mil.28.a.1
+    }
+    option = {
+        name = rd_mil.28.a.2
+    }
+}
+
+country_event = {
+    #####天火项目（成功）#####
+    id = rd_mil.29
+    title = rd_mil.29.t
+    desc = rd_mil.29.d
+    picture = GFX_PRC_nuke_it
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_mil.29.a
+    }
+}
+
+country_event = {
+    #####鲲鹏项目#####
+    id = rd_mil.30
+    title = rd_mil.30.t
+    desc = rd_mil.30.d
+    picture = GFX_PRC_kunpeng
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_mil.30.a.1
+    }
+    option = {
+        name = rd_mil.30.a.2
+        #remove_decision =
+    }
+}
+
+country_event = {
+    #####鲲鹏项目（成功）#####
+    id = rd_mil.31
+    title = rd_mil.31.t
+    desc = rd_mil.31.d
+    picture = GFX_PRC_kunpeng_good
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_mil.31.a
+    }
+}
+
+country_event = {
+    #####玄武项目#####
+    id = rd_mil.32
+    title = rd_mil.32.t
+    desc = rd_mil.32.d
+    picture = GFX_PLA_tank
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_mil.32.a.1
+    }
+    option = {
+        name = rd_mil.32.a.2
+    }
+}
+
+country_event = {
+    #####玄武项目（成功）#####
+    id = rd_mil.33
+    title = rd_mil.33.t
+    desc = rd_mil.33.d
+    picture = GFX_PRC_type_100
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_mil.33.a
+    }
+}
+
+country_event = {
+    #####长缨项目#####
+    id = rd_mil.34
+    title = rd_mil.34.t
+    desc = rd_mil.34.d
+    picture = GFX_PRC_missiles
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_mil.34.a.1
+    }
+    option = {
+        name = rd_mil.34.a.2
+    }
+}
+
+country_event = {
+    #####长缨项目（成功）#####
+    id = rd_mil.35
+    title = rd_mil.35.t
+    desc = rd_mil.35.d
+    picture = GFX_event_PRC_6th_SKU
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_mil.35.a
+    }
+}
+
+country_event = {
+    #####短剑项目#####
+    id = rd_mil.36
+    title = rd_mil.36.t
+    desc = rd_mil.36.d
+    picture = GFX_PRC_pen
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_mil.36.a.1
+    }
+    option = {
+        name = rd_mil.36.a.2
+    }
+}
+
+country_event = {
+    #####短剑项目（成功）#####
+    id = rd_mil.37
+    title = rd_mil.37.t
+    desc = rd_mil.37.d
+    picture = GFX_PRC_contest_mil
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_mil.37.a
+    }
+}
+
+country_event = {
+    #####晨光项目#####
+    id = rd_mil.38
+    title = rd_mil.38.t
+    desc = rd_mil.38.d
+    picture = GFX_PRC_space_fight
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_mil.38.a.1
+    }
+    option = {
+        name = rd_mil.38.a.2
+    }
+}
+
+country_event = {
+    #####晨光项目（部分成功）#####
+    id = rd_mil.39
+    title = rd_mil.39.t
+    desc = rd_mil.39.d
+    picture = GFX_PRC_space_fight_maybe
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_mil.39.a
+    }
+}
+
+country_event = {
+    id = rd_mil.40
+    title = rd_mil.40.t
+    desc = rd_mil.40.d
+    picture = GFX_Event_taxi
+    is_triggered_only = yes
+    option = {
+        name = rd_mil.40.a
+        #country_event = {
+         #   id = rd_for.11
+         #   days = 2
+        #}
+    }
+}

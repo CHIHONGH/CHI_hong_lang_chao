@@ -15,7 +15,7 @@
             has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
         }
         completion_reward = {
-            country_event = prcs.128
+            country_event = rd_edu.44
             if = {
                 limit = { 
                     NOT = {
@@ -97,7 +97,7 @@
             }
             unlock_decision_category_tooltip = PRC_gaizaodaxingqiye_category
             country_event = {
-                id = prcs.97
+                id = rd_econ.6
                 days = 1
                 random_hours = 20
             }
@@ -132,7 +132,7 @@
             }
 
             country_event = {
-                id = prcs.3092
+                id = rd_pol.22
                 days = 1
                 random_hours = 20
             }
@@ -171,7 +171,7 @@
             unlock_decision_tooltip = PRC_casting_heavy_industry_cartel
             unlock_decision_tooltip = PRC_disposal_of_individual_businesses
             country_event = {
-                id = prcs.3081
+                id = rd_econ.17
                 days = 1
                 random_hours = 20
             }
@@ -300,7 +300,12 @@
         }
         completion_reward = {
             set_country_flag = nl_PRC_provisional_four_horse_profit_sharing_flag
-            # TODO: 待补充国策效果
+            custom_effect_tooltip = change_economic_law_tooltip
+			show_ideas_tooltip = PRC_four_division_regulation
+			hidden_effect = {
+				add_ideas = PRC_four_division_regulation
+			}
+            custom_effect_tooltip = nl_PRC_provisional_four_horse_profit_sharing_tt
         }
     }
 
@@ -465,12 +470,6 @@
                 }
                 increase_state_category = yes
             }
-            random_owned_controlled_state = {
-                limit = {
-                    has_state_category = rural
-                }
-                increase_state_category = yes
-            }
             set_temp_variable = {
                 var = PRC_enviromental_progress_temp
                 value = 0.05
@@ -478,15 +477,15 @@
             PRC_add_enviromental_progress = yes
             set_temp_variable = {
                 var = academic_development_var_temp
-                value = 0.1
+                value = 0.05
             }
             set_temp_variable = {
                 var = industrial_development_var_temp
-                value = 0.1
+                value = 0.05
             }
             set_temp_variable = {
                 var = farming_development_var_temp
-                value = 0.1
+                value = 0.05
             }
             add_academic_development = yes
             add_industrial_development = yes
@@ -503,20 +502,8 @@
                     add_idea = PRC_made_in_china_dummy_idea22
                 }
             }
-            # if = {
-            #     limit = { 
-            #         NOT = {
-            #             has_completed_focus = PRC_nl_rebuild_proletarian_dictatorship
-            #         }
-            #     }
-            #     add_days_mission_timeout = {
-            #         mission = PRC_damage_from_reactionary_mission
-            #         days = 14
-            #     }
-            # }
-
             country_event = {
-                id = prcs.3076
+                id = rd_edu.23
                 days = 1
                 random_hours = 6
             }
@@ -548,16 +535,16 @@
                 add_ideas = PRC_actual_life_care
             }
             add_to_variable = {
-                PRC_mic_war_support_factor_dynamic_var = 0.1
+                PRC_mic_war_support_factor_dynamic_var = 0.05
             }
             add_to_variable = {
-                PRC_mic_stability_factor_dynamic_var = 0.1
+                PRC_mic_stability_factor_dynamic_var = 0.05
             }
             add_to_variable = {
-                PRC_mic_production_factory_start_efficiency_factor_dynamic_var = 0.075
+                PRC_mic_production_factory_start_efficiency_factor_dynamic_var = 0.025
             }
             add_to_variable = {
-                PRC_mic_expense_growth_factor_dynamic_var = 0.05
+                PRC_mic_expense_growth_factor_dynamic_var = 0.025
             }
             effect_tooltip = {
                 swap_ideas = {
@@ -577,7 +564,7 @@
             #     }
             # }
             country_event = {
-                id = prcs.3161
+                id = rd_econ.9
                 days = 1
                 random_hours = 20
             }
@@ -639,12 +626,12 @@
                 }
             }
             country_event = {
-                id = prcs.3097
+                id = rd_soc.9
                 days = 1
                 random_hours = 20
             }
             country_event = {
-                id = prcs.98
+                id = rd_econ.7
                 days = 2
                 random_hours = 20
             }
@@ -707,7 +694,7 @@
             # unlock_decision_tooltip = PRC_project_the_long_march_phase_1
             unlock_decision_category_tooltip = PRC_nems_system
             country_event = {
-                id = prcs.46
+                id = rd_soc.15
                 days = 2
             }
         }
@@ -1497,7 +1484,7 @@
                 }
             }
             country_event = {
-                id = prcs.23
+                id = rd_soc.10
                 days = 1
                 random_hours = 20
             }
@@ -2049,7 +2036,7 @@
             custom_effect_tooltip = change_female_law_tooltip
             show_ideas_tooltip = PRC_socialism_female
             country_event = {
-                id = prcs.3124
+                id = rd_soc.36
                 days = 1
                 random_hours = 20
             }
@@ -2730,7 +2717,7 @@
                 }
             }
             country_event = {
-                id = prcs.3116
+                id = rd_soc.35
                 days = 1
                 random_hours = 20
             }

@@ -1,0 +1,1184 @@
+add_namespace = rd_econ
+
+country_event = {
+    id = rd_econ.1
+    picture = GFX_PRC_the_road_home
+    title = rd_econ.1.t
+    desc = rd_econ.1.d
+    is_triggered_only = yes
+    option = {
+        name = rd_econ.1.a
+        country_event = {
+            id = rd_econ.2
+            days = 2
+        }
+        set_temp_variable = {
+            var = PRC_influence_new_var_temp
+            value = 0.045
+        }
+        PRC_add_influence_new = yes
+        add_political_power = 50
+        add_stability = 0.095
+    }
+}
+
+country_event = {
+    id = rd_econ.2
+    title = rd_econ.2.t
+    picture = GFX_event_PRC_propaganda
+    desc = rd_econ.2.d
+    is_triggered_only = yes
+    option = {
+        add_stability = 0.015
+        name = rd_econ.2.a
+    }
+}
+
+country_event = {
+    id = rd_econ.3
+    picture = GFX_PRC_hu_chunhua
+    title = rd_econ.3.t
+    desc = rd_econ.3.d
+    is_triggered_only = yes
+    option = {
+        name = rd_econ.3.a
+        add_stability = -0.05
+        set_temp_variable = {
+            var = PRC_influence_new_var_temp			#新左派影响力+7.5%
+            value = 0.05
+        }
+        PRC_add_influence_new = yes
+        set_temp_variable = {
+            PRC_reserve_fund_new_dagoujiao = -10			#储备金-10B
+        }
+        PRC_reserve_fund_one_new = yes
+        #储备金-25B
+    }
+    option = {
+        set_temp_variable = {
+            var = PRC_influence_lib_var_temp
+            value = 0.05
+        }
+        PRC_add_influence_lib = yes
+        set_temp_variable = {
+            PRC_reserve_fund_new_dagoujiao = -10			#储备金-10B
+        }
+        PRC_reserve_fund_one_new = yes
+        add_political_power = -50
+        name = rd_econ.3.b
+    }
+}
+
+country_event = {
+    id = rd_econ.4
+    picture = GFX_PRC_politicians_deputy
+    title = rd_econ.4.t
+    desc = rd_econ.4.d
+    is_triggered_only = yes
+    option = {
+        add_stability = -0.015
+        set_temp_variable = {
+            var = PRC_influence_new_var_temp			#新左派影响力+7.5%
+            value = 0.075
+        }
+        set_temp_variable = {
+            var = PRC_approval_rating_var_temp
+            value = -0.1
+        }
+        PRC_add_influence_new = yes
+        name = rd_econ.4.a
+    }
+    option = {
+        name = rd_econ.4.b
+        set_temp_variable = {
+            var = PRC_influence_lib_var_temp
+            value = 0.05
+        }
+        PRC_add_influence_lib = yes
+        set_temp_variable = {
+            var = PRC_approval_rating_var_temp
+            value = -0.1
+        }
+        PRC_add_party_approval = yes
+        add_political_power = -50
+    }
+}
+
+country_event = {
+    id = rd_econ.5
+    picture = GFX_PRC_dark_street
+    title = rd_econ.5.t
+    desc = rd_econ.5.d
+    is_triggered_only = yes
+    option = {
+        name = rd_econ.5.a
+        set_country_flag = PRC_weiji_end
+        add_stability = 0.025
+    }
+}
+
+country_event = {
+    id = rd_econ.6
+    title = rd_econ.6.t
+    desc = rd_econ.6.d
+    picture = GFX_PRC_intelligence_era
+    is_triggered_only = yes
+    option = {
+        name = rd_econ.6.a
+    }
+}
+
+country_event = {
+    id = rd_econ.7
+    title = rd_econ.7.t
+    desc = rd_econ.7.d
+    picture = GFX_PRC_hong_kong_future4
+    is_triggered_only = yes
+    option = {
+        name = rd_econ.7.a
+    }
+}
+
+country_event = {
+    id = rd_econ.8
+    title = rd_econ.8.t
+    desc = rd_econ.8.d
+    is_triggered_only = yes
+    option = {
+        name = rd_econ.8.a
+    }
+}
+
+country_event = {
+    id = rd_econ.9
+    title = rd_econ.9.t
+    desc = rd_econ.9.d
+    picture = GFX_Event_Template62
+    is_triggered_only = yes
+    option = {
+        name = rd_econ.9.a
+        custom_effect_tooltip = PRC_tfr_nl_china_diyibu_a_tt
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_made_in_china_dummy_idea0
+                add_idea = PRC_nl_diyibu_a_idea
+            }
+        }
+        add_to_variable = {
+            PRC_mic_monthly_population_dynamic_var = 0.05
+        }
+        add_to_variable = {
+            PRC_mic_consumer_goods_factor_dynamic_var = 0.05
+        }
+        add_to_variable = {
+            PPRC_st_var = 0.05
+        }
+        add_to_variable = {
+            PRC_mic_society_development_monthly_dynamic_var = 0.003
+        }
+    }
+    option = {
+        name = rd_econ.9.b
+        custom_effect_tooltip = PRC_tfr_nl_china_diyibu_b_tt
+        add_political_power = -100
+        set_temp_variable = {
+            var = society_development_var_temp
+            value = -0.15
+        }
+        add_society_development = yes
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_made_in_china_dummy_idea0
+                add_idea = PRC_nl_diyibu_b_idea
+            }
+        }
+        add_to_variable = {
+            PRC_mic_monthly_population_dynamic_var = 0.05
+        }
+        add_to_variable = {
+            PRC_mic_consumer_goods_factor_dynamic_var = 0.03
+        }
+        add_to_variable = {
+            PPRC_st_var = 0.05
+        }
+        add_to_variable = {
+            PRC_mic_business_value_factor_dynamic_var = -0.05
+        }
+        add_to_variable = {
+            PRC_mic_poverty_development_monthly_dynamic_var = 0.005
+        }
+    }
+    option = {
+        name = rd_econ.9.c
+        custom_effect_tooltip = PRC_tfr_nl_china_diyibu_c_tt
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_made_in_china_dummy_idea0
+                add_idea = PRC_nl_diyibu_c_idea
+            }
+        }
+        add_to_variable = {
+            PPRC_st_var = 0.05
+        }
+        add_to_variable = {
+            PRC_mic_business_value_factor_dynamic_var = -0.15
+        }
+        add_to_variable = {
+            PRC_mic_personal_value_factor_dynamic_var = 0.1
+        }
+        add_to_variable = {
+            PRC_mic_global_building_slots_factor_dynamic_var = -0.1
+        }
+        add_to_variable = {
+            PRC_mic_production_speed_buildings_factor_dynamic_var = 0.05
+        }
+        add_to_variable = {
+            PRC_mic_inflation_monthly_dynamic_var = -0.001
+        }
+        add_to_variable = {
+            PRC_mic_poverty_development_monthly_dynamic_var = 0.005
+        }
+    }
+    option = {
+        name = rd_econ.9.e
+        custom_effect_tooltip = PRC_tfr_nl_china_diyibu_e_tt
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_party_rectification_campaign_empty
+                add_idea = PRC_nl_diyibu_e_idea
+            }
+        }
+        add_to_variable = {
+            PPRC_personal_value_var = 0.05
+        }
+        add_to_variable = {
+            PPRC_factory_output_var = -0.05
+        }
+        add_to_variable = {
+            PPRC_society_dev_var = 0.002
+        }
+        add_to_variable = {
+            PPRC_ad_drift_var = -0.02
+        }
+    }
+}
+
+country_event = {
+    id = rd_econ.10
+    title = rd_econ.10.t
+    desc = rd_econ.10.d
+    picture = GFX_Event_Template63
+    is_triggered_only = yes
+    option = {
+        name = rd_econ.10.a
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_made_in_china_dummy_idea0
+                add_idea = PRC_nl_gengyunjiaqiang_a_idea
+            }
+        }
+        add_to_variable = {
+            PRC_mic_poverty_development_monthly_dynamic_var = 0.003
+        }
+        add_to_variable = {
+            PRC_mic_personal_expense_factor_dynamic_var = 0.1
+        }
+        add_to_variable = {
+            PRC_mic_personal_value_factor_dynamic_var = 0.05
+        }
+    }
+    option = {
+        name = rd_econ.10.b
+        add_political_power = -100
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_made_in_china_dummy_idea0
+                add_idea = PRC_nl_gengyunjiaqiang_b_idea
+            }
+        }
+        add_to_variable = {
+            PRC_mic_production_factory_max_efficiency_factor_dynamic_var = 0.1
+        }
+        add_to_variable = {
+            PRC_mic_personal_value_dynamic_var = 0.005
+        }
+        add_to_variable = {
+            PRC_mic_personal_value_factor_dynamic_var = 0.075
+        }
+        add_to_variable = {
+            PRC_mic_industrial_development_monthly_dynamic_var = 0.005
+        }
+        add_to_variable = {
+            PRC_mic_poverty_development_monthly_dynamic_var = 0.005
+        }
+    }
+    option = {
+        name = rd_econ.10.c
+        add_political_power = -100
+        add_stability = -0.1
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_made_in_china_dummy_idea0
+                add_idea = PRC_nl_gengyunjiaqiang_a_idea
+            }
+        }
+        add_to_variable = {
+            PRC_mic_industrial_capacity_factory_dynamic_var = -0.05
+        }
+        add_to_variable = {
+            PRC_mic_research_speed_factor_dynamic_var = -0.05
+        }
+        add_to_variable = {
+            PRC_mic_production_factory_max_efficiency_factor_dynamic_var = 0.1
+        }
+        add_to_variable = {
+            PRC_mic_production_factory_efficiency_gain_factor_dynamic_var = 0.1
+        }
+        add_to_variable = {
+            PRC_mic_production_factory_start_efficiency_factor_dynamic_var = 0.1
+        }
+        add_to_variable = {
+            PRC_mic_industrial_development_monthly_dynamic_var = 0.005
+        }
+        add_to_variable = {
+            PRC_mic_poverty_development_monthly_dynamic_var = 0.005
+        }
+    }
+}
+
+country_event = {
+    id = rd_econ.11
+    title = rd_econ.11.t
+    desc = rd_econ.11.d
+
+    is_triggered_only = yes
+
+    option = {
+        name = Chihong_transformation_moderate
+        add_to_variable = {
+            PPRC_st_var = 0.05
+        }
+        add_to_variable = {
+            PRC_mic_monthly_population_dynamic_var = 0.1
+        }
+        add_to_variable = {
+            PRC_mic_global_building_slots_factor_dynamic_var = 0.075
+        }
+        add_to_variable = {
+            PRC_mic_tax_business_rate_dynamic_var = 0.01
+        }
+        add_to_variable = {
+            PRC_mic_business_value_factor_dynamic_var = 0.03
+        }
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_made_in_china_dummy_idea0
+                add_idea = PRC_made_in_china_dummy_idea29a
+            }
+        }
+    }
+    option = {
+        name = Chihong_transformation_state_own
+        add_to_variable = {
+            PPRC_st_var = 0.05
+        }
+        add_to_variable = {
+            PRC_mic_monthly_population_dynamic_var = 0.1
+        }
+        add_to_variable = {
+            PRC_mic_global_building_slots_factor_dynamic_var = 0.125
+        }
+        add_to_variable = {
+            PRC_mic_production_factory_efficiency_gain_factor_dynamic_var = 0.02
+        }
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_made_in_china_dummy_idea0
+                add_idea = PRC_made_in_china_dummy_idea29b
+            }
+        }
+    }
+    option = {
+        name = Chihong_transformation_collective
+        add_to_variable = {
+            PPRC_st_var = 0.05
+        }
+        add_to_variable = {
+            PRC_mic_monthly_population_dynamic_var = 0.1
+        }
+        add_to_variable = {
+            PRC_mic_global_building_slots_factor_dynamic_var = 0.125
+        }
+        add_to_variable = {
+            PRC_mic_production_factory_max_efficiency_factor_dynamic_var = 0.01
+        }
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_made_in_china_dummy_idea0
+                add_idea = PRC_made_in_china_dummy_idea29c
+            }
+        }
+    }
+}
+
+country_event = {
+    id = rd_econ.12
+    title = rd_econ.12.t
+    desc = rd_econ.12.d
+
+    is_triggered_only = yes
+
+    option = {
+        name = Chihong_transformation_moderate
+        add_to_variable = {
+            PPRC_pp_g_var = 0.15
+        }
+        add_to_variable = {
+            PRC_mic_society_development_monthly_dynamic_var = 0.01
+        }
+        add_to_variable = {
+            PRC_mic_decryption_power_dynamic_var = 0.2
+        }
+        add_to_variable = {
+            PRC_mic_tax_business_rate_dynamic_var = 0.01
+        }
+        add_to_variable = {
+            PRC_mic_business_value_factor_dynamic_var = 0.03
+        }
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_made_in_china_dummy_idea0
+                add_idea = PRC_made_in_china_dummy_idea30a
+            }
+        }
+    }
+    option = {
+        name = Chihong_transformation_state_own
+        add_to_variable = {
+            PPRC_pp_g_var = 0.2
+        }
+        add_to_variable = {
+            PRC_mic_society_development_monthly_dynamic_var = 0.01
+        }
+        add_to_variable = {
+            PRC_mic_decryption_power_dynamic_var = 0.2
+        }
+        add_to_variable = {
+            PRC_mic_production_factory_efficiency_gain_factor_dynamic_var = 0.02
+        }
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_made_in_china_dummy_idea0
+                add_idea = PRC_made_in_china_dummy_idea30b
+            }
+        }
+    }
+    option = {
+        name = Chihong_transformation_collective
+        add_to_variable = {
+            PPRC_pp_g_var = 0.2
+        }
+        add_to_variable = {
+            PRC_mic_society_development_monthly_dynamic_var = 0.01
+        }
+        add_to_variable = {
+            PRC_mic_decryption_power_dynamic_var = 0.2
+        }
+        add_to_variable = {
+            PRC_mic_production_factory_max_efficiency_factor_dynamic_var = 0.01
+        }
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_made_in_china_dummy_idea0
+                add_idea = PRC_made_in_china_dummy_idea30c
+            }
+        }
+    }
+}
+
+country_event = {
+    id = rd_econ.13
+    title = rd_econ.13.t
+    desc = rd_econ.13.d
+
+    is_triggered_only = yes
+
+    option = {
+        name = Chihong_transformation_moderate
+        # add_to_variable = {
+            # PRC_mic_production_cost_infrastructure_factor_dynamic_var = -0.075
+        # }
+        # add_to_variable = {
+            # PRC_mic_production_cost_rail_way_factor_dynamic_var = -0.1 #来源已注释
+        # }
+        add_to_variable = {
+            PLA_army_supply_consumption_factor_dynamic = -0.1
+        }
+        add_to_variable = {
+            PRC_mic_tax_business_rate_dynamic_var = 0.01
+        }
+        add_to_variable = {
+            PRC_mic_business_value_factor_dynamic_var = 0.03
+        }
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_made_in_china_dummy_idea0
+                add_idea = PRC_made_in_china_dummy_idea31a
+            }
+        }
+    }
+    option = {
+        name = Chihong_transformation_state_own
+        # add_to_variable = {
+            # PRC_mic_production_cost_infrastructure_factor_dynamic_var = -0.125
+        # }
+        # add_to_variable = {
+            # PRC_mic_production_cost_rail_way_factor_dynamic_var = -0.1 #来源已注释
+        # }
+        add_to_variable = {
+            PLA_army_supply_consumption_factor_dynamic = -0.1
+        }
+        add_to_variable = {
+            PRC_mic_production_factory_efficiency_gain_factor_dynamic_var = 0.02
+        }
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_made_in_china_dummy_idea0
+                add_idea = PRC_made_in_china_dummy_idea31b
+            }
+        }
+    }
+    option = {
+        name = Chihong_transformation_collective
+        # add_to_variable = {
+            # PRC_mic_production_cost_infrastructure_factor_dynamic_var = -0.125
+        # }
+        # add_to_variable = {
+            # PRC_mic_production_cost_rail_way_factor_dynamic_var = -0.1 #来源已注释
+        # }
+        add_to_variable = {
+            PLA_army_supply_consumption_factor_dynamic = -0.1
+        }
+        add_to_variable = {
+            PRC_mic_production_factory_max_efficiency_factor_dynamic_var = 0.01
+        }
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_made_in_china_dummy_idea0
+                add_idea = PRC_made_in_china_dummy_idea31c
+            }
+        }
+    }
+}
+
+country_event = {
+    id = rd_econ.14
+    title = rd_econ.14.t
+    desc = rd_econ.14.d
+
+    is_triggered_only = yes
+
+    option = {
+        name = Chihong_transformation_moderate
+        add_to_variable = {
+            PRC_mic_production_speed_buildings_factor_dynamic_var = 0.05
+        }
+        add_to_variable = {
+            PRC_mic_industrial_capacity_factory_dynamic_var = 0.075
+        }
+        add_to_variable = {
+            PRC_mic_industrial_capacity_dockyard_dynamic_var = 0.075
+        }
+        add_to_variable = {
+            PRC_mic_tax_business_rate_dynamic_var = 0.01
+        }
+        add_to_variable = {
+            PRC_mic_business_value_factor_dynamic_var = 0.03
+        }
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_made_in_china_dummy_idea0
+                add_idea = PRC_made_in_china_dummy_idea32a
+            }
+        }
+    }
+    option = {
+        name = Chihong_transformation_state_own
+        add_to_variable = {
+            PRC_mic_production_speed_buildings_factor_dynamic_var = 0.05
+        }
+        add_to_variable = {
+            PRC_mic_industrial_capacity_factory_dynamic_var = 0.125
+        }
+        add_to_variable = {
+            PRC_mic_industrial_capacity_dockyard_dynamic_var = 0.125
+        }
+        add_to_variable = {
+            PRC_mic_production_factory_efficiency_gain_factor_dynamic_var = 0.02
+        }
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_made_in_china_dummy_idea0
+                add_idea = PRC_made_in_china_dummy_idea32b
+            }
+        }
+    }
+    option = {
+        name = Chihong_transformation_collective
+        add_to_variable = {
+            PRC_mic_production_speed_buildings_factor_dynamic_var = 0.05
+        }
+        add_to_variable = {
+            PRC_mic_industrial_capacity_factory_dynamic_var = 0.125
+        }
+        add_to_variable = {
+            PRC_mic_industrial_capacity_dockyard_dynamic_var = 0.125
+        }
+        add_to_variable = {
+            PRC_mic_production_factory_max_efficiency_factor_dynamic_var = 0.01
+        }
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_made_in_china_dummy_idea0
+                add_idea = PRC_made_in_china_dummy_idea32c
+            }
+        }
+    }
+}
+
+country_event = {
+    id = rd_econ.15
+    title = rd_econ.15.t
+    desc = rd_econ.15.d
+
+    is_triggered_only = yes
+
+    option = {
+        name = Chihong_transformation_moderate
+        add_to_variable = {
+            PRC_mic_misc_income_dynamic_var = 25
+        }
+        add_to_variable = {
+            PRC_mic_personal_value_factor_dynamic_var = 0.1
+        }
+        add_to_variable = {
+            PRC_mic_income_growth_factor_dynamic_var = 0.05
+        }
+        add_to_variable = {
+            PRC_mic_tax_business_rate_dynamic_var = 0.01
+        }
+        add_to_variable = {
+            PRC_mic_business_value_factor_dynamic_var = 0.13
+        }
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_made_in_china_dummy_idea0
+                add_idea = PRC_made_in_china_dummy_idea33a
+            }
+        }
+    }
+    option = {
+        name = Chihong_transformation_state_own
+        add_to_variable = {
+            PRC_mic_misc_income_dynamic_var = 25
+        }
+        add_to_variable = {
+            PRC_mic_personal_value_factor_dynamic_var = 0.1
+        }
+        add_to_variable = {
+            PRC_mic_business_value_factor_dynamic_var = 0.125
+        }
+        add_to_variable = {
+            PRC_mic_production_factory_efficiency_gain_factor_dynamic_var = 0.02
+        }
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_made_in_china_dummy_idea0
+                add_idea = PRC_made_in_china_dummy_idea33b
+            }
+        }
+    }
+    option = {
+        name = Chihong_transformation_collective
+        add_to_variable = {
+            PRC_mic_misc_income_dynamic_var = 25
+        }
+        add_to_variable = {
+            PRC_mic_personal_value_factor_dynamic_var = 0.1
+        }
+        add_to_variable = {
+            PRC_mic_business_value_factor_dynamic_var = 0.125
+        }
+        add_to_variable = {
+            PRC_mic_production_factory_max_efficiency_factor_dynamic_var = 0.01
+        }
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_made_in_china_dummy_idea0
+                add_idea = PRC_made_in_china_dummy_idea33c
+            }
+        }
+    }
+}
+
+country_event = {
+    #####冬山市电视台报道####
+    id = rd_econ.16
+    title = rd_econ.16.t
+    desc = rd_econ.16.d
+    picture = GFX_PRC_dead_end
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_econ.16.a
+    }
+}
+
+country_event = {
+    id = rd_econ.17
+    title = rd_econ.17.t
+    desc = rd_econ.17.d
+    picture = GFX_Event_state_corp_reform
+    is_triggered_only = yes
+    option = {
+        name = rd_econ.17.a
+        hidden_effect = {
+            country_event = {
+                id = rd_econ.18
+                days = 210
+                random_days = 150
+            }
+        }
+    }
+}
+
+country_event = {
+    id = rd_econ.18
+    title = rd_econ.18.t
+    desc = rd_econ.18.d
+    picture = GFX_Event_shanghai_finance
+    is_triggered_only = yes
+    option = {
+        name = rd_econ.18.a
+        hidden_effect = {
+            country_event = {
+                id = rd_econ.19
+                days = 210
+                random_days = 150
+            }
+        }
+    }
+}
+
+country_event = {
+    id = rd_econ.19
+    title = rd_econ.19.t
+    desc = rd_econ.19.d
+    picture = GFX_Event_national_plan
+    is_triggered_only = yes
+    option = {
+        name = rd_econ.19.a
+        hidden_effect = {
+            country_event = {
+                id = rd_econ.20
+                days = 210
+                random_days = 150
+            }
+        }
+    }
+}
+
+country_event = {
+    id = rd_econ.20
+    title = rd_econ.20.t
+    desc = rd_econ.20.d
+    picture = GFX_Event_documents
+    is_triggered_only = yes
+    option = {
+        name = rd_econ.20.a
+    }
+}
+
+# 被人民做局了……（一）
+country_event = {
+    id = rd_econ.21
+    title = rd_econ.21.t
+    desc = rd_econ.21.d
+    is_triggered_only = yes
+    picture = GFX_Event_Template74
+    option = {
+        name = rd_econ.21.a
+        country_event = {
+            id = rd_econ.22
+            days = 1
+        }
+    }
+}
+
+# 被人民做局了……（二）
+country_event = {
+    id = rd_econ.22
+    title = rd_econ.22.t
+    desc = rd_econ.22.d
+    is_triggered_only = yes
+    picture = GFX_Event_Template75
+    option = {
+        name = rd_econ.22.a
+    }
+}
+
+country_event = {
+    id = rd_econ.23
+    title = rd_econ.23.t
+    desc = rd_econ.23.d
+    picture = GFX_Event_electrical_reform
+    is_triggered_only = yes
+    option = {
+        name = rd_econ.23.a
+    }
+}
+
+country_event = {
+    id = rd_econ.24
+    title = rd_econ.24.t
+    desc = rd_econ.24.d
+    picture = GFX_Event_electrical_reform_2
+    is_triggered_only = yes
+    option = {
+        name = rd_econ.24.a
+    }
+}
+
+country_event = {
+    id = rd_econ.25
+    title = rd_econ.25.t
+    desc = rd_econ.25.d
+    picture = GFX_Event_railway_reform
+    is_triggered_only = yes
+    option = {
+        name = rd_econ.25.a
+    }
+}
+
+country_event = {
+    id = rd_econ.26
+    title = rd_econ.26.t
+    desc = rd_econ.26.d
+    picture = GFX_Event_Template13
+
+    is_triggered_only = yes
+
+    option = {
+        name = rd_econ.26.a
+    }
+}
+
+country_event = {
+    id = rd_econ.27
+    title = rd_econ.27.t
+    desc = rd_econ.27.d
+    picture = GFX_Event_sanxia
+    is_triggered_only = yes
+    option = {
+        name = rd_soc.30.a
+    }
+}
+
+# 便民建设
+country_event = {
+    id = rd_econ.28
+    title = rd_econ.28.t
+    desc = rd_econ.28.d
+    picture = GFX_Event_Template96
+    is_triggered_only = yes
+
+    option = {
+        name = rd_econ.28.a
+        custom_effect_tooltip = PRC_NEW_LEFT_industrial_complex_a_tt
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_NEW_LEFT_Socialist_Automation
+                add_idea = PRC_NEW_LEFT_Socialist_Automation_1
+            }
+        }
+        add_to_variable = {
+            PPRC_infrust_var = 0.15
+        }
+        add_to_variable = {
+            PRC_mic_business_value_factor_dynamic_var = 0.025
+        }
+        random_owned_state = {
+            limit = {
+                industrial_complex > 2
+            }
+            add_extra_state_shared_building_slots = 1
+            add_building_construction = {
+                type = industrial_complex
+                level = 1
+                instant_build = yes
+            }
+        }
+        random_owned_state = {
+            limit = {
+                industrial_complex > 2
+            }
+            add_extra_state_shared_building_slots = 1
+            add_building_construction = {
+                type = industrial_complex
+                level = 1
+                instant_build = yes
+            }
+        }
+        random_owned_state = {
+            limit = {
+                industrial_complex > 2
+            }
+            add_extra_state_shared_building_slots = 1
+            add_building_construction = {
+                type = industrial_complex
+                level = 1
+                instant_build = yes
+            }
+        }
+        random_owned_state = {
+            limit = {
+                industrial_complex > 2
+            }
+            add_extra_state_shared_building_slots = 1
+            add_building_construction = {
+                type = industrial_complex
+                level = 1
+                instant_build = yes
+            }
+        }
+    }
+    option = {
+        name = rd_econ.28.b
+        add_to_variable = {
+            PRC_mic_monthly_population_dynamic_var = 0.10
+        }
+        add_to_variable = {
+            PPRC_st_var = 0.05
+        }
+        add_to_variable = {
+            PRC_mic_line_change_production_efficiency_factor_dynamic_var = 0.10
+        }
+        custom_effect_tooltip = PRC_NEW_LEFT_industrial_complex_b_tt
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_NEW_LEFT_Socialist_Automation
+                add_idea = PRC_NEW_LEFT_Socialist_Automation_2
+            }
+        }
+    }
+    option = {
+        name = rd_econ.28.c
+        add_to_variable = {
+            PRC_mic_personal_value_factor_dynamic_var = 0.05
+        }
+        add_to_variable = {
+            PRC_mic_consumer_goods_factor_dynamic_var = -0.10
+        }
+        custom_effect_tooltip = PRC_NEW_LEFT_industrial_complex_c_tt
+        effect_tooltip = {
+            swap_ideas = {
+                remove_idea = PRC_NEW_LEFT_Socialist_Automation
+                add_idea = PRC_NEW_LEFT_Socialist_Automation_3
+            }
+        }
+    }
+}
+
+country_event = {
+    id = rd_econ.29
+    title = rd_econ.29.t
+    desc = rd_econ.29.d
+    picture = GFX_Event_digital_future
+    is_triggered_only = yes
+    option = {
+        name = rd_econ.29.a
+    }
+}
+
+country_event = {
+    id = rd_econ.30
+    title = rd_econ.30.t
+    desc = rd_econ.30.d
+    picture = GFX_Event_Template66
+    is_triggered_only = yes
+    option = {
+        name = rd_econ.30.a
+        PRC = {
+            add_timed_idea = {
+                idea = PRC_miracle_forged
+                days = 300
+            }
+            custom_effect_tooltip = after_idea_expires
+            custom_effect_tooltip = tooltip_white_line
+            effect_tooltip = {
+                swap_ideas = {
+                    remove_idea = PRC_NEMS0
+                    add_idea = aidonghua_moxing_idea3
+                }
+            }
+        }
+    }
+}
+
+# 旧方法，新构想 (1)
+country_event = {
+    id = rd_econ.31
+    title = rd_econ.31.t
+    desc = rd_econ.31.d
+    picture = GFX_Event_Template104
+    is_triggered_only = yes
+    option = {
+        name = rd_econ.31.a
+        country_event = {
+            id = rd_econ.32
+            days = 2
+        }
+    }
+}
+
+# 旧方法，新构想 (2)
+country_event = {
+    id = rd_econ.32
+    title = rd_econ.32.t
+    desc = rd_econ.32.d
+    picture = GFX_Event_Template106
+    is_triggered_only = yes
+    option = {
+        name = rd_econ.32.a
+        country_event = {
+            id = rd_econ.33
+            days = 5
+        }
+    }
+}
+
+# 旧方法，新构想(3)
+country_event = {
+    id = rd_econ.33
+    title = rd_econ.33.t
+    desc = rd_econ.33.d
+    is_triggered_only = yes
+    picture = GFX_Event_Template105
+    option = {
+        name = rd_econ.33.a
+        add_political_power = 5
+    }
+}
+
+# NEMS自主迭代
+country_event = {
+    id = rd_econ.34
+    title = rd_econ.34.t
+    desc = rd_econ.34.d
+    picture = GFX_Event_Template24
+
+    is_triggered_only = yes
+
+    immediate = {
+        hidden_effect = {
+            # country_event = { id = rd_econ.34 days = 365 }
+            activate_mission = NEMS_self_deploy
+        }
+    }
+
+    option = {
+        name = rd_econ.34.a
+        set_temp_variable = {
+            var = nems_jindu_rating_var_temp
+            value = 1
+        }
+        nems_jindu = yes
+        effect_tooltip = {
+            activate_mission = NEMS_self_deploy
+        }
+    }
+
+    # option = {
+    #     name = rd_econ.34.b
+    #     custom_effect_tooltip = rd_econ_34_b_tt
+    #     add_to_variable = {
+    #         PRC_mic_production_speed_buildings_factor_dynamic_var = 0.025
+    #     }
+    #     add_to_variable = {
+    #         PRC_mic_industrial_capacity_factory_dynamic_var = 0.05
+    #     }
+    #     add_to_variable = {
+    #         PRC_mic_industrial_capacity_dockyard_dynamic_var = 0.025
+    #     }
+    #     add_to_variable = {
+    #         PRC_mic_research_speed_factor_dynamic_var = 0.025
+    #     }
+    # }
+
+    # option = {
+    #     name = rd_econ.34.c
+    #     custom_effect_tooltip = rd_econ_34_c_tt
+    #     add_to_variable = {
+    #         PRC_mic_production_speed_buildings_factor_dynamic_var = 0.025
+    #     }
+    #     add_to_variable = {
+    #         PRC_mic_industrial_capacity_factory_dynamic_var = 0.025
+    #     }
+    #     add_to_variable = {
+    #         PRC_mic_industrial_capacity_dockyard_dynamic_var = 0.05
+    #     }
+    #     add_to_variable = {
+    #         PRC_mic_research_speed_factor_dynamic_var = 0.025
+    #     }
+    # }
+
+    # option = {
+    #     name = rd_econ.34.e
+    #     custom_effect_tooltip = rd_econ_34_e_tt
+    #     add_to_variable = {
+    #         PRC_mic_production_speed_buildings_factor_dynamic_var = 0.025
+    #     }
+    #     add_to_variable = {
+    #         PRC_mic_industrial_capacity_factory_dynamic_var = 0.025
+    #     }
+    #     add_to_variable = {
+    #         PRC_mic_industrial_capacity_dockyard_dynamic_var = 0.025
+    #     }
+    #     add_to_variable = {
+    #         PRC_mic_research_speed_factor_dynamic_var = 0.05
+    #     }
+    # }
+
+    # option = {
+    #     name = rd_econ.34.f
+    #     custom_effect_tooltip = rd_econ_34_f_tt
+    #     add_to_variable = {
+    #         PRC_mic_production_speed_buildings_factor_dynamic_var = 0.0375
+    #     }
+    #     add_to_variable = {
+    #         PRC_mic_industrial_capacity_factory_dynamic_var = 0.0375
+    #     }
+    #     add_to_variable = {
+    #         PRC_mic_industrial_capacity_dockyard_dynamic_var = 0.0375
+    #     }
+    #     add_to_variable = {
+    #         PRC_mic_research_speed_factor_dynamic_var = 0.0375
+    #     }
+    # }
+}
+
+country_event = {
+    id = rd_econ.35
+    title = rd_econ.35.t
+    desc = rd_econ.35.desc
+    picture = GFX_PRC_event_Long_March
+    is_triggered_only = yes
+    option = {
+        name = rd_econ.35.a
+        ai_chance = {
+            base = 50
+        }
+    }
+}

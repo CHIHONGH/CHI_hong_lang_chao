@@ -27,6 +27,23 @@ on_actions = {
 			}
 		}
 	}
+	on_weekly_PRC = {
+		effect = {
+			PRC = {
+				if = {
+					limit = {
+						has_completed_focus = nl_PRC_provisional_four_horse_profit_sharing
+						NOT = {
+							has_completed_focus = nl_PRC_PRC_layout_15th_five_year_plan
+						}
+					}
+					add_to_variable = {
+						PRC_mic_stability_factor_dynamic_var = -0.01
+					}
+				}
+			}
+		}
+	}
 	on_startup = {
 		effect = {
 			PRC = {
@@ -34,7 +51,7 @@ on_actions = {
 					limit = {
 						is_ai = no
 					}
-					country_event = prcs.85
+					country_event = rd_misc.1
 				}
 				###陆军历史###
 				every_country_division = {

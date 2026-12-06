@@ -1,0 +1,676 @@
+add_namespace = rd_soc
+
+country_event = {
+    id = rd_soc.1
+    picture = GFX_event_the_doctor
+    title = rd_soc.1.t
+    desc = rd_soc.1.d
+    is_triggered_only = yes
+    option = {
+        name = rd_soc.1.a
+        hidden_effect = {
+            country_event = {
+                id = rd_soc.8
+                days = 200
+                random_days = 50
+            }
+        }
+    }
+}
+
+country_event = {
+    id = rd_soc.2
+    title = rd_soc.2.t
+    desc = rd_soc.2.desc
+    picture = GFX_event_the_doctor
+    is_triggered_only = yes
+    option = {
+        name = rd_soc.2.a
+        ai_chance = {
+            base = 50
+        }
+    }
+}
+
+country_event = {
+    id = rd_soc.3
+    picture = GFX_PRC_collapse2
+    title = rd_soc.3.t
+    desc = rd_soc.3.d
+    is_triggered_only = yes
+    option = {
+        name = rd_soc.3.a
+        add_political_power = -25
+        add_stability = -0.05
+        set_temp_variable = {
+            var = PRC_influence_new_var_temp
+            value = 0.025
+        }
+        PRC_add_influence_new = yes
+        country_event = {
+            id = rd_soc.4
+            days = 2
+            random_days = 2
+        }
+    }
+}
+
+country_event = {
+    id = rd_soc.4
+    picture = GFX_PRC_red_flag
+    title = rd_soc.4.t
+    desc = rd_soc.4.d
+    is_triggered_only = yes
+    option = {
+        add_stability = -0.025
+        add_popularity = {
+            ideology = communist
+            popularity = 0.02
+        }
+        add_popularity = {
+            ideology = libertarian_socialist
+            popularity = 0.02
+        }
+        name = rd_soc.4.a
+    }
+}
+
+country_event = {
+    #####纳米机器人治疗癌症（一）#####
+    id = rd_soc.5
+    title = rd_soc.5.t
+    desc = rd_soc.5.d
+    picture = GFX_PRC_nanobot
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_soc.5.a
+        hidden_effect = {
+            country_event = {
+                id = rd_soc.6
+                days = 5
+                random_days = 10
+            }
+        }
+    }
+}
+
+country_event = {
+    #####纳米机器人治疗癌症（二）#####
+    id = rd_soc.6
+    title = rd_soc.6.t
+    desc = rd_soc.6.d
+    picture = GFX_PRC_nanobot2
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_soc.6.a
+        hidden_effect = {
+            country_event = {
+                id = rd_soc.7
+                days = 5
+                random_days = 10
+            }
+        }
+    }
+}
+
+country_event = {
+    #####纳米机器人治疗癌症（三）#####
+    id = rd_soc.7
+    title = rd_soc.7.t
+    desc = rd_soc.7.d
+    picture = GFX_PRC_nanobot3
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_soc.7.a
+    }
+}
+
+country_event = {
+    #####告别#####
+    id = rd_soc.8
+    title = rd_soc.8.t
+    desc = rd_soc.8.d
+    picture = GFX_PRC_doctor
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_soc.8.a
+    }
+}
+
+country_event = {
+    id = rd_soc.9
+    title = rd_soc.9.t
+    desc = rd_soc.9.d
+    picture = GFX_Event_paper_chicken
+    is_triggered_only = yes
+    option = {
+        name = rd_soc.9.a
+    }
+}
+
+country_event = {
+    id = rd_soc.10
+    picture = GFX_PRC_chongqing
+    title = rd_soc.10.t
+    desc = rd_soc.10.d
+    is_triggered_only = yes
+    option = {
+        name = rd_soc.10.a
+    }
+}
+
+country_event = {
+    #####反对加班一####
+    id = rd_soc.11
+    title = rd_soc.11.t
+    desc = rd_soc.11.d
+    picture = GFX_PRC_streets
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_soc.11.a
+        hidden_effect = {
+            country_event = {
+                id = rd_soc.12
+                days = 10
+                random_days = 2
+            }
+        }
+    }
+}
+
+country_event = {
+    #####反对加班二####
+    id = rd_soc.12
+    title = rd_soc.12.t
+    desc = rd_soc.12.d
+    picture = GFX_PRC_dark_street
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_soc.12.a
+        hidden_effect = {
+            country_event = {
+                id = rd_soc.13
+                days = 10
+                random_days = 2
+            }
+        }
+    }
+}
+
+country_event = {
+    #####反对加班三####
+    id = rd_soc.13
+    title = rd_soc.13.t
+    desc = rd_soc.13.d
+    picture = GFX_PRC_chongqing
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_soc.13.a
+    }
+}
+
+country_event = {
+    #####翻案当年旧事#####
+    id = rd_soc.14
+    title = rd_soc.14.t
+    desc = rd_soc.14.d
+    picture = GFX_PRC_school_visit
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_soc.14.a
+    }
+}
+
+country_event = {
+    #####智能时代进行时（一）####
+    id = rd_soc.15
+    title = rd_soc.15.t
+    desc = rd_soc.15.d
+    picture = GFX_PRC_intelligence_era
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_soc.15.a
+        hidden_effect = {
+            country_event = {
+                id = rd_soc.16
+                days = 5
+                random_days = 10
+            }
+        }
+    }
+}
+
+country_event = {
+    #####智能时代进行时（二）#####
+    id = rd_soc.16
+    title = rd_soc.16.t
+    desc = rd_soc.16.d
+    picture = GFX_PRC_guangzhou
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_soc.16.a
+    }
+}
+
+country_event = {
+    #####怪老头（引入工人监管风味事件）#####
+    id = rd_soc.17
+    title = rd_soc.17.t
+    desc = rd_soc.17.d
+    picture = GFX_PRC_worker1
+    is_triggered_only = yes
+    trigger = {
+        tag = PRC
+    }
+    option = {
+        name = rd_soc.17.a
+    }
+}
+
+country_event = {
+    id = rd_soc.18
+    title = rd_soc.18.t
+    desc = rd_soc.18.d
+    is_triggered_only = yes
+    option = {
+        name = rd_soc.18.a
+        country_event = {
+            days = 1
+            id = rd_soc.19
+        }
+    }
+}
+
+country_event = {
+    id = rd_soc.19
+    title = rd_soc.19.t
+    desc = rd_soc.19.d
+    is_triggered_only = yes
+    picture = GFX_PRC_worker_grey_sky
+    option = {
+        name = rd_soc.19.a
+        custom_effect_tooltip = rd_soc.19.a.tt
+    }
+}
+
+country_event = {
+    id = rd_soc.20
+    title = rd_soc.20.t
+    desc = rd_soc.20.desc
+    picture = GFX_PRC_lighting_light
+    is_triggered_only = yes
+    option = {
+        name = rd_soc.20.a
+        add_stability = 0.005
+        ai_chance = {
+            base = 50
+        }
+    }
+}
+
+country_event = {
+    id = rd_soc.21
+    title = rd_soc.21.t
+    desc = rd_soc.21.d
+    picture = GFX_Event_what_is_life
+    is_triggered_only = yes
+    option = {
+        name = rd_soc.21.a
+    }
+}
+
+country_event = {
+    id = rd_soc.22
+    title = rd_soc.22.t
+    desc = rd_soc.22.d
+    is_triggered_only = yes
+    picture = GFX_Event_meeting_0
+    option = {
+        hidden_effect = {
+            country_event = {
+                id = rd_riot.41
+                days = 7
+            }
+        }
+        name = rd_soc.22.a
+    }
+}
+
+country_event = {
+    id = rd_soc.23
+    title = rd_soc.23.t
+    desc = rd_soc.23.d
+    picture = GFX_Event_Template21
+    is_triggered_only = yes
+    immediate = {
+        set_country_flag = PRC_china_gaw_victor
+        set_country_flag = PRC_communist_ending_flag
+        hidden_effect = {
+            scoped_play_song = "mingbai"
+        }
+    }
+    option = {
+        name = rd_soc.23.a
+        custom_effect_tooltip = PRC_tfr_china_ending_tt
+        custom_effect_tooltip = unrestricted_diplomacy_tt
+        set_country_flag = unrestricted_diplomacy_flag
+        if = {
+            limit = {
+                SOV = {
+                    OR = {
+                        has_government = communist
+                        has_government = totalitarian_socialist
+                        has_government = libertarian_socialist
+                    }
+                }
+            }
+            set_country_flag = PRC_Revolution_return_ending1
+        }
+        else_if = {
+            limit = {
+                APA = {
+                    has_country_flag = APA_reunified_flag
+                }
+            }
+            set_country_flag = PRC_Revolution_return_ending
+        }
+        else = {
+            set_country_flag = PRC_Revolution_return_ending2
+        }
+        TFR_Country_Closing_Screen_Show = yes
+        hidden_effect = {
+            #complete_national_focus = PRC_nl_red_dawn
+            complete_national_focus = WLI_earth_shaking_heroic_song
+        }
+    }
+}
+
+country_event = {
+    id = rd_soc.24
+    title = rd_soc.24.t
+    desc = rd_soc.24.d
+    picture = GFX_Event_army
+    is_triggered_only = yes
+    option = {
+        name = rd_soc.24.a
+    }
+}
+
+country_event = {
+    id = rd_soc.25
+    title = rd_soc.25.t
+    desc = rd_soc.25.d
+    picture = GFX_Event_rural
+    is_triggered_only = yes
+    option = {
+        name = rd_soc.25.a
+        custom_effect_tooltip = PRC_tfr_nl_china_xiangdongming_tt
+        effect_tooltip = {
+            country_event = rd_soc.26
+        }
+    }
+}
+
+country_event = {
+    id = rd_soc.26
+    title = rd_soc.26.t
+    desc = rd_soc.26.d
+    picture = GFX_Event_dorm
+    is_triggered_only = yes
+    option = {
+        name = rd_soc.26.a
+        country_event = {
+            id = rd_soc.27
+            days = 7
+            random_days = 7
+        }
+    }
+}
+
+country_event = {
+    id = rd_soc.27
+    title = rd_soc.27.t
+    desc = rd_soc.27.d
+    picture = GFX_Event_factory
+    is_triggered_only = yes
+    option = {
+        name = rd_soc.27.a
+        country_event = {
+            id = rd_soc.28
+            days = 62
+        }
+    }
+}
+
+country_event = {
+    id = rd_soc.28
+    title = rd_soc.28.t
+    desc = rd_soc.28.d
+    picture = GFX_Event_heart_of_iron
+    is_triggered_only = yes
+    option = {
+        name = rd_soc.28.a
+    }
+}
+
+country_event = {
+    id = rd_soc.29
+    title = rd_soc.29.t
+    desc = rd_soc.29.d
+    picture = GFX_Event_our_labor
+    is_triggered_only = yes
+    option = {
+        name = rd_soc.29.a
+    }
+}
+
+country_event = {
+    id = rd_soc.30
+    title = rd_soc.30.t
+    desc = rd_soc.30.d
+    picture = GFX_Event_rural_night_sky
+    is_triggered_only = yes
+    option = {
+        name = rd_soc.30.a
+    }
+}
+
+country_event = {
+    id = rd_soc.31
+    title = rd_soc.31.t
+    desc = rd_soc.31.d
+    picture = GFX_Event_empty_stage
+    is_triggered_only = yes
+    option = {
+        name = rd_soc.31.a
+        country_event = {
+            id = rd_soc.32
+            days = 5
+        }
+        hidden_effect = {
+            country_event = {
+                id = rd_soc.33
+                days = 12
+            }
+        }
+    }
+}
+
+country_event = {
+    id = rd_soc.32
+    title = rd_soc.32.t
+    desc = rd_soc.32.d
+    picture = GFX_Event_rev_past
+    is_triggered_only = yes
+    option = {
+        name = rd_soc.32.a
+    }
+}
+
+country_event = {
+    id = rd_soc.33
+    title = rd_soc.33.t
+    desc = rd_soc.33.d
+    picture = GFX_Event_apartment
+    is_triggered_only = yes
+    option = {
+        name = rd_soc.33.a
+        hidden_effect = {
+            country_event = {
+                id = rd_soc.34
+                days = 7
+            }
+        }
+    }
+}
+
+country_event = {
+    id = rd_soc.34
+    title = rd_soc.34.t
+    desc = rd_soc.34.d
+    picture = GFX_Event_take_notes
+    is_triggered_only = yes
+    option = {
+        name = rd_soc.34.a
+    }
+}
+
+country_event = {
+    id = rd_soc.35
+    title = rd_soc.35.t
+    desc = rd_soc.35.d
+    picture = GFX_Event_labor_station
+    is_triggered_only = yes
+    option = {
+        name = rd_soc.35.a
+    }
+}
+
+country_event = {
+    id = rd_soc.36
+    title = rd_soc.36.t
+    desc = rd_soc.36.d
+    picture = GFX_Event_water_station
+    is_triggered_only = yes
+    option = {
+        name = rd_soc.36.a
+    }
+}
+
+# 饭团
+country_event = {
+    id = rd_soc.37
+    title = rd_soc.37.t
+    desc = rd_soc.37.d
+    is_triggered_only = yes
+    picture = GFX_Event_Template72
+    option = {
+        name = rd_soc.37.a
+    }
+}
+
+# 摆摊一事
+country_event = {
+    id = rd_soc.38
+    title = rd_soc.38.t
+    desc = rd_soc.38.d
+    is_triggered_only = yes
+    picture = GFX_Event_Template76
+    option = {
+        name = rd_soc.38.a
+    }
+}
+
+# 冰山下的来客
+country_event = {
+    id = rd_soc.39
+    title = rd_soc.39.t
+    desc = rd_soc.39.d
+    picture = GFX_Event_Template90
+    is_triggered_only = yes
+    option = {
+        name = rd_soc.39.a
+        country_event = {
+            id = rd_soc.40
+            days = 4
+        }
+    }
+}
+
+# 工作报告
+country_event = {
+    id = rd_soc.40
+    title = rd_soc.40.t
+    desc = rd_soc.40.d
+    is_triggered_only = yes
+    picture = GFX_Event_Template91
+    option = {
+        name = rd_soc.40.a
+    }
+}
+
+# 枷落新生（上）
+country_event = {
+    id = rd_soc.41
+    title = rd_soc.41.t
+    desc = rd_soc.41.d
+    picture = GFX_Event_Template97
+    is_triggered_only = yes
+    option = {
+        name = rd_soc.41.a
+        add_stability = -0.10
+        add_political_power = -25
+        hidden_effect = {
+            country_event = {
+                id = rd_soc.42
+                days = 2190 # Approx 6 years
+            }
+        }
+    }
+}
+
+# 枷落新生（下）
+country_event = {
+    id = rd_soc.42
+    title = rd_soc.42.t
+    desc = rd_soc.42.d
+    picture = GFX_Event_Template98
+    is_triggered_only = yes
+
+    option = {
+        name = rd_soc.42.a
+        add_stability = 0.045
+        add_political_power = 50
+        add_war_support = 0.015
+    }
+}
