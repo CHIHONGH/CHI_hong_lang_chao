@@ -3632,7 +3632,7 @@ PRC_gaizaowancheng_Y = {
 			value = 0.1
 		}
 		add_to_variable = {
-			var = PRC_mic_local_resources_factor_dynamic_var
+			var = PRC_mic_local_resources_factor_var
 			value = 0.1
 		}
 		add_to_variable = {
@@ -3669,7 +3669,7 @@ PRC_gaizaowancheng_Y = {
 			value = 0.15
 		}
 		add_to_variable = {
-			var = PRC_mic_local_resources_factor_dynamic_var
+			var = PRC_mic_local_resources_factor_var
 			value = 0.15
 		}
 		add_to_variable = {
@@ -3706,7 +3706,7 @@ PRC_gaizaowancheng_Y = {
 			value = 0.2
 		}
 		add_to_variable = {
-			var = PRC_mic_local_resources_factor_dynamic_var
+			var = PRC_mic_local_resources_factor_var
 			value = 0.2
 		}
 		add_to_variable = {
@@ -3743,7 +3743,7 @@ PRC_gaizaowancheng_Y = {
 			value = 0.25
 		}
 		add_to_variable = {
-			var = PRC_mic_local_resources_factor_dynamic_var
+			var = PRC_mic_local_resources_factor_var
 			value = 0.25
 		}
 		add_to_variable = {
@@ -3782,4 +3782,327 @@ PRC_nl_strengthen_guidance4 = {
 PRC_nl_strengthen_guidance5 = {
 	custom_effect_tooltip = PRC_nl_strengthen_guidance1_tt
 	set_country_flag = PRC_nl_strengthen_guidance5_flag
+}
+
+PRC_nl_15th_five_conclusion = {
+	if = {
+		limit = { 
+			has_country_flag = PRC_layout_15th_five_year_plan_mild_flag
+		}
+		custom_effect_tooltip = PRC_nl_15th_five_conclusion_tt1
+		custom_effect_tooltip = PRC_nl_15th_five_conclusion_tt2
+		custom_effect_tooltip = PRC_nl_15th_five_conclusion_tt3
+		custom_effect_tooltip = PRC_nl_15th_five_conclusion_tt10
+		effect_tooltip = {
+			add_political_power = -100
+			set_temp_variable = {
+				industrial_development_var_temp = -0.2
+			}
+			add_industrial_development = yes
+			set_temp_variable = {
+				farming_development_var_temp = -0.2
+			}
+			add_farming_development = yes
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					num_of_civilian_factories > nl_PRC_PRC_layout_15th_five_year_plan_IC
+				}
+				add_political_power = 50
+				add_to_variable = {
+					PRC_mic_production_speed_buildings_factor_dynamic_var = 0.025
+				}
+			}
+			if = {
+				limit = {
+					num_of_military_factories > nl_PRC_PRC_layout_15th_five_year_plan_AF
+				}
+				add_stability = 0.05
+				add_war_support = 0.05
+				add_to_variable = {
+					PRC_mic_production_factory_efficiency_gain_factor_dynamic_var = 0.025
+				}
+			}
+			if = {
+				limit = {
+					num_of_naval_factories > nl_PRC_PRC_layout_15th_five_year_plan_DY
+				}
+				set_temp_variable = {
+					industrial_development_var_temp = 0.05
+				}
+				add_industrial_development = yes
+				set_temp_variable = {
+					farming_development_var_temp = 0.05
+				}
+				add_farming_development = yes
+				add_to_variable = {
+					PRC_mic_industrial_capacity_dockyard_dynamic_var = 0.025
+				}
+			}
+			if = {
+				limit = { 
+					NOT = {
+						num_of_civilian_factories > nl_PRC_PRC_layout_15th_five_year_plan_IC
+						num_of_military_factories > nl_PRC_PRC_layout_15th_five_year_plan_AF
+						num_of_naval_factories > nl_PRC_PRC_layout_15th_five_year_plan_DY
+					}
+				}
+				add_political_power = -100
+				set_temp_variable = {
+					industrial_development_var_temp = -0.2
+				}
+				add_industrial_development = yes
+				set_temp_variable = {
+					farming_development_var_temp = -0.2
+				}
+				add_farming_development = yes
+			}
+		}
+		
+	}
+	else_if = {
+		limit = { 
+			has_country_flag = PRC_layout_15th_five_year_plan_robust_flag
+		}
+		custom_effect_tooltip = PRC_nl_15th_five_conclusion_tt4
+		custom_effect_tooltip = PRC_nl_15th_five_conclusion_tt5
+		custom_effect_tooltip = PRC_nl_15th_five_conclusion_tt6
+		custom_effect_tooltip = PRC_nl_15th_five_conclusion_tt10
+		effect_tooltip = {
+			add_political_power = -100
+			set_temp_variable = {
+				industrial_development_var_temp = -0.2
+			}
+			add_industrial_development = yes
+			set_temp_variable = {
+				farming_development_var_temp = -0.2
+			}
+			add_farming_development = yes
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					num_of_civilian_factories > nl_PRC_PRC_layout_15th_five_year_plan_IC
+				}
+				add_political_power = 75
+				add_to_variable = {
+					PRC_mic_production_speed_buildings_factor_dynamic_var = 0.035
+				}
+			}
+			if = {
+				limit = {
+					num_of_military_factories > nl_PRC_PRC_layout_15th_five_year_plan_AF
+				}
+				add_stability = 0.075
+				add_war_support = 0.075
+				add_to_variable = {
+					PRC_mic_production_factory_efficiency_gain_factor_dynamic_var = 0.035
+				}
+			}
+			if = {
+				limit = {
+					num_of_naval_factories > nl_PRC_PRC_layout_15th_five_year_plan_DY
+				}
+				set_temp_variable = {
+					industrial_development_var_temp = 0.075
+				}
+				add_industrial_development = yes
+				set_temp_variable = {
+					farming_development_var_temp = 0.075
+				}
+				add_farming_development = yes
+				add_to_variable = {
+					PRC_mic_industrial_capacity_dockyard_dynamic_var = 0.035
+				}
+			}
+			if = {
+				limit = { 
+					NOT = {
+						num_of_civilian_factories > nl_PRC_PRC_layout_15th_five_year_plan_IC
+						num_of_military_factories > nl_PRC_PRC_layout_15th_five_year_plan_AF
+						num_of_naval_factories > nl_PRC_PRC_layout_15th_five_year_plan_DY
+					}
+				}
+				add_political_power = -100
+				set_temp_variable = {
+					industrial_development_var_temp = -0.2
+				}
+				add_industrial_development = yes
+				set_temp_variable = {
+					farming_development_var_temp = -0.2
+				}
+				add_farming_development = yes
+			}
+		}
+		
+		
+	}
+	else = {
+		custom_effect_tooltip = PRC_nl_15th_five_conclusion_tt7
+		custom_effect_tooltip = PRC_nl_15th_five_conclusion_tt8
+		custom_effect_tooltip = PRC_nl_15th_five_conclusion_tt9
+		custom_effect_tooltip = PRC_nl_15th_five_conclusion_tt10
+		effect_tooltip = {
+			add_political_power = -100
+			set_temp_variable = {
+				industrial_development_var_temp = -0.2
+			}
+			add_industrial_development = yes
+			set_temp_variable = {
+				farming_development_var_temp = -0.2
+			}
+			add_farming_development = yes
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					num_of_civilian_factories > nl_PRC_PRC_layout_15th_five_year_plan_IC
+				}
+				add_political_power = 100
+				add_to_variable = {
+					PRC_mic_production_speed_buildings_factor_dynamic_var = 0.05
+				}
+			}
+			if = {
+				limit = {
+					num_of_military_factories > nl_PRC_PRC_layout_15th_five_year_plan_AF
+				}
+				add_stability = 0.1
+				add_war_support = 0.1
+				add_to_variable = {
+					PRC_mic_production_factory_efficiency_gain_factor_dynamic_var = 0.05
+				}
+			}
+			if = {
+				limit = {
+					num_of_naval_factories > nl_PRC_PRC_layout_15th_five_year_plan_DY
+				}
+				set_temp_variable = {
+					industrial_development_var_temp = 0.1
+				}
+				add_industrial_development = yes
+				set_temp_variable = {
+					farming_development_var_temp = 0.1
+				}
+				add_farming_development = yes
+				add_to_variable = {
+					PRC_mic_industrial_capacity_dockyard_dynamic_var = 0.1
+				}
+			}
+			if = {
+				limit = { 
+					NOT = {
+						num_of_civilian_factories > nl_PRC_PRC_layout_15th_five_year_plan_IC
+						num_of_military_factories > nl_PRC_PRC_layout_15th_five_year_plan_AF
+						num_of_naval_factories > nl_PRC_PRC_layout_15th_five_year_plan_DY
+					}
+				}
+				add_political_power = -100
+				set_temp_variable = {
+					industrial_development_var_temp = -0.2
+				}
+				add_industrial_development = yes
+				set_temp_variable = {
+					farming_development_var_temp = -0.2
+				}
+				add_farming_development = yes
+			}
+		}
+		
+		
+	}
+}
+
+PRC_nl_15th_five_conclusion_early = {
+	if = {
+		limit = { 
+			has_country_flag = PRC_layout_15th_five_year_plan_mild_flag
+		}
+		add_political_power = 50
+		add_to_variable = {
+			PRC_mic_production_speed_buildings_factor_dynamic_var = 0.025
+		}
+		add_stability = 0.05
+		add_war_support = 0.05
+		add_to_variable = {
+			PRC_mic_production_factory_efficiency_gain_factor_dynamic_var = 0.025
+		}
+		set_temp_variable = {
+			industrial_development_var_temp = 0.05
+		}
+		add_industrial_development = yes
+		set_temp_variable = {
+			farming_development_var_temp = 0.05
+		}
+		add_farming_development = yes
+		add_to_variable = {
+			PRC_mic_industrial_capacity_dockyard_dynamic_var = 0.025
+		}
+		effect_tooltip = {
+			swap_ideas = {
+				remove_idea = PRC_made_in_china_dummy_idea0
+				add_idea = PRC_made_in_china_dummy_idea78
+			}
+		}
+	}
+	else_if = {
+		limit = { 
+			has_country_flag = PRC_layout_15th_five_year_plan_robust_flag
+		}
+		add_political_power = 75
+		add_to_variable = {
+			PRC_mic_production_speed_buildings_factor_dynamic_var = 0.035
+		}
+		add_stability = 0.075
+		add_war_support = 0.075
+		add_to_variable = {
+			PRC_mic_production_factory_efficiency_gain_factor_dynamic_var = 0.035
+		}
+		set_temp_variable = {
+			industrial_development_var_temp = 0.075
+		}
+		add_industrial_development = yes
+		set_temp_variable = {
+			farming_development_var_temp = 0.075
+		}
+		add_farming_development = yes
+		add_to_variable = {
+			PRC_mic_industrial_capacity_dockyard_dynamic_var = 0.035
+		}
+		effect_tooltip = {
+			swap_ideas = {
+				remove_idea = PRC_made_in_china_dummy_idea0
+				add_idea = PRC_made_in_china_dummy_idea79
+			}
+		}
+	}
+	else = {
+		add_political_power = 100
+		add_to_variable = {
+			PRC_mic_production_speed_buildings_factor_dynamic_var = 0.05
+		}
+		add_stability = 0.1
+		add_war_support = 0.1
+		add_to_variable = {
+			PRC_mic_production_factory_efficiency_gain_factor_dynamic_var = 0.05
+		}
+		set_temp_variable = {
+			industrial_development_var_temp = 0.1
+		}
+		add_industrial_development = yes
+		set_temp_variable = {
+			farming_development_var_temp = 0.1
+		}
+		add_farming_development = yes
+		add_to_variable = {
+			PRC_mic_industrial_capacity_dockyard_dynamic_var = 0.1
+		}
+		effect_tooltip = {
+			swap_ideas = {
+				remove_idea = PRC_made_in_china_dummy_idea0
+				add_idea = PRC_made_in_china_dummy_idea80
+			}
+		}
+	}
 }

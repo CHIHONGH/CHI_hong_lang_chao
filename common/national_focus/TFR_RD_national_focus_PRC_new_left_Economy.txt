@@ -330,56 +330,68 @@
             focus = nl_PRC_provisional_four_horse_profit_sharing
         }
         completion_reward = {
-            if = {
-                limit = {
-                    has_active_mission = PRC_damage_from_reactionary_mission 
-                }
+            custom_effect_tooltip = nl_PRC_modern_tax_system_tt1
+            custom_effect_tooltip = generic_skip_one_line_tt
+            effect_tooltip = {
                 add_days_mission_timeout = {
                     mission = PRC_damage_from_reactionary_mission
                     days = 14
                 }
-                effect_tooltip = {
-                    swap_ideas = {
-                        remove_idea = PRC_made_in_china_dummy_idea0
-                        add_idea = PRC_made_in_china_dummy_idea65
-                    }
-                }
-                add_to_variable = {
-                    PRC_mic_political_power_gain_dynamic_var = -0.25
-                }
-                add_to_variable = {
-                    PRC_mic_tax_business_rate_factor_dynamic_var = 0.1
-                }
-                add_to_variable = {
-                    PRC_mic_tax_personal_rate_factor_dynamic_var = 0.1
-                }
-                add_to_variable = {
-                    PRC_mic_production_factory_max_efficiency_factor_dynamic_var = -0.05
+                swap_ideas = {
+                    remove_idea = PRC_made_in_china_dummy_idea0
+                    add_idea = PRC_made_in_china_dummy_idea65
                 }
             }
-            else = {
-                effect_tooltip = {
-                    swap_ideas = {
-                        remove_idea = PRC_made_in_china_dummy_idea0
-                        add_idea = PRC_made_in_china_dummy_idea66
-                    }
-                }
-                add_to_variable = {
-                    PRC_mic_political_power_gain_dynamic_var = -0.3
-                }
-                add_to_variable = {
-                    PRC_mic_tax_business_rate_factor_dynamic_var = 0.25
-                }
-                add_to_variable = {
-                    PRC_mic_dtg_threshold_dynamic_var = 0.2
-                }
-                add_to_variable = {
-                    PRC_mic_production_factory_max_efficiency_factor_dynamic_var = -0.075
-                }
-                add_to_variable = {
-                    PRC_mic_production_factory_start_efficiency_factor_dynamic_var = 0.05
+            custom_effect_tooltip = generic_skip_one_line_tt
+            custom_effect_tooltip = nl_PRC_modern_tax_system_tt2
+            custom_effect_tooltip = generic_skip_one_line_tt
+            effect_tooltip = {
+                swap_ideas = {
+                    remove_idea = PRC_made_in_china_dummy_idea0
+                    add_idea = PRC_made_in_china_dummy_idea66
                 }
             }
+            hidden_effect = {
+                if = {
+                    limit = {
+                        has_active_mission = PRC_damage_from_reactionary_mission 
+                    }
+                    add_days_mission_timeout = {
+                        mission = PRC_damage_from_reactionary_mission
+                        days = 14
+                    }
+                    add_to_variable = {
+                        PRC_mic_political_power_gain_dynamic_var = -0.25
+                    }
+                    add_to_variable = {
+                        PRC_mic_tax_business_rate_factor_dynamic_var = 0.1
+                    }
+                    add_to_variable = {
+                        PRC_mic_tax_personal_rate_factor_dynamic_var = 0.1
+                    }
+                    add_to_variable = {
+                        PRC_mic_production_factory_max_efficiency_factor_dynamic_var = -0.05
+                    }
+                }
+                else = {
+                    add_to_variable = {
+                        PRC_mic_political_power_gain_dynamic_var = -0.3
+                    }
+                    add_to_variable = {
+                        PRC_mic_tax_business_rate_factor_dynamic_var = 0.25
+                    }
+                    add_to_variable = {
+                        PRC_mic_dtg_threshold_dynamic_var = 0.2
+                    }
+                    add_to_variable = {
+                        PRC_mic_production_factory_max_efficiency_factor_dynamic_var = -0.075
+                    }
+                    add_to_variable = {
+                        PRC_mic_production_factory_start_efficiency_factor_dynamic_var = 0.05
+                    }
+                }
+            }
+            
         }
     }
 
@@ -605,15 +617,11 @@
                 var = nl_PRC_PRC_layout_15th_five_year_plan_AF
                 value = num_of_military_factories
             }
-            multiply_variable = {
-                nl_PRC_PRC_layout_15th_five_year_plan_IC = 1.25
+            set_variable = {
+                var = nl_PRC_PRC_layout_15th_five_year_plan_DY
+                value = num_of_naval_factories
             }
-            multiply_variable = {
-                nl_PRC_PRC_layout_15th_five_year_plan_AF = 1.25
-            }
-            round_variable = nl_PRC_PRC_layout_15th_five_year_plan_IC
-            round_variable = nl_PRC_PRC_layout_15th_five_year_plan_AF
-            activate_mission = PRC_15th_five_industry_mission
+            country_event = rd_econ.36
             if = {
                 limit = { 
                     NOT = {
@@ -857,7 +865,7 @@
                 state = 1190
             }
             add_to_variable = {
-                PRC_mic_local_resources_factor_dynamic_var = 0.1
+                PRC_mic_local_resources_factor_var = 0.1
             }
             add_to_variable = {
                 PRC_mic_line_change_production_efficiency_factor_dynamic_var = 0.05
@@ -1249,7 +1257,17 @@
             focus = nl_PRC_PRC_layout_15th_five_year_plan
         }
         completion_reward = {
-            # TODO: 完成国策后解锁动态决议“平衡地区发展政策”及发展任务“缩减城乡差距”（时限365天）
+            set_variable = {
+                PRC_balanced_policy_time_var = 15
+            }
+            set_variable = {
+                PRC_balanced_policy_consumer_goods_factor_var = 0.01
+            }
+            set_variable = {
+                PRC_balanced_policy_farming_development_monthly_var = 0.001
+            }
+            activate_mission = PRC_balanced_policy_mission
+            activate_mission = PRC_15th_five_balance_urban_rural_mission
         }
     }
 
@@ -1271,8 +1289,11 @@
             focus = nl_PRC_flesh_and_soul
         }
         completion_reward = {
-            # TODO: 待补充国策效果
-            every_owned_controlled_state = {
+            add_to_variable = {
+                PRC_balanced_policy_production_factory_start_efficiency_factor_var = -0.005
+            }
+            
+            every_controlled_state = {
                 limit = {
                     OR = {
                         has_state_category = large_suburb
@@ -1312,6 +1333,8 @@
                     instant_build = yes
                 }
             }
+            custom_effect_tooltip = generic_skip_one_line_tt
+            custom_effect_tooltip = nl_PRC_link_central_nervous_system_tt
 
         }
     }
@@ -1334,7 +1357,10 @@
             focus = nl_PRC_link_central_nervous_system
         }
         completion_reward = {
-            every_owned_controlled_state = {
+            add_to_variable = {
+                PRC_balanced_policy_production_factory_max_efficiency_factor_var = -0.005
+            }
+            every_controlled_state = {
                 limit = {
                     OR = {
                         has_state_category = rural
@@ -1381,6 +1407,8 @@
                 }
                 add_extra_state_shared_building_slots = 2
             }
+            custom_effect_tooltip = generic_skip_one_line_tt
+            custom_effect_tooltip = nl_PRC_flesh_and_soul_tt
         }
     }
 
@@ -1435,6 +1463,8 @@
                 }
                 add_extra_state_shared_building_slots = 1
             }
+            custom_effect_tooltip = generic_skip_one_line_tt
+            custom_effect_tooltip = nl_PRC_skyline_tt
         }
     }
 
@@ -1509,14 +1539,11 @@
             focus = nl_PRC_socialization_surges_forward
         }
         completion_reward = {
-            random_owned_controlled_state = {
-                limit = {
-                    office_park > 0
-                }
-                remove_building = {
-                    type = office_park
-					level = 1
-                }
+            add_to_variable = {
+                PRC_balanced_policy_farming_development_monthly_var = 0.005
+            }
+            add_to_variable = {
+                PRC_balanced_policy_local_resources_factor_var = 0.01
             }
             random_owned_controlled_state = {
                 limit = {
@@ -1529,16 +1556,11 @@
             }
             random_owned_controlled_state = {
                 limit = {
-                    OR = {
-                        has_state_category = rural
-                        has_state_category = pastoral
-                    }
+                    office_park > 0
                 }
-                add_extra_state_shared_building_slots = 1
-                add_building_construction = {
-                    type = industrial_complex
-                    level = 1
-                    instant_build = yes
+                remove_building = {
+                    type = office_park
+					level = 1
                 }
             }
             random_owned_controlled_state = {
@@ -1583,6 +1605,22 @@
                     instant_build = yes
                 }
             }
+            random_owned_controlled_state = {
+                limit = {
+                    OR = {
+                        has_state_category = rural
+                        has_state_category = pastoral
+                    }
+                }
+                add_extra_state_shared_building_slots = 1
+                add_building_construction = {
+                    type = industrial_complex
+                    level = 1
+                    instant_build = yes
+                }
+            }
+            custom_effect_tooltip = generic_skip_one_line_tt
+            custom_effect_tooltip = nl_PRC_return_ticket_tt
         }
     }
 
@@ -1865,6 +1903,8 @@
             add_to_variable = {
                 PRC_mic_experience_loss_factor_dynamic_var = -0.05
             }
+            custom_effect_tooltip = generic_skip_one_line_tt
+            custom_effect_tooltip = nl_PRC_and_their_builders_tt
         }
     }
 
@@ -2002,6 +2042,7 @@
             add_to_variable = {
                 PRC_mic_production_factory_max_efficiency_factor_dynamic_var = 0.05
             }
+            remove_mission = PRC_balanced_policy_mission
         }
     }
 
@@ -2254,6 +2295,7 @@
             focus = nl_PRC_entries_and_exits
         }
         completion_reward = {
+            custom_effect_tooltip = nl_PRC_promote_inter_industry_cooperation_tt
             random_owned_controlled_state = {
                 add_building_construction = {
                     type = arms_factory
@@ -2302,6 +2344,15 @@
                     type = energy_farm
                     level = 1
                     instant_build = yes
+                }
+            }
+
+            if = {
+                limit = {
+                    has_country_flag = PRC_new_set_of_bureaucracy_flag
+                }
+                add_to_variable = {
+                    PRC_cpc_industrial_capacity_factory_dynamic_var = 0.05
                 }
             }
         }
@@ -2344,6 +2395,26 @@
                 swap_ideas = {
                     remove_idea = PRC_made_in_china_dummy_idea0
                     add_idea = PRC_made_in_china_dummy_idea73
+                }
+            }
+            custom_effect_tooltip = generic_skip_one_line_tt
+            custom_effect_tooltip = nl_PRC_socialized_municipal_institutions_tt
+            effect_tooltip = {
+                random_owned_controlled_state = {
+                    limit = {
+                        state_population > 50000
+                        free_building_slots = {
+                            building = industrial_complex
+                            size > 0
+                            include_locked = yes
+                        }
+                    }
+                    add_extra_state_shared_building_slots = 1
+                    add_building_construction = {
+                        type = industrial_complex
+                        level = 1
+                        instant_build = yes
+                    }
                 }
             }
         }
@@ -2565,6 +2636,7 @@
                 type = industrial_complex
                 level = 3
             }
+            custom_effect_tooltip = nl_PRC_strengthen_trade_unions_tt
             custom_effect_tooltip = change_safety_law_tooltip
             show_ideas_tooltip = PRC_labor_union_command
             hidden_effect = {
@@ -2609,6 +2681,26 @@
             }
             add_to_variable = {
                 PRC_mic_industrial_development_monthly_dynamic_var = 0.003
+            }
+            custom_effect_tooltip = generic_skip_one_line_tt
+            custom_effect_tooltip = nl_PRC_institutionalize_mentorship_policy_tt
+            effect_tooltip = {
+                random_owned_controlled_state = {
+                    limit = {
+                        state_population > 50000
+                        free_building_slots = {
+                            building = industrial_complex
+                            size > 0
+                            include_locked = yes
+                        }
+                    }
+                    add_extra_state_shared_building_slots = 1
+                    add_building_construction = {
+                        type = industrial_complex
+                        level = 1
+                        instant_build = yes
+                    }
+                }
             }
         }
     }
@@ -2655,16 +2747,21 @@
             add_to_variable = {
                 PRC_mic_personal_expense_factor_dynamic_var = -0.15
             }
-            random = {
-                chance = 50
-                random_owned_controlled_state = {
-                    add_building_construction = {
-                        type = office_park
-                        level = 1
-                        instant_build = yes
+            custom_effect_tooltip = generic_skip_one_line_tt
+            custom_effect_tooltip = nl_PRC_regulate_national_investment_pool_tt
+            effect_tooltip = {
+                random = {
+                    chance = 50
+                    random_owned_controlled_state = {
+                        add_building_construction = {
+                            type = office_park
+                            level = 1
+                            instant_build = yes
+                        }
                     }
                 }
             }
+            
         }
     }
 
@@ -2742,10 +2839,19 @@
             focus = nl_PRC_strengthen_trade_unions
         }
         completion_reward = {
+            custom_override_tooltip = {
+                tooltip = nl_PRC_autonomous_transformation_tt
+                add_research_slot = 1
+                add_timed_idea = {
+                    idea = PRC_temporary_research_slot
+                    days = 720
+                }
+            }
+            
             add_tech_bonus = {
                 name = nl_PRC_production_revolution
                 uses = 2
-                bonue = 0.5
+                bonus = 0.5
                 category = industry
             }
             set_temp_variable = {
@@ -2788,10 +2894,18 @@
             focus = nl_PRC_regulate_national_investment_pool
         }
         completion_reward = {
+            custom_override_tooltip = {
+                tooltip = nl_PRC_autonomous_transformation_tt
+                add_research_slot = 1
+                add_timed_idea = {
+                    idea = PRC_temporary_research_slot
+                    days = 720
+                }
+            }
             add_tech_bonus = {
                 name = nl_PRC_production_revolution
                 uses = 2
-                bonue = 0.5
+                bonus = 0.5
                 category = industry
             }
             set_temp_variable = {
@@ -2830,10 +2944,8 @@
             focus = nl_PRC_autonomous_transformation
         }
         completion_reward = {
-            if = {
-                limit = {
-                    has_completed_focus = nl_PRC_socialization_surges_forward
-                }
+            custom_effect_tooltip = nl_PRC_my_address_is_china_tt1
+            effect_tooltip = {
                 random_owned_controlled_state = {
                     add_building_construction = {
                         type = industrial_complex
@@ -2842,13 +2954,41 @@
                     }
                     add_extra_state_shared_building_slots = 3
                 }
-            }
-            else_if = {
-                limit = {
-                    has_completed_focus = nl_PRC_autonomous_transformation
+                set_temp_variable = {
+                    nems_jindu_rating_var_temp = 3
                 }
-                
+                nems_jindu = yes
             }
+            custom_effect_tooltip = generic_skip_one_line_tt
+            custom_effect_tooltip = nl_PRC_my_address_is_china_tt2
+            hidden_effect = {
+                if = {
+                    limit = {
+                        has_completed_focus = nl_PRC_socialization_surges_forward
+                    }
+                    random_owned_controlled_state = {
+                        add_building_construction = {
+                            type = industrial_complex
+                            level = 3
+                            instant_build = yes
+                        }
+                        add_extra_state_shared_building_slots = 3
+                    }
+                    set_temp_variable = {
+                        nems_jindu_rating_var_temp = 3
+                    }
+                    nems_jindu = yes
+                }
+                else_if = {
+                    limit = {
+                        has_completed_focus = nl_PRC_autonomous_transformation
+                    }
+                    set_variable = {
+                        PRC_balanced_policy_time_var = 30
+                    }
+                }
+            }
+            
         }
     }
 

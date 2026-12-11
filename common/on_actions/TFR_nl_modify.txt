@@ -41,6 +41,33 @@ on_actions = {
 						PRC_mic_stability_factor_dynamic_var = -0.01
 					}
 				}
+				if = {
+					limit = { 
+						has_country_flag = PRC_15th_five_industry_renew_mission_flag
+						check_variable = {
+							PRC_15th_five_industry_renew_reward_times_var < 20
+						}
+					}
+					add_to_variable = {
+						PRC_15th_five_industry_renew_reward_cycle_var = 1
+					}
+					if = {
+						limit = { 
+							check_variable = {
+								PRC_15th_five_industry_renew_reward_cycle_var = 2
+							}
+						}
+						add_to_variable = {
+							PRC_15th_five_industry_renew_reward_times_var = 1
+						}
+						add_to_variable = {
+							PRC_mic_research_speed_factor_dynamic_var = 0.005
+						}
+						set_variable = {
+							PRC_15th_five_industry_renew_reward_cycle_var = 0
+						}
+					}
+				}
 			}
 		}
 	}

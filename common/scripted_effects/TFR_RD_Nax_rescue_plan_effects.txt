@@ -195,6 +195,7 @@ react_victory_south_america_war = {
         }
     }
     VEN = {
+        dismantle_faction = yes
         create_country_leader = {
             name = AN1_anarchy_char
             picture = "gfx/Leaders/ZZZ/ZZZ_anarchy.png"
@@ -220,12 +221,18 @@ react_victory_south_america_war = {
             national_socialist = 5
         }
     }
-    PTF = {
-        puppet = NIC
+    if = {
+        limit = {
+            country_exists = PTF
+        }
+        PTF = {
+            puppet = NIC
+        }
+        NIC = {
+            set_cosmetic_tag = NIC_PTF_sub
+        }
     }
-    NIC = {
-        set_cosmetic_tag = NIC_PTF_sub
-    }
+    
 }
 
 rev_victory_iran_iraq = {
