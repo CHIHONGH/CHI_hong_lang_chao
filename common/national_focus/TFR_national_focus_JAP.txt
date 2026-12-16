@@ -3115,46 +3115,135 @@ focus_tree = {
 		}
 		completion_reward = {
 			add_war_support = 0.025
-			876 = {
-				add_building_construction = {
-					type = coastal_bunker
-					level = 1
-					instant_build = yes
-					province = 13215
+			if = {
+				limit = {
+					OR = {
+						has_game_rule = {
+							rule = The_PTF_Difficulty_Choose
+							option = PTF_Normal_Mode
+						}
+						has_game_rule = {
+							rule = The_PTF_Difficulty_Choose
+							option = PTF_Hard_Mode
+						}
+						has_game_rule = {
+							rule = The_USB_Difficulty_Choose
+							option = USB_Normal_Mode
+						}
+						has_game_rule = {
+							rule = The_USB_Difficulty_Choose
+							option = USB_Hard_Mode
+						}
+						has_game_rule = {
+							rule = The_USC_Difficulty_Choose
+							option = USC_Normal_Mode
+						}
+						has_game_rule = {
+							rule = The_USC_Difficulty_Choose
+							option = USC_Hard_Mode
+						}
+					}
+				}
+				876 = {
+					add_building_construction = {
+						type = coastal_bunker
+						level = 1
+						instant_build = yes
+						province = 13215
+					}
+				}
+				526 = {
+					add_building_construction = {
+						type = coastal_bunker
+						level = 1
+						instant_build = yes
+						province = 10124
+					}
+					add_building_construction = {
+						type = coastal_bunker
+						level = 1
+						instant_build = yes
+						province = 11932
+					}
+					add_building_construction = {
+						type = coastal_bunker
+						level = 1
+						instant_build = yes
+						province = 1123
+					}
+					add_building_construction = {
+						type = coastal_bunker
+						level = 1
+						instant_build = yes
+						province = 7115
+					}
+					add_building_construction = {
+						type = bunker
+						level = 1
+						instant_build = yes
+						province = 11932
+					}
 				}
 			}
-			526 = {
-				add_building_construction = {
-					type = coastal_bunker
-					level = 1
-					instant_build = yes
-					province = 10124
+			else_if = {
+				limit = { 
+					OR = {
+						has_game_rule = {
+							rule = The_PTF_Difficulty_Choose
+							option = PTF_Extremely_Hard_Mode
+						}
+						has_game_rule = {
+							rule = The_USB_Difficulty_Choose
+							option = USB_Extremely_Hard_Mode
+						}
+						has_game_rule = {
+							rule = The_USC_Difficulty_Choose
+							option = USC_Extremely_Hard_Mode
+						}
+					}
 				}
-				add_building_construction = {
-					type = coastal_bunker
-					level = 1
-					instant_build = yes
-					province = 11932
+				876 = {
+					add_building_construction = {
+						type = coastal_bunker
+						level = 2
+						instant_build = yes
+						province = 13215
+					}
 				}
-				add_building_construction = {
-					type = coastal_bunker
-					level = 1
-					instant_build = yes
-					province = 1123
-				}
-				add_building_construction = {
-					type = coastal_bunker
-					level = 1
-					instant_build = yes
-					province = 7115
-				}
-				add_building_construction = {
-					type = bunker
-					level = 1
-					instant_build = yes
-					province = 11932
+				526 = {
+					add_building_construction = {
+						type = coastal_bunker
+						level = 2
+						instant_build = yes
+						province = 10124
+					}
+					add_building_construction = {
+						type = coastal_bunker
+						level = 2
+						instant_build = yes
+						province = 11932
+					}
+					add_building_construction = {
+						type = coastal_bunker
+						level = 2
+						instant_build = yes
+						province = 1123
+					}
+					add_building_construction = {
+						type = coastal_bunker
+						level = 2
+						instant_build = yes
+						province = 7115
+					}
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = 11932
+					}
 				}
 			}
+			
 		}
 	}
 	focus = {

@@ -61,14 +61,71 @@ focus_tree = {
 					}	
 				}
 			}
-			random_owned_controlled_state = {
-				create_unit = {
-					division = "name = \"Minbing Brigade\" division_template = \"Minbing\" start_experience_factor = 0.4 start_equipment_factor = 1.0"
-					id = 1949
-					owner = CHI
-					count = 2
+			if = {
+				limit = {
+					OR = {
+						has_game_rule = {
+							rule = The_PTF_Difficulty_Choose
+							option = PTF_Normal_Mode
+						}
+						has_game_rule = {
+							rule = The_PTF_Difficulty_Choose
+							option = PTF_Hard_Mode
+						}
+						has_game_rule = {
+							rule = The_USB_Difficulty_Choose
+							option = USB_Normal_Mode
+						}
+						has_game_rule = {
+							rule = The_USB_Difficulty_Choose
+							option = USB_Hard_Mode
+						}
+						has_game_rule = {
+							rule = The_USC_Difficulty_Choose
+							option = USC_Normal_Mode
+						}
+						has_game_rule = {
+							rule = The_USC_Difficulty_Choose
+							option = USC_Hard_Mode
+						}
+					}
+				}
+				random_owned_controlled_state = {
+					create_unit = {
+						division = "name = \"Minbing Brigade\" division_template = \"Minbing\" start_experience_factor = 0.4 start_equipment_factor = 1.0"
+						id = 1949
+						owner = CHI
+						count = 2
+					}
 				}
 			}
+			else_if = {
+				limit = { 
+					OR = {
+						has_game_rule = {
+							rule = The_PTF_Difficulty_Choose
+							option = PTF_Extremely_Hard_Mode
+						}
+						has_game_rule = {
+							rule = The_USB_Difficulty_Choose
+							option = USB_Extremely_Hard_Mode
+						}
+						has_game_rule = {
+							rule = The_USC_Difficulty_Choose
+							option = USC_Extremely_Hard_Mode
+						}
+					}
+				}
+				random_owned_controlled_state = {
+					create_unit = {
+						division = "name = \"Minbing Brigade\" division_template = \"Minbing\" start_experience_factor = 0.4 start_equipment_factor = 1.0"
+						id = 1949
+						owner = CHI
+						count = 4
+					}
+				}
+			}
+			
 			
 		}
 	}
@@ -162,7 +219,7 @@ focus_tree = {
 						recce = { x = 2 y = 1 }
 						recce = { x = 2 y = 2 }
 						recce = { x = 3 y = 0 }
-					   }
+					}
 					support = {
 						helicopter_recon = { x = 0 y = 0 }
 						engineer = { x = 0 y = 1 }
@@ -172,11 +229,66 @@ focus_tree = {
 					}
 				}
 			}
-			1148 = {
-				create_unit = {
-					division = "name = \"Taiwan Guerillas Brigade\" division_template = \"Taiwan Guerillas Brigade\" start_experience_factor = 1.0 start_equipment_factor = 1.0"
-					owner = CHI
-					count = 1
+			if = {
+				limit = {
+					OR = {
+						has_game_rule = {
+							rule = The_PTF_Difficulty_Choose
+							option = PTF_Normal_Mode
+						}
+						has_game_rule = {
+							rule = The_PTF_Difficulty_Choose
+							option = PTF_Hard_Mode
+						}
+						has_game_rule = {
+							rule = The_USB_Difficulty_Choose
+							option = USB_Normal_Mode
+						}
+						has_game_rule = {
+							rule = The_USB_Difficulty_Choose
+							option = USB_Hard_Mode
+						}
+						has_game_rule = {
+							rule = The_USC_Difficulty_Choose
+							option = USC_Normal_Mode
+						}
+						has_game_rule = {
+							rule = The_USC_Difficulty_Choose
+							option = USC_Hard_Mode
+						}
+					}
+				}
+				1148 = {
+					create_unit = {
+						division = "name = \"Taiwan Guerillas Brigade\" division_template = \"Taiwan Guerillas Brigade\" start_experience_factor = 1.0 start_equipment_factor = 1.0"
+						owner = CHI
+						count = 1
+					}
+				}
+			}
+			else_if = {
+				limit = { 
+					OR = {
+						has_game_rule = {
+							rule = The_PTF_Difficulty_Choose
+							option = PTF_Extremely_Hard_Mode
+						}
+						has_game_rule = {
+							rule = The_USB_Difficulty_Choose
+							option = USB_Extremely_Hard_Mode
+						}
+						has_game_rule = {
+							rule = The_USC_Difficulty_Choose
+							option = USC_Extremely_Hard_Mode
+						}
+					}
+				}
+				1148 = {
+					create_unit = {
+						division = "name = \"Taiwan Guerillas Brigade\" division_template = \"Taiwan Guerillas Brigade\" start_experience_factor = 1.0 start_equipment_factor = 1.0"
+						owner = CHI
+						count = 2
+					}
 				}
 			}
 			custom_effect_tooltip = tooltip_white_line	
@@ -286,12 +398,68 @@ focus_tree = {
 						}	
 					}
 				}
-				random_owned_controlled_state = {
-					create_unit = {
-						division = "name = \"Minbing Brigade\" division_template = \"Minbing\" start_experience_factor = 0.4 start_equipment_factor = 1.0"
-						id = 1949
-						owner = CHI
-						count = 2
+				if = {
+					limit = {
+						OR = {
+							has_game_rule = {
+								rule = The_PTF_Difficulty_Choose
+								option = PTF_Normal_Mode
+							}
+							has_game_rule = {
+								rule = The_PTF_Difficulty_Choose
+								option = PTF_Hard_Mode
+							}
+							has_game_rule = {
+								rule = The_USB_Difficulty_Choose
+								option = USB_Normal_Mode
+							}
+							has_game_rule = {
+								rule = The_USB_Difficulty_Choose
+								option = USB_Hard_Mode
+							}
+							has_game_rule = {
+								rule = The_USC_Difficulty_Choose
+								option = USC_Normal_Mode
+							}
+							has_game_rule = {
+								rule = The_USC_Difficulty_Choose
+								option = USC_Hard_Mode
+							}
+						}
+					}
+					random_owned_controlled_state = {
+						create_unit = {
+							division = "name = \"Minbing Brigade\" division_template = \"Minbing\" start_experience_factor = 0.4 start_equipment_factor = 1.0"
+							id = 1949
+							owner = CHI
+							count = 2
+						}
+					}
+				}
+				else_if = {
+					limit = { 
+						OR = {
+							has_game_rule = {
+								rule = The_PTF_Difficulty_Choose
+								option = PTF_Extremely_Hard_Mode
+							}
+							has_game_rule = {
+								rule = The_USB_Difficulty_Choose
+								option = USB_Extremely_Hard_Mode
+							}
+							has_game_rule = {
+								rule = The_USC_Difficulty_Choose
+								option = USC_Extremely_Hard_Mode
+							}
+						}
+					}
+					random_owned_controlled_state = {
+						create_unit = {
+							division = "name = \"Minbing Brigade\" division_template = \"Minbing\" start_experience_factor = 0.4 start_equipment_factor = 1.0"
+							id = 1949
+							owner = CHI
+							count = 4
+						}
 					}
 				}
 			}
