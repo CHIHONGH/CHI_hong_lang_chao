@@ -1,0 +1,267 @@
+# ============================================================================
+# migrator - Tips & Tricks panel interface
+#
+# Only vanilla/base-game sprites and fonts are referenced here, so the panel
+# does not need TNO's custom textures. If the host mod reskins the base
+# sprites, the panel simply inherits that skin.
+#
+# Layout:
+#   MIG_tips_and_tricks_window               main window
+#   MIG_tips_and_tricks_contents_window      table of contents (left side)
+#   MIG_tips_and_tricks_entry_gridbox        dynamic list, filled per page
+#   MIG_Tips_Contents_Content_Entry          container for a directory row
+#   MIG_tips_and_tricks_Topbar_Opener        top-bar "?" button
+# ============================================================================
+
+guiTypes = {
+	containerWindowType = {
+		name = "MIG_tips_and_tricks_window"
+		position = { x = 300 y = 50 }
+		size = { width = 700 height = 440 }
+		moveable = yes
+		clipping = no
+		fade_time = 15000
+		fade_type = linear
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_bg"
+		}
+
+		# ---------------------------------------------------------------
+		# Table of contents, placed to the left of the main window.
+		# It extends outside the main window, so clipping must stay off.
+		# ---------------------------------------------------------------
+		containerWindowType = {
+			name = "MIG_tips_and_tricks_contents_window"
+			position = { x = -260 y = 47 }
+			size = { width = 260 height = 393 }
+			clipping = no
+
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_tiled_bg"
+			}
+
+			instantTextBoxType = {
+				name = "MIG_Tips_Contents_Header"
+				position = { x = 10 y = 20 }
+				font = "VCR02_16"
+				text = MIG_tips_contents_header
+				maxWidth = 240
+				maxHeight = 22
+				format = center
+				alwaystransparent = yes
+			}
+
+			containerWindowType = {
+				name = "gridbox_container"
+				position = { x = 10 y = 40 }
+				size = { width = 240 height = 350 }
+				clipping = yes
+				verticalScrollbar = "MIG_Tips_Contents_Scrollbar"
+				margin = { top = 0 left = 0 bottom = 0 right = 0 }
+
+				background = {
+					name = "Background"
+					quadTextureSprite = "GFX_tiled_window_transparent"
+				}
+
+				gridboxtype = {
+					name = "MIG_tips_and_tricks_entry_gridbox"
+					position = { x = 0 y = 0 }
+					size = { width = 221 height = 350 }
+					slotsize = { width = 221 height = 36 }
+					max_slots_horizontal = 1
+				}
+			}
+		}
+
+		# ---------------------------------------------------------------
+		# Main reading area
+		# ---------------------------------------------------------------
+		containerWindowType = {
+			name = "MIG_tips_and_tricks_background"
+			position = { x = 0 y = 47 }
+			size = { width = 700 height = 393 }
+
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_tiled_bg"
+			}
+		}
+
+		instantTextBoxType = {
+			name = "MIG_Tips_Title"
+			position = { x = 33 y = 20 }
+			font = "VCR02_18"
+			text = MIG_tips_and_tricks_title
+			maxWidth = 610
+			maxHeight = 32
+			format = left
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "close_button"
+			position = { x = -42 y = 8 }
+			quadTextureSprite = "GFX_closebutton"
+			Orientation = "UPPER_RIGHT"
+			shortcut = "ESCAPE"
+			clicksound = click_close
+			pdx_tooltip = MIG_tips_tt_close
+		}
+
+		instantTextBoxType = {
+			name = "MIG_Tips_Entry_Title"
+			position = { x = 0 y = 68 }
+			font = "VCR02_18"
+			text = MIG_tips_and_tricks_entry_title
+			maxWidth = 700
+			maxHeight = 34
+			format = center
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "MIG_Tips_Entry_Desc"
+			position = { x = 35 y = 105 }
+			font = "VCR02_16"
+			text = "[MIG_GetTipDesc]"
+			maxWidth = 630
+			maxHeight = 275
+			format = left
+			alwaystransparent = yes
+		}
+
+		containerWindowType = {
+			name = "MIG_tips_and_tricks_buttons"
+			position = { x = 116 y = 394 }
+			size = { width = 468 height = 34 }
+
+			buttonType = {
+				name = "back_button"
+				position = { x = 0 y = 0 }
+				quadTextureSprite = "GFX_button_148x34"
+				buttonText = "MIG_tips_button_prev"
+				buttonFont = "VCR02_16"
+				clicksound = click_close
+			}
+
+			buttonType = {
+				name = "random_button"
+				position = { x = 160 y = 0 }
+				quadTextureSprite = "GFX_button_148x34"
+				buttonText = "MIG_tips_button_random"
+				buttonFont = "VCR02_16"
+				clicksound = click_close
+			}
+
+			buttonType = {
+				name = "forward_button"
+				position = { x = 320 y = 0 }
+				quadTextureSprite = "GFX_button_148x34"
+				buttonText = "MIG_tips_button_next"
+				buttonFont = "VCR02_16"
+				clicksound = click_close
+			}
+		}
+	}
+
+	# -------------------------------------------------------------------
+	# Flat table-of-contents row: one row per page.
+	# Height matches the 36 px slot so rows never bleed into each other.
+	# -------------------------------------------------------------------
+	containerWindowType = {
+		name = "MIG_Tips_Contents_Content_Entry"
+		size = { width = 221 height = 36 }
+		clipping = no
+
+		buttonType = {
+			name = "Content_button"
+			quadTextureSprite = "GFX_button_221x34"
+			clicksound = decisions_ui_tab
+			pdx_tooltip = MIG_tips_contents_content_tt
+		}
+
+		instantTextBoxType = {
+			name = "content_text"
+			position = { x = 15 y = 0 }
+			text = "[MIG_GetTipContentsContent]"
+			font = "VCR02_16"
+			maxWidth = 200
+			maxHeight = 36
+			format = left
+			vertical_alignment = center
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+	}
+
+	# -------------------------------------------------------------------
+	# Top-bar opener. The window is attached to parent_window_token=top_bar
+	# by the MIG_tips_and_tricks_Topbar_Opener scripted GUI. The container
+	# anchors itself to the upper-right of the top bar (the same anchoring
+	# pattern TNO uses for its top-bar world-tension elements). Adjust x/y if
+	# the host mod moves its top bar.
+	# -------------------------------------------------------------------
+	containerWindowType = {
+		name = "MIG_tips_and_tricks_Topbar_Opener"
+		orientation = upper_right
+
+		buttonType = {
+			name = "MIG_tips_topbar_button"
+			position = { x = -148 y = 42 }
+			quadTextureSprite = "GFX_help_button"
+			Orientation = "UPPER_RIGHT"
+			clicksound = click_close
+			oversound = ui_menu_over
+			pdx_tooltip = MIG_tips_tt_open
+		}
+	}
+
+	# -----------------------------------------------------------------------
+	# Scrollbar for the table of contents. It belongs inside guiTypes, next to
+	# the other GUI definitions, or the parser rejects it.
+	# -----------------------------------------------------------------------
+	extendedScrollbarType = {
+		name = "MIG_Tips_Contents_Scrollbar"
+		position = { x = 224 y = 0 }
+		size = { width = 18 height = 330 }
+		tileSize = { width = 0 height = 0 }
+		maxValue = 1
+		minValue = 0
+		stepSize = 0.01
+		startValue = 0
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_scrollbar_vertical_bg"
+		}
+
+		slider = {
+			name = "Slider"
+			quadTextureSprite = "GFX_scroll_drager"
+			position = { x = 1 y = 0 }
+		}
+
+		track = {
+			name = "Track"
+			quadTextureSprite = "GFX_scroll_track"
+			position = { x = 0 y = 0 }
+			alwaystransparent = yes
+		}
+
+		decreaseButton = {
+			name = "Decrease"
+			quadTextureSprite = "GFX_scroll_up"
+			position = { x = 1 y = 2 }
+		}
+
+		increaseButton = {
+			name = "Increase"
+			quadTextureSprite = "GFX_scroll_down"
+			position = { x = -17 y = -18 }
+		}
+	}
+}

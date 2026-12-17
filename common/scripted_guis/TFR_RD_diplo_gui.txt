@@ -16,17 +16,30 @@ scripted_gui = {
 				ROOT = {
 					if = {
 						limit = {
+							has_country_flag = gui_alert_visible_2
+						}
+						clr_country_flag = gui_alert_visible_2
+					}
+					if = {
+						limit = {
 							NOT = {
 								has_country_flag = WLI_diplo_open
 							}
 						}
 						set_country_flag = WLI_diplo_open
-						clr_country_flag = PLA_reform_gui_enabled
+						set_country_flag = PLA_reform_gui_enabled
 					}
 					else = {
 						clr_country_flag = WLI_diplo_open
 					}
 				}
+			}
+		}
+		triggers = {
+			exclamation_visible = {
+				tag = PRC
+				has_completed_focus = PRC_nl_road_to_revolution
+				has_country_flag = gui_alert_visible_2
 			}
 		}
 	}

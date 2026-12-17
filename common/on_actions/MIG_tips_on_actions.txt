@@ -1,0 +1,23 @@
+# ============================================================================
+# migrator - build the global page index when a campaign starts.
+#
+# If the host mod already has an on_startup block, you can either keep this
+# file or move the single line below into that existing block:
+#     MIG_Initialize_Tips_and_Tricks = yes
+# ============================================================================
+
+on_actions = {
+	on_startup = {
+		effect = {
+			# on_startup itself has no scope, while the initialization effect
+			# only uses global arrays. Enter a country scope once, and use the
+			# initialized flag so only the first country performs the work.
+			every_country = {
+				limit = {
+					NOT = { has_global_flag = MIG_tips_content_initialized_v2 }
+				}
+				MIG_Initialize_Tips_and_Tricks = yes
+			}
+		}
+	}
+}

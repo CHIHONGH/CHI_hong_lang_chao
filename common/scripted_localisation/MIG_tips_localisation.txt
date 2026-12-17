@@ -1,0 +1,82 @@
+# ============================================================================
+# migrator - scripted localisation used by the Tips & Tricks panel
+#
+# The engine expands these functions in the GUI:
+#   [MIG_GetTipTitle]            current page title
+#   [MIG_GetTipDesc]             current page body
+#   [MIG_GetTipCategory]         optional " (Category)" suffix
+#   [MIG_GetTipCategoryProper]   category name
+#   [MIG_GetTipContentsType]     entry-container selector for the contents list
+#   [MIG_GetTipContentsFolder]   category label for folder rows (uses f)
+#   [MIG_GetTipContentsContent]  title label for content rows (uses g)
+#
+# IMPORTANT: MIG_Tips_Contents_Folder_Entry and
+# MIG_Tips_Contents_Content_Entry are intentionally NOT localization keys.
+# They are raw strings returned by MIG_GetTipContentsType and must exactly
+# match the container names in MIG_tips.gui. Do not add them to a .yml file.
+# ============================================================================
+
+defined_text = {
+	name = MIG_GetTipDesc
+	text = {
+		localization_key = "MIG_tips_and_tricks_entry_desc_[?MIG_current_tip_id]"
+	}
+}
+
+defined_text = {
+	name = MIG_GetTipTitle
+	text = {
+		localization_key = "MIG_tips_and_tricks_entry_title_[?MIG_current_tip_id]"
+	}
+}
+
+defined_text = {
+	name = MIG_GetTipCategory
+	text = {
+		trigger = {
+			NOT = {
+				check_variable = { global.MIG_tip_category_array^MIG_current_tip_id = 0 }
+			}
+		}
+		localization_key = "MIG_tips_and_tricks_entry_brackets"
+	}
+}
+
+defined_text = {
+	name = MIG_GetTipCategoryProper
+	text = {
+		localization_key = "MIG_tips_and_tricks_entry_category_[?global.MIG_tip_category_array^MIG_current_tip_id]"
+	}
+}
+
+# This function returns the NAME of the entry container. The dynamic list
+# asks for it once per row; g is that row's index in the page array.
+defined_text = {
+	name = MIG_GetTipContentsType
+	text = {
+		trigger = {
+			is_in_array = {
+				array = global.MIG_tip_folder_array
+				value = g
+			}
+		}
+		localization_key = "MIG_Tips_Contents_Folder_Entry"
+	}
+	text = {
+		localization_key = "MIG_Tips_Contents_Content_Entry"
+	}
+}
+
+defined_text = {
+	name = MIG_GetTipContentsFolder
+	text = {
+		localization_key = "MIG_tips_and_tricks_entry_category_[?f]"
+	}
+}
+
+defined_text = {
+	name = MIG_GetTipContentsContent
+	text = {
+		localization_key = "MIG_tips_and_tricks_entry_title_[?g]"
+	}
+}

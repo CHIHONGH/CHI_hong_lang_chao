@@ -1,0 +1,61 @@
+# ============================================================================
+# migrator - scripted GUI definition
+#
+# Visibility / refresh chain (the same idea as TNO's tips panel):
+#   MIG_Tips_And_Tricks_Open  -> country flag, shows or hides the window
+#   MIG_tips_and_tricks_dirty -> dirty variable, forces the GUI to re-evaluate
+#   MIG_current_tip_id        -> 0-based page pointer
+# ============================================================================
+
+scripted_gui = {
+	MIG_tips_and_tricks_GUI = {
+		context_type = player_context
+		window_name = "MIG_tips_and_tricks_window"
+		dirty = MIG_tips_and_tricks_dirty
+
+		visible = {
+			has_country_flag = MIG_Tips_And_Tricks_Open
+		}
+
+		effects = {
+			back_button_click = {
+				subtract_from_variable = { MIG_current_tip_id = 1 }
+				MIG_Tips_Overflow = yes
+				add_to_variable = { MIG_tips_and_tricks_dirty = 0.001 }
+			}
+
+			random_button_click = {
+				MIG_Tips_Random_Page = yes
+				add_to_variable = { MIG_tips_and_tricks_dirty = 0.001 }
+			}
+
+			forward_button_click = {
+				add_to_variable = { MIG_current_tip_id = 1 }
+				MIG_Tips_Overflow = yes
+				add_to_variable = { MIG_tips_and_tricks_dirty = 0.001 }
+			}
+
+			close_button_click = {
+				MIG_Close_Tips = yes
+			}
+
+			# Table of contents. The flat list has one row per page, so the row
+			# index g is also the page index.
+			Content_button_click = {
+				set_variable = { MIG_current_tip_id = g }
+				add_to_variable = { MIG_tips_and_tricks_dirty = 0.001 }
+			}
+		}
+
+		# Every directory row uses the same content-entry container.
+		dynamic_lists = {
+			MIG_tips_and_tricks_entry_gridbox = {
+				# One row per page, in page order.
+				array = global.MIG_tip_contents_array
+				entry_container = "MIG_Tips_Contents_Content_Entry"
+				value = f
+				index = g
+			}
+		}
+	}
+}

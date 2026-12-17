@@ -167,9 +167,20 @@ scripted_gui = {
 				tag = PRC
 				has_completed_focus = PLA_when_that_day_comes
 			}
+			exclamation_visible = {
+				tag = PRC
+				has_completed_focus = PLA_when_that_day_comes
+				has_country_flag = gui_alert_visible
+			}
 		}
 		effects = {
 			PRC_PLA_REFORM_OPEN_click = {
+				if = {
+					limit = { 
+						has_country_flag = gui_alert_visible
+					}
+					clr_country_flag = gui_alert_visible
+				}
 				if = {
 					limit = { 
 						NOT = {

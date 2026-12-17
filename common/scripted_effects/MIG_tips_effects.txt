@@ -1,0 +1,121 @@
+# ============================================================================
+# migrator - Tips & Tricks framework
+# Content index, page validation, navigation helpers and open/close effects.
+#
+# All state is namespaced with MIG_ so this can be copied into another mod
+# without colliding with the host mod's variables, flags or effects.
+# ============================================================================
+
+# Builds the page index. Called once from on_startup.
+#
+# The table of contents is flat: one row per page, in page order.
+#   global.MIG_tip_contents_array -> one entry PER PAGE: the page index
+#
+# Page numbers are 0-based and the row index (g) is the page index, so a
+# directory button can jump straight to g. There are no category rows.
+MIG_Initialize_Tips_and_Tricks = {
+	clear_array = global.MIG_tip_contents_array
+
+	add_to_array = { global.MIG_tip_contents_array = 0 } # page 0
+	add_to_array = { global.MIG_tip_contents_array = 1 } # page 1
+	add_to_array = { global.MIG_tip_contents_array = 2 } # page 2
+	add_to_array = { global.MIG_tip_contents_array = 3 } # page 3
+	add_to_array = { global.MIG_tip_contents_array = 4 } # page 4
+	add_to_array = { global.MIG_tip_contents_array = 5 } # page 5
+
+	# Versioned flag: saves created by the earlier category layout must rebuild
+	# the flat contents array on first open.
+	set_global_flag = MIG_tips_content_initialized_v3
+}
+
+# Makes sure MIG_current_tip_id exists and points at a real page.
+# This is what makes the topbar opener safe on a fresh country / fresh save
+# and also recovers gracefully if pages have been removed from the mod.
+MIG_Tips_Ensure_Valid_Page = {
+	if = {
+		limit = { NOT = { has_variable = MIG_current_tip_id } }
+		set_variable = { MIG_current_tip_id = 0 }
+	}
+	if = {
+		limit = { check_variable = { global.MIG_tip_contents_array^num > 0 } }
+		set_temp_variable = { MIG_tip_last_page = global.MIG_tip_contents_array^num }
+		subtract_from_temp_variable = { MIG_tip_last_page = 1 }
+		if = {
+			limit = { check_variable = { MIG_current_tip_id > MIG_tip_last_page } }
+			set_variable = { MIG_current_tip_id = 0 }
+		}
+		if = {
+			limit = { check_variable = { MIG_current_tip_id < 0 } }
+			set_variable = { MIG_current_tip_id = 0 }
+		}
+	}
+}
+
+# Wraps the page counter at either end of the index.
+MIG_Tips_Overflow = {
+	if = {
+		limit = { check_variable = { global.MIG_tip_contents_array^num > 0 } }
+		set_temp_variable = { MIG_tip_last_page = global.MIG_tip_contents_array^num }
+		subtract_from_temp_variable = { MIG_tip_last_page = 1 }
+		if = {
+			limit = { NOT = { has_variable = MIG_current_tip_id } }
+			set_variable = { MIG_current_tip_id = 0 }
+		}
+		else_if = {
+			limit = { check_variable = { MIG_current_tip_id > MIG_tip_last_page } }
+			set_variable = { MIG_current_tip_id = 0 }
+		}
+		else_if = {
+			limit = { check_variable = { MIG_current_tip_id < 0 } }
+			set_variable = { MIG_current_tip_id = MIG_tip_last_page }
+		}
+	}
+}
+
+# Picks a random page. The result is always folded into the valid page range.
+MIG_Tips_Random_Page = {
+	if = {
+		limit = { check_variable = { global.MIG_tip_contents_array^num > 0 } }
+		set_temp_variable = { MIG_tip_last_page = global.MIG_tip_contents_array^num }
+		set_variable_to_random = {
+			var = MIG_current_tip_id
+			min = 0
+			max = var:MIG_tip_last_page
+			integer = yes
+		}
+		# TNO uses the array length as the random maximum. Whether the engine
+		# returns that upper bound or not, MIG_Tips_Overflow immediately folds
+		# page count back to page 0, so every result is a valid page.
+		MIG_Tips_Overflow = yes
+	}
+}
+
+# Open / close / toggle are deliberately exposed as effects:
+# any decision, event, focus, GUI button or scripted effect running in country
+# scope can call them without knowing how the panel is drawn.
+MIG_Open_Tips = {
+	# If this framework is added to a mod whose existing save predates it,
+	# on_startup will not have run. Build the index on first open instead.
+	if = {
+		limit = { NOT = { has_global_flag = MIG_tips_content_initialized_v3 } }
+		MIG_Initialize_Tips_and_Tricks = yes
+	}
+	MIG_Tips_Ensure_Valid_Page = yes
+	set_country_flag = MIG_Tips_And_Tricks_Open
+	add_to_variable = { MIG_tips_and_tricks_dirty = 0.001 }
+}
+
+MIG_Close_Tips = {
+	clr_country_flag = MIG_Tips_And_Tricks_Open
+	add_to_variable = { MIG_tips_and_tricks_dirty = 0.001 }
+}
+
+MIG_Toggle_Tips = {
+	if = {
+		limit = { has_country_flag = MIG_Tips_And_Tricks_Open }
+		MIG_Close_Tips = yes
+	}
+	else = {
+		MIG_Open_Tips = yes
+	}
+}

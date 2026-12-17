@@ -1,0 +1,40 @@
+﻿l_english:
+ MIG_tips_and_tricks_title: "§YTips & Tricks§!"
+ MIG_tips_and_tricks_entry_title: "[MIG_GetTipTitle] [MIG_GetTipCategory]"
+ MIG_tips_and_tricks_entry_brackets: "([MIG_GetTipCategoryProper])"
+ MIG_tips_contents_header: "§YCONTENTS§!"
+ MIG_tips_tt_close: "§FClose the tips panel.§!"
+ MIG_tips_tt_open: "§FOpen the Tips & Tricks panel.§!"
+ MIG_tips_button_prev: "Previous"
+ MIG_tips_button_random: "Random"
+ MIG_tips_button_next: "Next"
+ MIG_tips_contents_folder_tt: "§FClick to read the introduction to '§Y[MIG_GetTipContentsFolder]§!'.§!"
+ MIG_tips_contents_content_tt: "§FClick to read '§Y[MIG_GetTipContentsContent]§!'.§!"
+
+ MIG_tips_and_tricks_entry_category_0: "§WGetting Started§!"
+ MIG_tips_and_tricks_entry_category_1: "§GContent§!"
+ MIG_tips_and_tricks_entry_category_2: "§YPorting§!"
+
+ # ---- Sample page 0: category 0, folder intro ----
+ MIG_tips_and_tricks_entry_title_0: "Welcome"
+ MIG_tips_and_tricks_entry_desc_0: "This is the sample content shipped with §Ymigrator§!. It demonstrates how the Tips & Tricks panel works.\n\n- The left column is the table of contents: §Ycategory introductions§! and §Gregular pages§! use different button styles.\n- The bottom buttons go to the previous page, the next page, or a random page.\n- Once closed, the §G?§! button on the top bar opens the panel again.\n\nReplace this text with your own mod's explanations."
+
+ # ---- Sample page 1: category 0, content ----
+ MIG_tips_and_tricks_entry_title_1: "The three pieces of state"
+ MIG_tips_and_tricks_entry_desc_1: "The panel is driven by three pieces of state:\n\n§YCountry flag§! §GMIG_Tips_And_Tricks_Open§!: while the current country has it, the window is visible.\n§YCurrent page§! §GMIG_current_tip_id§!: starts at §Y0§! and selects which title and body are shown.\n§YDirty variable§! §GMIG_tips_and_tricks_dirty§!: every change to the flag or page adds §Y0.001§!, forcing the scripted GUI to re-evaluate visibility, the table of contents and the text.\n\nThe top-bar button, contents rows, page buttons and close button only change this state."
+
+ # ---- Sample page 2: category 1, folder intro ----
+ MIG_tips_and_tricks_entry_title_2: "What defines a page"
+ MIG_tips_and_tricks_entry_desc_2: "Every page has to be registered in two places: the §Ycontent index§! and the §Ylocalisation§!:\n\n1. In §Gcommon/scripted_effects/MIG_tips_effects.txt§!, inside §GMIG_Initialize_Tips_and_Tricks§!, add one §Gadd_to_array = { global.MIG_tip_category_array = CATEGORY_ID }§! line per page. If the page is a category introduction, also add its page index to §GMIG_tip_folder_array§!.\n2. In both §Glocalisation§! files, add §GMIG_tips_and_tricks_entry_title_PAGE§! and §GMIG_tips_and_tricks_entry_desc_PAGE§!.\n\nCategory names use §GMIG_tips_and_tricks_entry_category_CATEGORY_ID§!."
+
+ # ---- Sample page 3: category 1, content ----
+ MIG_tips_and_tricks_entry_title_3: "Adding and replacing content"
+ MIG_tips_and_tricks_entry_desc_3: "For example, to append a sixth page:\n\n- Add §Gadd_to_array = { global.MIG_tip_category_array = 2 }§! at the end of §GMIG_Initialize_Tips_and_Tricks§!. If it starts a new category, also add §Y6§! to §GMIG_tip_folder_array§!.\n- Add §YMIG_tips_and_tricks_entry_title_6§! and §GMIG_tips_and_tricks_entry_desc_6§! to each language file.\n- If you created a new category, add a new §YMIG_tips_and_tricks_entry_category_ID§! key.\n\nRemoving a page in the middle means renumbering every later array element, §Yfolder§! index and localization key. Appending or removing at the end is much safer."
+
+ # ---- Sample page 4: category 2, folder intro ----
+ MIG_tips_and_tricks_entry_title_4: "No TNO assets required"
+ MIG_tips_and_tricks_entry_desc_4: "This framework does not reference TNO's textures, fonts, events, variables or scripted effects; the interface only uses base-game buttons, icons and fonts, so it can be dropped into another mod.\n\n- Copy the §Gcommon§!, §Ginterface§! and §Glocalisation§! folders into the target mod.\n- Every global state and public name is prefixed with §GMIG_§!. If that prefix is already taken, replace it globally with a more unique one.\n- If the target mod already has an §Gon_startup§! block, append §GMIG_Initialize_Tips_and_Tricks = yes§! to it.\n- If the target mod changes the top bar, adjust the coordinates or remove the top-bar entry and call §GMIG_Open_Tips§! from your own button."
+
+ # ---- Sample page 5: category 2, content ----
+ MIG_tips_and_tricks_entry_title_5: "Entry point and global switch"
+ MIG_tips_and_tricks_entry_desc_5: "The default entry point is the §G?§! button on the right side of the top bar. It is registered by §GMIG_tips_and_tricks_Topbar_Opener§! in §Gscripted_guis/MIG_tips_GUI.txt§! through §Gparent_window_token = top_bar§!.\n\n- The click effect only calls §GMIG_Toggle_Tips§!.\n- To hide the default entry: §Gset_global_flag = MIG_tips_hide_topbar_button§!.\n- Any country-scoped script can call §GMIG_Open_Tips = yes§!, §GMIG_Close_Tips = yes§! or §GMIG_Toggle_Tips = yes§!.\n- Opening through these effects repairs a missing or out-of-range page index by moving to page 0.\n\nSee §GREADME.md§! for integration examples, content editing and troubleshooting."
