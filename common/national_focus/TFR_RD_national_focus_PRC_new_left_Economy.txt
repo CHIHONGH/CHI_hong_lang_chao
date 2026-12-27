@@ -11,6 +11,44 @@
         cost = 4
         x = 44
         y = 1
+        offset = {
+            x = -10
+            trigger = {
+                NOT = {
+                    has_country_flag = PRC_nl_the_time_has_come
+                    has_country_flag = PRC_nl_path_selected
+                }
+            }
+        }
+        offset = {
+            x = 6
+            trigger = {
+                has_country_flag = PRC_nl_path_3_flag
+                has_country_flag = PRC_nl_path_selected
+            }
+        }
+        offset = {
+            x = -4
+            trigger = {
+                OR = {
+                    has_country_flag = PRC_nl_path_2_flag
+                    has_country_flag = PRC_technocrat_path_flag
+                }
+                
+                has_country_flag = PRC_nl_path_selected
+            }
+        }
+        offset = {
+            x = -1
+            trigger = {
+                OR = {
+                    has_country_flag = PRC_nl_path_1_flag
+                    has_country_flag = PRC_centrist_path_flag
+                }
+                
+                has_country_flag = PRC_nl_path_selected
+            }
+        }
         available = {
             has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
         }
@@ -598,6 +636,7 @@
                 has_country_flag = PRC_grassroots_ord
                 has_country_flag = PRC_grassroots_win
             }
+            has_country_flag = PRC_nl_path_selected
         }
         prerequisite = {
             focus = nl_PRC_deepen_rural_revitalization
@@ -606,6 +645,7 @@
             focus = nl_PRC_modern_social_service_system
         }
         completion_reward = { 
+            set_country_flag = nl_PRC_PRC_layout_15th_five_year_plan_flag
             add_political_power = 100
             add_stability = 0.1
 			change_economy_type_auto_socialism = yes
@@ -654,6 +694,9 @@
         x = -5
         y = 1
         relative_position_id = nl_PRC_PRC_layout_15th_five_year_plan
+        allow_branch = {
+            has_country_flag = nl_PRC_PRC_layout_15th_five_year_plan_flag
+        }
         available = {
             has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
         }
@@ -1250,6 +1293,9 @@
         x = 0
         y = 1
         relative_position_id = nl_PRC_PRC_layout_15th_five_year_plan
+        allow_branch = {
+            has_country_flag = nl_PRC_PRC_layout_15th_five_year_plan_flag
+        }
         available = {
             has_country_flag = Prc_NewLeft_sihai_cheng_ping_flag
         }
@@ -2059,6 +2105,9 @@
         }
         prerequisite = {
             focus = nl_PRC_PRC_layout_15th_five_year_plan
+        }
+        allow_branch = {
+            has_country_flag = nl_PRC_PRC_layout_15th_five_year_plan_flag
         }
         completion_reward = { 
             custom_effect_tooltip = nl_PRC_founding_labor_society_tt

@@ -11,30 +11,46 @@
  MIG_tips_contents_folder_tt: "§FClick to read the introduction to '§Y[MIG_GetTipContentsFolder]§!'.§!"
  MIG_tips_contents_content_tt: "§FClick to read '§Y[MIG_GetTipContentsContent]§!'.§!"
 
- MIG_tips_and_tricks_entry_category_0: "§WGetting Started§!"
- MIG_tips_and_tricks_entry_category_1: "§GContent§!"
- MIG_tips_and_tricks_entry_category_2: "§YPorting§!"
+MIG_tips_and_tricks_entry_category_0: "§WStart§!"
+ MIG_tips_and_tricks_entry_category_1: "§GChanges§!"
+ MIG_tips_and_tricks_entry_category_2: "§YFlow§!"
 
  # ---- Sample page 0: category 0, folder intro ----
- MIG_tips_and_tricks_entry_title_0: "Welcome"
- MIG_tips_and_tricks_entry_desc_0: "This is the sample content shipped with §Ymigrator§!. It demonstrates how the Tips & Tricks panel works.\n\n- The left column is the table of contents: §Ycategory introductions§! and §Gregular pages§! use different button styles.\n- The bottom buttons go to the previous page, the next page, or a random page.\n- Once closed, the §G?§! button on the top bar opens the panel again.\n\nReplace this text with your own mod's explanations."
+ MIG_tips_and_tricks_entry_title_0: "Disclaimer"
+ MIG_tips_and_tricks_entry_desc_0: "1. §GMilitary historical research§! has §Rnever§! been this team's strong suit or part of our planned scope. All reworked tech and equipment icons were created §tunplanned§! using §Rextra time§!, so we §Rcannot guarantee§! the §Yhistorical accuracy§! or §Cconsistency§! of updated content. We ask for your understanding, and we welcome feedback on specific icons.\n\n2. Aside from §0The Fire Rises Radio§!, §pRed Dawn Moeification§!, and §9Red Dawn Super Events Expanded RDSE+§!, please try §Rnot§! to enable §8other submods§!. If you encounter game-breaking bugs caused by other submods, you will need to §Rresolve them yourself§!, as the team §Rcannot guarantee§! full fixes.\n\n3. §0The Fire Rises§! requires the §tNo Step Back§! and §GBy Blood Alone§! DLCs. If you find that army or air force features are missing, your DLCs are not active—please check with your cracked-DLC provider or purchase the official DLCs.\n\nFinally, thank you all for your patient waiting!"
 
  # ---- Sample page 1: category 0, content ----
- MIG_tips_and_tricks_entry_title_1: "The three pieces of state"
- MIG_tips_and_tricks_entry_desc_1: "The panel is driven by three pieces of state:\n\n§YCountry flag§! §GMIG_Tips_And_Tricks_Open§!: while the current country has it, the window is visible.\n§YCurrent page§! §GMIG_current_tip_id§!: starts at §Y0§! and selects which title and body are shown.\n§YDirty variable§! §GMIG_tips_and_tricks_dirty§!: every change to the flag or page adds §Y0.001§!, forcing the scripted GUI to re-evaluate visibility, the table of contents and the text.\n\nThe top-bar button, contents rows, page buttons and close button only change this state."
+ MIG_tips_and_tricks_entry_title_1: "Strategic Situation"
+ MIG_tips_and_tricks_entry_desc_1: "Before the §RTaiwan§! §3Strait§! conflict begins: Once the §Y20th National Congress of the CCP§! is completed, the global situation will enter a new historical phase.\n\nAfter the §RTaiwan§! §3Strait§! conflict ends: The Sino-Japanese Cold War begins. §9Rousseau§!, §3Biden§!, or §HTrump§! unifies the United States and coerces the PDTO into invading Canada, Mexico, and Central America.\n\n§4South China Sea Conflict§!: The United States provokes incidents in the South China Sea. You must complete the §GMissile Project§! branch of the military buildup as quickly as possible to drive the US fleet out of the South China Sea.\n\n§RLead the World Revolution§!: Export revolution across Asia and contain the expansion of PDTO forces.\n\n§0The Final Showdown§!: Face the US, Japan, India, and Australia in a decisive battle across the Pacific."
 
  # ---- Sample page 2: category 1, folder intro ----
- MIG_tips_and_tricks_entry_title_2: "What defines a page"
- MIG_tips_and_tricks_entry_desc_2: "Every page has to be registered in two places: the §Ycontent index§! and the §Ylocalisation§!:\n\n1. In §Gcommon/scripted_effects/MIG_tips_effects.txt§!, inside §GMIG_Initialize_Tips_and_Tricks§!, add one §Gadd_to_array = { global.MIG_tip_category_array = CATEGORY_ID }§! line per page. If the page is a category introduction, also add its page index to §GMIG_tip_folder_array§!.\n2. In both §Glocalisation§! files, add §GMIG_tips_and_tricks_entry_title_PAGE§! and §GMIG_tips_and_tricks_entry_desc_PAGE§!.\n\nCategory names use §GMIG_tips_and_tricks_entry_category_CATEGORY_ID§!."
+ MIG_tips_and_tricks_entry_title_2: "Army Buildup"
+ MIG_tips_and_tricks_entry_desc_2: "The US Army is fully §Garmored§!, large in numbers, well-equipped, and inclined to §Yseek battle actively§!.\n\nOur §8self-propelled artillery§! performance has been restored to standard levels; §7helicopters§! and §Cexoskeleton§! equipment have received major buffs.\n\nOur army's new division template, the §YCombined Arms Battalion§!, has been formed. Once military deployments are complete, please review them, Comrade.\n\n§0The Second American Civil War§! is currently §Rnot advisable to intervene in§!. Do not be fooled by the appearance of a newly established regime plagued by internal strife—the enemy's combat readiness far exceeds expectations. If you insist on intervening, you bear full responsibility for the consequences.\n\nUS military training efficiency is §Rfar above normal levels§!; do not judge it by conventional standards."
 
  # ---- Sample page 3: category 1, content ----
- MIG_tips_and_tricks_entry_title_3: "Adding and replacing content"
- MIG_tips_and_tricks_entry_desc_3: "For example, to append a sixth page:\n\n- Add §Gadd_to_array = { global.MIG_tip_category_array = 2 }§! at the end of §GMIG_Initialize_Tips_and_Tricks§!. If it starts a new category, also add §Y6§! to §GMIG_tip_folder_array§!.\n- Add §YMIG_tips_and_tricks_entry_title_6§! and §GMIG_tips_and_tricks_entry_desc_6§! to each language file.\n- If you created a new category, add a new §YMIG_tips_and_tricks_entry_category_ID§! key.\n\nRemoving a page in the middle means renumbering every later array element, §Yfolder§! index and localization key. Appending or removing at the end is much safer."
+ MIG_tips_and_tricks_entry_title_3: "Aerospace Forces"
+ MIG_tips_and_tricks_entry_desc_3: "Our military will establish the Aerospace Force, capable of conducting new forms of warfare such as §Celectronic warfare§!, §2orbital bombardment§!, and §5orbital troop insertion§!.\n\nNew missile equipment and its corresponding military-industrial organizations have entered service. The missile industrial system is complex; if you have not worked with it before, please familiarize yourself with it in advance, Comrade.\n\nThe aircraft deployable at game start are actually newly enabled rockets in this mod. They must be deployed at the vanilla §7Drone Launch Platform§! (a.k.a. the base game's §7Rocket Site§!). If you try to deploy them at an airbase, the window will flicker—this is a Hearts of Iron IV engine issue.\n\nPlease locate the Rocket Site icon on the map and deploy your rockets there."
 
  # ---- Sample page 4: category 2, folder intro ----
- MIG_tips_and_tricks_entry_title_4: "No TNO assets required"
- MIG_tips_and_tricks_entry_desc_4: "This framework does not reference TNO's textures, fonts, events, variables or scripted effects; the interface only uses base-game buttons, icons and fonts, so it can be dropped into another mod.\n\n- Copy the §Gcommon§!, §Ginterface§! and §Glocalisation§! folders into the target mod.\n- Every global state and public name is prefixed with §GMIG_§!. If that prefix is already taken, replace it globally with a more unique one.\n- If the target mod already has an §Gon_startup§! block, append §GMIG_Initialize_Tips_and_Tricks = yes§! to it.\n- If the target mod changes the top bar, adjust the coordinates or remove the top-bar entry and call §GMIG_Open_Tips§! from your own button."
+ MIG_tips_and_tricks_entry_title_4: "Naval Buildup"
+ MIG_tips_and_tricks_entry_desc_4: "Under the newly issued fleet organization doctrine, grouping carriers together §Gno longer§! incurs a §Ystacking penalty§!.\n\nSeveral new naval systems have been finalized. Among them, the new §3Vertical Launching System (VLS)§! can be fitted onto missile cruisers and battlecruisers, granting them §8missile combat capabilities§!.\n\nThe US Navy is formidable and composed entirely of §Rcapital ships§!. Coastal enemies should be annihilated with §8anti-ship missiles§!.\n\nThe US military possesses §Rexceptionally strong anti-submarine capabilities§!; do not count on submarines to deal heavy losses to them.\n\nConcentrating forces is the key to victory. Only by §Gconcentrating your fleet§! can you inflict maximum damage on the US Navy."
 
  # ---- Sample page 5: category 2, content ----
- MIG_tips_and_tricks_entry_title_5: "Entry point and global switch"
- MIG_tips_and_tricks_entry_desc_5: "The default entry point is the §G?§! button on the right side of the top bar. It is registered by §GMIG_tips_and_tricks_Topbar_Opener§! in §Gscripted_guis/MIG_tips_GUI.txt§! through §Gparent_window_token = top_bar§!.\n\n- The click effect only calls §GMIG_Toggle_Tips§!.\n- To hide the default entry: §Gset_global_flag = MIG_tips_hide_topbar_button§!.\n- Any country-scoped script can call §GMIG_Open_Tips = yes§!, §GMIG_Close_Tips = yes§! or §GMIG_Toggle_Tips = yes§!.\n- Opening through these effects repairs a missing or out-of-range page index by moving to page 0.\n\nSee §GREADME.md§! for integration examples, content editing and troubleshooting."
+ MIG_tips_and_tricks_entry_title_5: "Custom Game Rules"
+ MIG_tips_and_tricks_entry_desc_5: "The §Ydifficulty§! settings for this playthrough are preset in the pre-game §6Game Rules§!. If you wish to adjust them, please configure them in the §6Rules Menu§! when §Rrestarting§! your campaign."
+
+ MIG_tips_and_tricks_entry_title_6: "MIG_tips_and_tricks_entry_title_6"
+ MIG_tips_and_tricks_entry_desc_6: "MIG_tips_and_tricks_entry_desc_6"
+
+ MIG_tips_and_tricks_entry_title_7: "MIG_tips_and_tricks_entry_title_7"
+ MIG_tips_and_tricks_entry_desc_7: "MIG_tips_and_tricks_entry_desc_7"
+
+
+ MIG_tips_and_tricks_entry_title_8: "MIG_tips_and_tricks_entry_title_8"
+ MIG_tips_and_tricks_entry_desc_8: "MIG_tips_and_tricks_entry_desc_8"
+
+ MIG_tips_and_tricks_entry_title_9: ""
+ MIG_tips_and_tricks_entry_desc_9: ""
+
+ MIG_tips_and_tricks_entry_title_10: ""
+ MIG_tips_and_tricks_entry_desc_10: ""

@@ -1,0 +1,496 @@
+# ============================================================
+# 《钢铁雄心4》共享国策树：社会主义之春
+# 全部采用 shared_focus 定义，方便在其他国策树中通过以下方式引用：
+#   shared_focus = PRC_spring_of_socialism
+# ============================================================
+
+# 社会主义之春 — 根节点
+shared_focus = {
+	id = PRC_spring_of_socialism
+	icon = GFX_focus_PRC_nl_the_second_rectification_movement	
+	x = 20
+	y = 1
+	cost = 10
+	allow_branch = {
+        has_country_flag = Prc_NewLeft_focus_key
+		NOT = {
+			has_country_flag = PRC_nl_path_selected
+		}
+    }
+	ai_will_do = {
+		factor = 1
+	}
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 强化国有资产审计 — 【红框】完成本国策后方可点两侧国策
+shared_focus = {
+	id = PRC_strengthen_state_asset_audit
+	icon = GFX_focus_PRC_nl_cadre_revolutionization
+	x = 0
+	y = 1
+	relative_position_id = PRC_spring_of_socialism
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_spring_of_socialism }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 自动化社会的展望 — 须先完成中间国策「强化国有资产审计」
+shared_focus = {
+	id = PRC_prospects_of_automated_society
+	icon = GFX_focus_generic_industry_2
+	x = -4
+	y = 1
+	relative_position_id = PRC_spring_of_socialism
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_spring_of_socialism }
+	available = {
+		has_completed_focus = PRC_strengthen_state_asset_audit
+	}
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 稳健施政路线 — 须先完成中间国策「强化国有资产审计」
+shared_focus = {
+	id = PRC_steady_governance_route
+	icon = GFX_focus_PRC_nl_party_internal_democratization
+	x = 3
+	y = 1
+	relative_position_id = PRC_spring_of_socialism
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_spring_of_socialism }
+	mutually_exclusive = { focus = PRC_break_the_ice }
+	available = {
+		has_completed_focus = PRC_strengthen_state_asset_audit
+	}
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 打破坚冰 — 【红框】须先完成中间国策「强化国有资产审计」
+shared_focus = {
+	id = PRC_break_the_ice
+	icon = GFX_focus_PRC_chaqingta
+	x = 6
+	y = 1
+	relative_position_id = PRC_spring_of_socialism
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_spring_of_socialism }
+	mutually_exclusive = { focus = PRC_steady_governance_route }
+	available = {
+		has_completed_focus = PRC_strengthen_state_asset_audit
+	}
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 扩建国企工人管理系统 — 【红框】
+shared_focus = {
+	id = PRC_expand_soe_worker_management
+	icon = GFX_focus_generic_socialist_science
+	x = -2
+	y = 1
+	relative_position_id = PRC_prospects_of_automated_society
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_prospects_of_automated_society }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 技术红利的下沉 — 【红框】
+shared_focus = {
+	id = PRC_trickle_down_tech_dividends
+	icon = GFX_goal_generic_scientific_exchange
+	x = 0
+	y = 1
+	relative_position_id = PRC_prospects_of_automated_society
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_prospects_of_automated_society }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 官员资产审计与调查
+shared_focus = {
+	id = PRC_official_asset_audit
+	icon = GFX_focus_PRC_nl_improve_cadre_witharwal_system
+	x = 2
+	y = 1
+	relative_position_id = PRC_prospects_of_automated_society
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_prospects_of_automated_society }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 简化基层民政
+shared_focus = {
+	id = PRC_simplify_grassroots_civil_affairs
+	icon = GFX_goal_generic_national_unity
+	x = 3
+	y = 2
+	relative_position_id = PRC_spring_of_socialism
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_steady_governance_route }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 革新四项基本原则 — 虚线：稳健施政路线 或 打破坚冰
+shared_focus = {
+	id = PRC_innovate_four_cardinal_principles
+	icon = GFX_focus_generic_treaty
+	x = 5
+	y = 2
+	relative_position_id = PRC_spring_of_socialism
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_steady_governance_route focus = PRC_break_the_ice }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 强化党内左翼权力 — 【红框】
+shared_focus = {
+	id = PRC_strengthen_party_left_wing
+	icon = GFX_focus_PRC_nl_what_does_party_represent
+	x = 7
+	y = 2
+	relative_position_id = PRC_spring_of_socialism
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_break_the_ice }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 强化群众文化建设 — 虚线：三者任一
+shared_focus = {
+	id = PRC_strengthen_mass_culture
+	icon = GFX_focus_PRC_cultrue_Eliminate_ideological_weeds
+	x = -1
+	y = 2
+	relative_position_id = PRC_prospects_of_automated_society
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_expand_soe_worker_management focus = PRC_trickle_down_tech_dividends focus = PRC_official_asset_audit }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 反腐永不停歇 — 【红框】
+shared_focus = {
+	id = PRC_never_ending_anticorruption
+	icon = GFX_focus_PRC_crackdown_on_corruption
+	x = 0
+	y = 1
+	relative_position_id = PRC_official_asset_audit
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_official_asset_audit }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 党务革新运动 — 【红框】
+shared_focus = {
+	id = PRC_party_affairs_reform
+	icon = GFX_focus_PRC_nl_inspiration_from_core
+	x = 0
+	y = 2
+	relative_position_id = PRC_strengthen_state_asset_audit
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_strengthen_state_asset_audit }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 遴选卓越官僚 — 【红框】
+shared_focus = {
+	id = PRC_select_outstanding_bureaucrats
+	icon = GFX_focus_PRC_nl_reform_representative_ratio
+	x = 0
+	y = 1
+	relative_position_id = PRC_simplify_grassroots_civil_affairs
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_simplify_grassroots_civil_affairs }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 打破军头专权 — 【红框】虚线：革新四项基本原则 或 强化党内左翼权力
+shared_focus = {
+	id = PRC_break_military_oligarchy
+	icon = GFX_goal_generic_secret_weapon
+	x = 6
+	y = 3
+	relative_position_id = PRC_spring_of_socialism
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_innovate_four_cardinal_principles focus = PRC_strengthen_party_left_wing }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 革命文化复兴 — 与「社会主义价值观」互斥
+shared_focus = {
+	id = PRC_revival_of_revolutionary_culture
+	icon = GFX_focus_PRC_sinicization_of_marxism
+	x = -2
+	y = 3
+	relative_position_id = PRC_prospects_of_automated_society
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_expand_soe_worker_management }
+	prerequisite = { focus = PRC_strengthen_mass_culture }
+	mutually_exclusive = { focus = PRC_socialist_values }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 社会主义价值观 — 与「革命文化复兴」互斥
+shared_focus = {
+	id = PRC_socialist_values
+	icon = GFX_focus_PRC_nl_perfect_democratic_centralization
+	x = 0
+	y = 3
+	relative_position_id = PRC_prospects_of_automated_society
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_strengthen_mass_culture }
+	mutually_exclusive = { focus = PRC_revival_of_revolutionary_culture }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 肃整党风 — 【红框】
+shared_focus = {
+	id = PRC_rectify_party_style
+	icon = GFX_focus_PRC_nl_intra_party_democracy
+	x = 0
+	y = 1
+	relative_position_id = PRC_never_ending_anticorruption
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_never_ending_anticorruption }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 基层治理的人道化 — 设置为OR以防「打破坚冰」路线死锁；若需两者皆完成请拆分为两个 prerequisite 块
+shared_focus = {
+	id = PRC_humanize_grassroots_governance
+	icon = GFX_focus_PRC_cultrue_Communist_Youth_League
+	x = 0
+	y = 1
+	relative_position_id = PRC_select_outstanding_bureaucrats
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_select_outstanding_bureaucrats focus = PRC_break_military_oligarchy }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 中国的再马克思主义化 — 设置为OR以防「打破坚冰」路线死锁；若需两者皆完成请拆分为两个 prerequisite 块
+shared_focus = {
+	id = PRC_remarxization_of_china
+	icon = GFX_focus_PRC_cultrue_revolutionary_martyrs
+	x = 0
+	y = 2
+	relative_position_id = PRC_innovate_four_cardinal_principles
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_select_outstanding_bureaucrats focus = PRC_break_military_oligarchy }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 声援第三世界解放运动
+shared_focus = {
+	id = PRC_support_third_world_liberation
+	icon = GFX_focus_PRC_trade_deals_in_africa
+	x = 0
+	y = 2
+	relative_position_id = PRC_strengthen_party_left_wing
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_strengthen_party_left_wing }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 铸造人民社会 — 虚线：三者任一
+shared_focus = {
+	id = PRC_forge_peoples_society
+	icon = GFX_focus_PRC_a_truly_harmonious_society
+	x = 0
+	y = 4
+	relative_position_id = PRC_prospects_of_automated_society
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_revival_of_revolutionary_culture focus = PRC_socialist_values focus = PRC_rectify_party_style }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 规制市民团体参政 — 【红框】
+shared_focus = {
+	id = PRC_regulate_civic_participation
+	icon = GFX_focus_PRC_nl_promote_public_participation_politics
+	x = 0
+	y = 2
+	relative_position_id = PRC_party_affairs_reform
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_party_affairs_reform }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# cpc的新纪元 — 实线：两者皆须完成
+shared_focus = {
+	id = PRC_new_era_of_cpc
+	icon = GFX_focus_PRC_popular_socialist_democracy
+	x = 5
+	y = 5
+	relative_position_id = PRC_spring_of_socialism
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_humanize_grassroots_governance }
+	prerequisite = { focus = PRC_remarxization_of_china }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 社会主义再起 — 实线：三线汇总，全部完成方可解锁
+shared_focus = {
+	id = PRC_resurgence_of_socialism
+	icon = GFX_focus_PRC_communist_vanguard_restored
+	x = 0
+	y = 1
+	relative_position_id = PRC_regulate_civic_participation
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_forge_peoples_society }
+	prerequisite = { focus = PRC_regulate_civic_participation }
+	prerequisite = { focus = PRC_new_era_of_cpc }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		set_country_flag = PRC_nl_the_time_has_come
+		mark_focus_tree_layout_dirty = yes
+		# TODO: 在此填写国策完成效果
+	}
+}

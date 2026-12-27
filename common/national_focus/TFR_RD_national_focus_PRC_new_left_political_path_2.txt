@@ -1,0 +1,941 @@
+# ============================================================
+# 《钢铁雄心4》共享国策树：正道磅礴 / 劳动者的坚实堡垒（PRC_yo_ 前缀）
+# 全部采用 shared_focus 定义，且每个国策均以各自依附的重要/上级国策作为 relative_position_id：
+#   上组入口：shared_focus = PRC_yo_majestic_righteous_path
+#   下组入口：shared_focus = PRC_yo_bastion_of_laborers
+# ============================================================
+
+# 正道磅礴 — 上组根节点
+shared_focus = {
+	id = PRC_yo_majestic_righteous_path
+	icon = GFX_goal_support_communism
+	x = 20
+	y = 1
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	allow_branch = {
+		has_country_flag = PRC_nl_path_2_flag
+	}
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 问苍茫大地，谁主沉浮？
+shared_focus = {
+	id = PRC_yo_who_rules_the_vast_land
+	icon = GFX_goal_generic_propaganda
+	x = 0
+	y = 1
+	relative_position_id = PRC_yo_majestic_righteous_path
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_majestic_righteous_path }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 不周山下红旗乱 — 【红框】
+shared_focus = {
+	id = PRC_yo_red_flags_under_buzhou
+	icon = GFX_goal_generic_major_war
+	x = -5
+	y = 1
+	relative_position_id = PRC_yo_who_rules_the_vast_land
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_who_rules_the_vast_land }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 党权国家的过往与未来 — 【红框】
+shared_focus = {
+	id = PRC_yo_party_state_past_future
+	icon = GFX_goal_generic_political_pressure
+	x = 0
+	y = 1
+	relative_position_id = PRC_yo_who_rules_the_vast_land
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_who_rules_the_vast_land }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 基层民改的下沉 — 【红框】
+shared_focus = {
+	id = PRC_yo_grassroots_democratic_reform
+	icon = GFX_goal_generic_national_unity
+	x = 6
+	y = 1
+	relative_position_id = PRC_yo_who_rules_the_vast_land
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_who_rules_the_vast_land }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 历史的再塑
+shared_focus = {
+	id = PRC_yo_reshaping_history
+	icon = GFX_focus_generic_treaty
+	x = -1
+	y = 1
+	relative_position_id = PRC_yo_red_flags_under_buzhou
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_red_flags_under_buzhou }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 文化的断裂
+shared_focus = {
+	id = PRC_yo_cultural_rupture
+	icon = GFX_goal_generic_forceful_treaty
+	x = 1
+	y = 1
+	relative_position_id = PRC_yo_red_flags_under_buzhou
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_red_flags_under_buzhou }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# “有害神像”
+shared_focus = {
+	id = PRC_yo_harmful_idols
+	icon = GFX_goal_generic_propaganda
+	x = -1
+	y = 1
+	relative_position_id = PRC_yo_reshaping_history
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_reshaping_history }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 新中国与大革命
+shared_focus = {
+	id = PRC_yo_new_china_great_revolution
+	icon = GFX_goal_support_communism
+	x = 3
+	y = 1
+	relative_position_id = PRC_yo_reshaping_history
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_reshaping_history }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 俱往矣
+shared_focus = {
+	id = PRC_yo_all_are_gone
+	icon = GFX_goal_generic_neutrality_focus
+	x = 2
+	y = 1
+	relative_position_id = PRC_yo_harmful_idols
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_harmful_idols }
+	prerequisite = { focus = PRC_yo_new_china_great_revolution }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 主体觉醒论
+shared_focus = {
+	id = PRC_yo_subjectivity_awakening
+	icon = GFX_goal_generic_scientific_exchange
+	x = -2
+	y = 1
+	relative_position_id = PRC_yo_all_are_gone
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_all_are_gone }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 销毁新鸦片
+shared_focus = {
+	id = PRC_yo_destroy_new_opium
+	icon = GFX_goal_generic_political_pressure
+	x = 0
+	y = 1
+	relative_position_id = PRC_yo_all_are_gone
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_all_are_gone }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 解放的家园，劳动者的土地
+shared_focus = {
+	id = PRC_yo_liberated_homeland
+	icon = GFX_goal_generic_construction
+	x = 2
+	y = 1
+	relative_position_id = PRC_yo_all_are_gone
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_all_are_gone }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 党员的分析法
+shared_focus = {
+	id = PRC_yo_party_member_analysis
+	icon = GFX_goal_generic_intelligence_exchange
+	x = -1
+	y = 1
+	relative_position_id = PRC_yo_party_state_past_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_party_state_past_future }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 政党年轻化
+shared_focus = {
+	id = PRC_yo_rejuvenate_the_party
+	icon = GFX_focus_generic_self_management
+	x = 1
+	y = 1
+	relative_position_id = PRC_yo_party_state_past_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_party_state_past_future }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 复查基层民政
+shared_focus = {
+	id = PRC_yo_review_grassroots_civil_affairs
+	icon = GFX_focus_generic_improve_the_administration
+	x = -2
+	y = 1
+	relative_position_id = PRC_yo_grassroots_democratic_reform
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_grassroots_democratic_reform }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 从群众中来，到群众中去
+shared_focus = {
+	id = PRC_yo_from_masses_to_masses
+	icon = GFX_goal_generic_alliance
+	x = 2
+	y = 1
+	relative_position_id = PRC_yo_grassroots_democratic_reform
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_grassroots_democratic_reform }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 统一战线激进化
+shared_focus = {
+	id = PRC_yo_radicalize_united_front
+	icon = GFX_goal_generic_war_with_comintern
+	x = 0
+	y = 1
+	relative_position_id = PRC_yo_party_member_analysis
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_party_member_analysis }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 深化党政分离
+shared_focus = {
+	id = PRC_yo_deepen_party_gov_separation
+	icon = GFX_focus_generic_treaty
+	x = 0
+	y = 1
+	relative_position_id = PRC_yo_rejuvenate_the_party
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_party_member_analysis }
+	prerequisite = { focus = PRC_yo_rejuvenate_the_party }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 革命的持久战
+shared_focus = {
+	id = PRC_yo_protracted_war_of_revolution
+	icon = GFX_goal_generic_major_war
+	x = -1
+	y = 1
+	relative_position_id = PRC_yo_review_grassroots_civil_affairs
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_rejuvenate_the_party }
+	prerequisite = { focus = PRC_yo_review_grassroots_civil_affairs }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 工农运动的大学校
+shared_focus = {
+	id = PRC_yo_great_school_of_workers
+	icon = GFX_goal_generic_scientific_exchange
+	x = 2
+	y = 1
+	relative_position_id = PRC_yo_review_grassroots_civil_affairs
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_review_grassroots_civil_affairs }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 继续革命常态化
+shared_focus = {
+	id = PRC_yo_normalize_continuing_revolution
+	icon = GFX_goal_support_communism
+	x = 5
+	y = 1
+	relative_position_id = PRC_yo_review_grassroots_civil_affairs
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_review_grassroots_civil_affairs }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 鼓动党员率先精神 — 上层五国策横杠汇总
+shared_focus = {
+	id = PRC_yo_inspire_pioneer_spirit
+	icon = GFX_goal_generic_propaganda
+	x = 0
+	y = 1
+	relative_position_id = PRC_yo_radicalize_united_front
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_radicalize_united_front }
+	prerequisite = { focus = PRC_yo_deepen_party_gov_separation }
+	prerequisite = { focus = PRC_yo_protracted_war_of_revolution }
+	prerequisite = { focus = PRC_yo_great_school_of_workers }
+	prerequisite = { focus = PRC_yo_normalize_continuing_revolution }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 基层熔炉 — 上层五国策横杠汇总
+shared_focus = {
+	id = PRC_yo_grassroots_crucible
+	icon = GFX_goal_generic_construction
+	x = 0
+	y = 1
+	relative_position_id = PRC_yo_deepen_party_gov_separation
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_radicalize_united_front }
+	prerequisite = { focus = PRC_yo_deepen_party_gov_separation }
+	prerequisite = { focus = PRC_yo_protracted_war_of_revolution }
+	prerequisite = { focus = PRC_yo_great_school_of_workers }
+	prerequisite = { focus = PRC_yo_normalize_continuing_revolution }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 保卫青年阵地 — 上层五国策横杠汇总
+shared_focus = {
+	id = PRC_yo_defend_youth_positions
+	icon = GFX_goal_generic_position_armies
+	x = 0
+	y = 1
+	relative_position_id = PRC_yo_protracted_war_of_revolution
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_radicalize_united_front }
+	prerequisite = { focus = PRC_yo_deepen_party_gov_separation }
+	prerequisite = { focus = PRC_yo_protracted_war_of_revolution }
+	prerequisite = { focus = PRC_yo_great_school_of_workers }
+	prerequisite = { focus = PRC_yo_normalize_continuing_revolution }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 革命先锋 — 上层五国策横杠汇总
+shared_focus = {
+	id = PRC_yo_revolutionary_vanguard
+	icon = GFX_goal_support_communism
+	x = 0
+	y = 1
+	relative_position_id = PRC_yo_great_school_of_workers
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_radicalize_united_front }
+	prerequisite = { focus = PRC_yo_deepen_party_gov_separation }
+	prerequisite = { focus = PRC_yo_protracted_war_of_revolution }
+	prerequisite = { focus = PRC_yo_great_school_of_workers }
+	prerequisite = { focus = PRC_yo_normalize_continuing_revolution }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 颂赞群众集体主义 — 上层五国策横杠汇总
+shared_focus = {
+	id = PRC_yo_praise_mass_collectivism
+	icon = GFX_goal_generic_national_unity
+	x = 0
+	y = 1
+	relative_position_id = PRC_yo_normalize_continuing_revolution
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_radicalize_united_front }
+	prerequisite = { focus = PRC_yo_deepen_party_gov_separation }
+	prerequisite = { focus = PRC_yo_protracted_war_of_revolution }
+	prerequisite = { focus = PRC_yo_great_school_of_workers }
+	prerequisite = { focus = PRC_yo_normalize_continuing_revolution }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 党的再先锋化
+shared_focus = {
+	id = PRC_yo_revanguardize_the_party
+	icon = GFX_goal_support_communism
+	x = -2
+	y = 1
+	relative_position_id = PRC_yo_grassroots_crucible
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_inspire_pioneer_spirit }
+	prerequisite = { focus = PRC_yo_grassroots_crucible }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 党的再群众化
+shared_focus = {
+	id = PRC_yo_remassify_the_party
+	icon = GFX_goal_generic_alliance
+	x = 2
+	y = 1
+	relative_position_id = PRC_yo_revolutionary_vanguard
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_revolutionary_vanguard }
+	prerequisite = { focus = PRC_yo_praise_mass_collectivism }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 告别“四个伟大” — 直连自「保卫青年阵地」及两侧
+shared_focus = {
+	id = PRC_yo_farewell_four_greats
+	icon = GFX_goal_generic_neutrality_focus
+	x = 0
+	y = 2
+	relative_position_id = PRC_yo_defend_youth_positions
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_defend_youth_positions }
+	prerequisite = { focus = PRC_yo_revanguardize_the_party }
+	prerequisite = { focus = PRC_yo_remassify_the_party }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 劳动者的坚实堡垒 — 下组工会线根节点（可独立作为 shared_focus 引用）
+shared_focus = {
+	id = PRC_yo_bastion_of_laborers
+	icon = GFX_focus_generic_industry_2
+	x = 0
+	y = 8
+	relative_position_id = PRC_yo_majestic_righteous_path
+	cost = 10
+	allow_branch = {
+		has_country_flag = PRC_nl_path_2_flag
+	}
+	ai_will_do = {
+		factor = 1
+	}
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# “四海之内皆兄弟”
+shared_focus = {
+	id = PRC_yo_all_within_four_seas
+	icon = GFX_goal_generic_alliance
+	x = -5
+	y = 1
+	relative_position_id = PRC_yo_bastion_of_laborers
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_bastion_of_laborers }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 扩大工会间联系
+shared_focus = {
+	id = PRC_yo_expand_interunion_ties
+	icon = GFX_goal_generic_improve_relations
+	x = -3
+	y = 1
+	relative_position_id = PRC_yo_bastion_of_laborers
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_bastion_of_laborers }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 真正的工人工会
+shared_focus = {
+	id = PRC_yo_true_workers_union
+	icon = GFX_goal_support_communism
+	x = 0
+	y = 1
+	relative_position_id = PRC_yo_bastion_of_laborers
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_bastion_of_laborers }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 与党合作
+shared_focus = {
+	id = PRC_yo_cooperate_with_party
+	icon = GFX_focus_generic_treaty
+	x = 3
+	y = 1
+	relative_position_id = PRC_yo_bastion_of_laborers
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_bastion_of_laborers }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 战斗工会
+shared_focus = {
+	id = PRC_yo_militant_unions
+	icon = GFX_goal_generic_major_war
+	x = 5
+	y = 1
+	relative_position_id = PRC_yo_bastion_of_laborers
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_bastion_of_laborers }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 勒令工会开门
+shared_focus = {
+	id = PRC_yo_order_unions_open
+	icon = GFX_goal_generic_forceful_treaty
+	x = -1
+	y = 1
+	relative_position_id = PRC_yo_all_within_four_seas
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_all_within_four_seas }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 入会自由法案
+shared_focus = {
+	id = PRC_yo_freedom_to_join_act
+	icon = GFX_goal_generic_consumer_goods
+	x = 1
+	y = 1
+	relative_position_id = PRC_yo_all_within_four_seas
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_all_within_four_seas }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 选举工人领袖
+shared_focus = {
+	id = PRC_yo_elect_worker_leaders
+	icon = GFX_goal_generic_national_unity
+	x = -1
+	y = 1
+	relative_position_id = PRC_yo_true_workers_union
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_true_workers_union }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 反击企业勾结
+shared_focus = {
+	id = PRC_yo_combat_corporate_collusion
+	icon = GFX_goal_generic_political_pressure
+	x = 1
+	y = 1
+	relative_position_id = PRC_yo_true_workers_union
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_true_workers_union }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 劳动纪律的第一制定者
+shared_focus = {
+	id = PRC_yo_first_makers_of_discipline
+	icon = GFX_focus_generic_self_management
+	x = 0
+	y = 1
+	relative_position_id = PRC_yo_militant_unions
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_militant_unions }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 劳动稽查突击队
+shared_focus = {
+	id = PRC_yo_labor_inspection_squads
+	icon = GFX_goal_generic_position_armies
+	x = 4
+	y = 1
+	relative_position_id = PRC_yo_militant_unions
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_militant_unions }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 轮换工会干部
+shared_focus = {
+	id = PRC_yo_rotate_union_cadres
+	icon = GFX_focus_generic_improve_the_administration
+	x = -3
+	y = 1
+	relative_position_id = PRC_yo_freedom_to_join_act
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_freedom_to_join_act }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 扩大工会选举
+shared_focus = {
+	id = PRC_yo_expand_union_elections
+	icon = GFX_goal_generic_national_unity
+	x = -1
+	y = 1
+	relative_position_id = PRC_yo_freedom_to_join_act
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_freedom_to_join_act }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 扁平化工会
+shared_focus = {
+	id = PRC_yo_flatten_unions
+	icon = GFX_goal_generic_improve_relations
+	x = -2
+	y = 1
+	relative_position_id = PRC_yo_elect_worker_leaders
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_true_workers_union }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 工会财政多样化
+shared_focus = {
+	id = PRC_yo_diversify_union_finances
+	icon = GFX_goal_generic_production
+	x = 0
+	y = 2
+	relative_position_id = PRC_yo_true_workers_union
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_true_workers_union }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 劳动者的第二学校
+shared_focus = {
+	id = PRC_yo_second_school_of_laborers
+	icon = GFX_goal_generic_scientific_exchange
+	x = -2
+	y = 1
+	relative_position_id = PRC_yo_first_makers_of_discipline
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_labor_inspection_squads }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 统摄生产
+shared_focus = {
+	id = PRC_yo_oversee_production
+	icon = GFX_focus_generic_industry_3
+	x = -3
+	y = 1
+	relative_position_id = PRC_yo_labor_inspection_squads
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_labor_inspection_squads }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 扶养劳动者
+shared_focus = {
+	id = PRC_yo_nurture_laborers
+	icon = GFX_goal_generic_consumer_goods
+	x = 0
+	y = 1
+	relative_position_id = PRC_yo_labor_inspection_squads
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_labor_inspection_squads }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 广泛联合的第一步…… — 下层五国策横杠汇总
+shared_focus = {
+	id = PRC_yo_first_step_broad_front
+	icon = GFX_goal_support_communism
+	x = 0
+	y = 1
+	relative_position_id = PRC_yo_diversify_union_finances
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_yo_rotate_union_cadres }
+	prerequisite = { focus = PRC_yo_expand_union_elections }
+	prerequisite = { focus = PRC_yo_flatten_unions }
+	prerequisite = { focus = PRC_yo_diversify_union_finances }
+	prerequisite = { focus = PRC_yo_second_school_of_laborers }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+

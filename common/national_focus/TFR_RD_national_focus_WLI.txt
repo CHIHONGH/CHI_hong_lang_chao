@@ -18,6 +18,16 @@
 		y = 0
 		cost = 1
 		offset = {
+			x = 8
+            y = -5
+            trigger = {
+                NOT = {
+                    has_country_flag = PRC_nl_the_time_has_come
+                    has_country_flag = PRC_nl_path_selected
+                }
+            }
+        }
+		offset = {
 			x = -6
 			trigger = {
 				NOT = {
@@ -32,12 +42,33 @@
 			}	
 		}
 		offset = {
-			y = 12
+			y = 14
 			trigger = {
 				tag = PRC
 				has_country_flag = Prc_NewLeft_focus_key
 			}	
 		}
+		offset = {
+            x = 3
+			y = -3
+            trigger = {
+				OR = {
+					has_country_flag = PRC_centrist_path_flag
+					has_country_flag = PRC_technocrat_path_flag
+					has_country_flag = PRC_nl_path_3_flag
+				}
+                
+                has_country_flag = PRC_nl_path_selected
+            }
+        }
+		offset = {
+			x = 3
+			y = -4
+            trigger = {
+				has_country_flag = PRC_nl_path_1_flag
+                has_country_flag = PRC_nl_path_selected
+            }
+        }
 		allow_branch = {
 			OR  = {
 				AND = {

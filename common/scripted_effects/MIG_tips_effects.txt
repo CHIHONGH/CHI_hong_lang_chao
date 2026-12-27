@@ -16,12 +16,12 @@
 MIG_Initialize_Tips_and_Tricks = {
 	clear_array = global.MIG_tip_contents_array
 
-	add_to_array = { global.MIG_tip_contents_array = 0 } # page 0
 	add_to_array = { global.MIG_tip_contents_array = 1 } # page 1
 	add_to_array = { global.MIG_tip_contents_array = 2 } # page 2
 	add_to_array = { global.MIG_tip_contents_array = 3 } # page 3
 	add_to_array = { global.MIG_tip_contents_array = 4 } # page 4
 	add_to_array = { global.MIG_tip_contents_array = 5 } # page 5
+	add_to_array = { global.MIG_tip_contents_array = 6 } # page 6
 
 	# Versioned flag: saves created by the earlier category layout must rebuild
 	# the flat contents array on first open.
@@ -34,7 +34,7 @@ MIG_Initialize_Tips_and_Tricks = {
 MIG_Tips_Ensure_Valid_Page = {
 	if = {
 		limit = { NOT = { has_variable = MIG_current_tip_id } }
-		set_variable = { MIG_current_tip_id = 0 }
+		set_variable = { MIG_current_tip_id = 1 }
 	}
 	if = {
 		limit = { check_variable = { global.MIG_tip_contents_array^num > 0 } }
@@ -42,11 +42,11 @@ MIG_Tips_Ensure_Valid_Page = {
 		subtract_from_temp_variable = { MIG_tip_last_page = 1 }
 		if = {
 			limit = { check_variable = { MIG_current_tip_id > MIG_tip_last_page } }
-			set_variable = { MIG_current_tip_id = 0 }
+			set_variable = { MIG_current_tip_id = 1 }
 		}
 		if = {
-			limit = { check_variable = { MIG_current_tip_id < 0 } }
-			set_variable = { MIG_current_tip_id = 0 }
+			limit = { check_variable = { MIG_current_tip_id < 1 } }
+			set_variable = { MIG_current_tip_id = 1 }
 		}
 	}
 }
@@ -59,14 +59,14 @@ MIG_Tips_Overflow = {
 		subtract_from_temp_variable = { MIG_tip_last_page = 1 }
 		if = {
 			limit = { NOT = { has_variable = MIG_current_tip_id } }
-			set_variable = { MIG_current_tip_id = 0 }
+			set_variable = { MIG_current_tip_id = 1 }
 		}
 		else_if = {
 			limit = { check_variable = { MIG_current_tip_id > MIG_tip_last_page } }
-			set_variable = { MIG_current_tip_id = 0 }
+			set_variable = { MIG_current_tip_id = 1 }
 		}
 		else_if = {
-			limit = { check_variable = { MIG_current_tip_id < 0 } }
+			limit = { check_variable = { MIG_current_tip_id < 1 } }
 			set_variable = { MIG_current_tip_id = MIG_tip_last_page }
 		}
 	}
@@ -79,7 +79,7 @@ MIG_Tips_Random_Page = {
 		set_temp_variable = { MIG_tip_last_page = global.MIG_tip_contents_array^num }
 		set_variable_to_random = {
 			var = MIG_current_tip_id
-			min = 0
+			min = 1
 			max = var:MIG_tip_last_page
 			integer = yes
 		}

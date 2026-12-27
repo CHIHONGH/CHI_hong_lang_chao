@@ -1,0 +1,513 @@
+# ============================================================
+# 《钢铁雄心4》共享国策树：波谲云诡（含危机博弈阶段）
+# 全部采用 shared_focus 定义，方便在其他国策树中通过以下方式引用：
+#   shared_focus = PRC_treacherous_currents
+# 危机说明：
+#   红/蓝双方国策均为 cost = 1（7天）。
+#   双方对应国策通过 available = { NOT = { has_completed_focus = 对方 } } 互锁，
+#   并开启 cancel_if_invalid = yes，防止双方同时完成同一层级的对应国策。
+#   蓝方“自己跑”的自动推进逻辑请配合决议/任务(mission)或事件脚本触发。
+# ============================================================
+
+# 波谲云诡 — 根节点
+shared_focus = {
+	id = PRC_treacherous_currents
+	icon = GFX_goal_generic_political_pressure
+	x = 32
+	y = 1
+	cost = 10
+	allow_branch = {
+        has_country_flag = Prc_NewLeft_focus_key
+		has_country_flag = PRC_nl_the_time_has_come
+		NOT = {
+			has_country_flag = PRC_nl_path_selected
+		}
+    }
+	ai_will_do = {
+		factor = 1
+	}
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 红日初升 — 【红方危机国策/7天】若蓝方完成对应国策「“改革”之梦」则无法完成
+shared_focus = {
+	id = PRC_rising_red_sun
+	icon = GFX_goal_support_communism
+	x = -2
+	y = 1
+	relative_position_id = PRC_treacherous_currents
+	cost = 1
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_treacherous_currents }
+	available = {
+		NOT = { has_completed_focus = PRC_dream_of_reform }
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# “改革”之梦 — 【蓝方危机国策/7天】蓝方自行推进；若红方完成对应国策「红日初升」则被ban
+shared_focus = {
+	id = PRC_dream_of_reform
+	icon = GFX_focus_generic_improve_the_administration
+	x = 2
+	y = 1
+	relative_position_id = PRC_treacherous_currents
+	cost = 1
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_treacherous_currents }
+	available = {
+		NOT = { has_completed_focus = PRC_rising_red_sun }
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 动员民间学者 — 【红方危机国策/7天】对应蓝方「掌握媒体喉舌」
+shared_focus = {
+	id = PRC_mobilize_civilian_scholars
+	icon = GFX_goal_generic_scientific_exchange
+	x = -1
+	y = 1
+	relative_position_id = PRC_rising_red_sun
+	cost = 1
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_rising_red_sun }
+	available = {
+		NOT = { has_completed_focus = PRC_control_media_mouthpieces }
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 加速肃党运动 — 【红方危机国策/7天】对应蓝方「稳固地方关系网」
+shared_focus = {
+	id = PRC_accelerate_party_purge
+	icon = GFX_goal_generic_forceful_treaty
+	x = 1
+	y = 1
+	relative_position_id = PRC_rising_red_sun
+	cost = 1
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_rising_red_sun }
+	available = {
+		NOT = { has_completed_focus = PRC_consolidate_local_networks }
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 掌握媒体喉舌 — 【蓝方危机国策/7天】对应红方「动员民间学者」
+shared_focus = {
+	id = PRC_control_media_mouthpieces
+	icon = GFX_goal_generic_propaganda
+	x = -1
+	y = 1
+	relative_position_id = PRC_dream_of_reform
+	cost = 1
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_dream_of_reform }
+	available = {
+		NOT = { has_completed_focus = PRC_mobilize_civilian_scholars }
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 稳固地方关系网 — 【蓝方危机国策/7天】对应红方「加速肃党运动」
+shared_focus = {
+	id = PRC_consolidate_local_networks
+	icon = GFX_goal_generic_intelligence_exchange
+	x = 1
+	y = 1
+	relative_position_id = PRC_dream_of_reform
+	cost = 1
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_dream_of_reform }
+	available = {
+		NOT = { has_completed_focus = PRC_accelerate_party_purge }
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 拔擢新生干部 — 【红方危机国策/7天】虚线OR；对应蓝方「巩固商政联系」
+shared_focus = {
+	id = PRC_promote_new_cadres
+	icon = GFX_focus_generic_self_management
+	x = 0
+	y = 1
+	relative_position_id = PRC_mobilize_civilian_scholars
+	cost = 1
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_mobilize_civilian_scholars focus = PRC_accelerate_party_purge }
+	available = {
+		NOT = { has_completed_focus = PRC_solidify_business_gov_ties }
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 稳住地方军区 — 【红方危机国策/7天】虚线OR；对应蓝方「迟滞地方军区」
+shared_focus = {
+	id = PRC_stabilize_military_regions
+	icon = GFX_goal_generic_position_armies
+	x = 0
+	y = 1
+	relative_position_id = PRC_accelerate_party_purge
+	cost = 1
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_mobilize_civilian_scholars focus = PRC_accelerate_party_purge }
+	available = {
+		NOT = { has_completed_focus = PRC_delay_military_regions }
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 巩固商政联系 — 【蓝方危机国策/7天】虚线OR；对应红方「拔擢新生干部」
+shared_focus = {
+	id = PRC_solidify_business_gov_ties
+	icon = GFX_focus_generic_industry_2
+	x = 0
+	y = 1
+	relative_position_id = PRC_control_media_mouthpieces
+	cost = 1
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_control_media_mouthpieces focus = PRC_consolidate_local_networks }
+	available = {
+		NOT = { has_completed_focus = PRC_promote_new_cadres }
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 迟滞地方军区 — 【蓝方危机国策/7天】虚线OR；对应红方「稳住地方军区」
+shared_focus = {
+	id = PRC_delay_military_regions
+	icon = GFX_goal_generic_secret_weapon
+	x = 0
+	y = 1
+	relative_position_id = PRC_consolidate_local_networks
+	cost = 1
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_control_media_mouthpieces focus = PRC_consolidate_local_networks }
+	available = {
+		NOT = { has_completed_focus = PRC_stabilize_military_regions }
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 秋风扫落叶 — 【红方危机国策/7天】虚线OR；对应蓝方「先发制人」
+shared_focus = {
+	id = PRC_autumn_wind_sweeps_leaves
+	icon = GFX_goal_generic_major_war
+	x = 1
+	y = 1
+	relative_position_id = PRC_promote_new_cadres
+	cost = 1
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_promote_new_cadres focus = PRC_stabilize_military_regions }
+	available = {
+		NOT = { has_completed_focus = PRC_preemptive_strike }
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 先发制人 — 【蓝方危机国策/7天】虚线OR；对应红方「秋风扫落叶」
+shared_focus = {
+	id = PRC_preemptive_strike
+	icon = GFX_goal_generic_demand_territory
+	x = 1
+	y = 1
+	relative_position_id = PRC_solidify_business_gov_ties
+	cost = 1
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_solidify_business_gov_ties focus = PRC_delay_military_regions }
+	available = {
+		NOT = { has_completed_focus = PRC_autumn_wind_sweeps_leaves }
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 妖雾弥天 — 危机收束：红蓝互斥无法双完成，故设为OR前置
+shared_focus = {
+	id = PRC_miasma_fills_the_sky
+	icon = GFX_goal_generic_political_pressure
+	x = 0
+	y = 5
+	relative_position_id = PRC_treacherous_currents
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_autumn_wind_sweeps_leaves focus = PRC_preemptive_strike }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 金猴奋起 — 与「矢志不移」互斥
+shared_focus = {
+	id = PRC_golden_monkey_rises
+	icon = GFX_goal_support_communism
+	x = -2
+	y = 1
+	relative_position_id = PRC_miasma_fills_the_sky
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_miasma_fills_the_sky }
+	mutually_exclusive = { focus = PRC_unwavering_resolve }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 矢志不移 — 与「金猴奋起」互斥
+shared_focus = {
+	id = PRC_unwavering_resolve
+	icon = GFX_goal_generic_national_unity
+	x = 2
+	y = 1
+	relative_position_id = PRC_miasma_fills_the_sky
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_miasma_fills_the_sky }
+	mutually_exclusive = { focus = PRC_golden_monkey_rises }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 正道磅礴 — 与「玉宇澄清」互斥
+shared_focus = {
+	id = PRC_majestic_righteous_path
+	icon = GFX_goal_generic_alliance
+	x = -1
+	y = 1
+	relative_position_id = PRC_golden_monkey_rises
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_golden_monkey_rises }
+	mutually_exclusive = { focus = PRC_clear_universe }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 玉宇澄清 — 与「正道磅礴」互斥
+shared_focus = {
+	id = PRC_clear_universe
+	icon = GFX_goal_generic_neutrality_focus
+	x = 1
+	y = 1
+	relative_position_id = PRC_golden_monkey_rises
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_golden_monkey_rises }
+	mutually_exclusive = { focus = PRC_majestic_righteous_path }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 从象牙塔到尘世 — 底行五选一互斥
+shared_focus = {
+	id = PRC_from_ivory_tower_to_world
+	icon = GFX_goal_generic_consumer_goods
+	x = -4
+	y = 3
+	relative_position_id = PRC_miasma_fills_the_sky
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_majestic_righteous_path }
+	mutually_exclusive = { focus = PRC_who_rules_the_vast_land focus = PRC_past_present_future focus = PRC_era_of_smart_governance focus = PRC_china_against_china }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		set_country_flag = PRC_nl_path_selected
+		set_country_flag = PRC_nl_path_3_flag
+		mark_focus_tree_layout_dirty = yes
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 问苍茫大地，谁主沉浮？ — 底行五选一互斥；正道磅礴 或 玉宇澄清
+shared_focus = {
+	id = PRC_who_rules_the_vast_land
+	icon = GFX_goal_generic_propaganda
+	x = -2
+	y = 3
+	relative_position_id = PRC_miasma_fills_the_sky
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_majestic_righteous_path focus = PRC_clear_universe }
+	mutually_exclusive = { focus = PRC_from_ivory_tower_to_world focus = PRC_past_present_future focus = PRC_era_of_smart_governance focus = PRC_china_against_china }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		set_country_flag = PRC_nl_path_selected
+		set_country_flag = PRC_nl_path_2_flag
+		mark_focus_tree_layout_dirty = yes
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 过往，当下，未来 — 底行五选一互斥
+shared_focus = {
+	id = PRC_past_present_future
+	icon = GFX_goal_generic_construction
+	x = 0
+	y = 3
+	relative_position_id = PRC_miasma_fills_the_sky
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_clear_universe }
+	mutually_exclusive = { focus = PRC_from_ivory_tower_to_world focus = PRC_who_rules_the_vast_land focus = PRC_era_of_smart_governance focus = PRC_china_against_china }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+		set_country_flag = PRC_nl_path_selected
+		set_country_flag = PRC_nl_path_1_flag
+		mark_focus_tree_layout_dirty = yes
+	}
+}
+
+# 迈入智治年代 — 底行五选一互斥；玉宇澄清 或 矢志不移
+shared_focus = {
+	id = PRC_era_of_smart_governance
+	icon = GFX_focus_generic_socialist_science
+	x = 2
+	y = 3
+	relative_position_id = PRC_miasma_fills_the_sky
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_clear_universe focus = PRC_unwavering_resolve }
+	mutually_exclusive = { focus = PRC_from_ivory_tower_to_world focus = PRC_who_rules_the_vast_land focus = PRC_past_present_future focus = PRC_china_against_china }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		set_country_flag = PRC_nl_path_selected
+		set_country_flag = PRC_technocrat_path_flag
+		mark_focus_tree_layout_dirty = yes
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 中国反对中国 — 底行五选一互斥
+shared_focus = {
+	id = PRC_china_against_china
+	icon = GFX_goal_generic_war_with_comintern
+	x = 4
+	y = 3
+	relative_position_id = PRC_miasma_fills_the_sky
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_unwavering_resolve }
+	mutually_exclusive = { focus = PRC_from_ivory_tower_to_world focus = PRC_who_rules_the_vast_land focus = PRC_past_present_future focus = PRC_era_of_smart_governance }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		set_country_flag = PRC_nl_path_selected
+		set_country_flag = PRC_centrist_path_flag
+		mark_focus_tree_layout_dirty = yes
+		# TODO: 在此填写国策完成效果
+	}
+}

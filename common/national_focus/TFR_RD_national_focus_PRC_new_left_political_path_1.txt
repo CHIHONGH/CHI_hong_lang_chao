@@ -1,0 +1,617 @@
+# ============================================================
+# 《钢铁雄心4》共享国策树：过往，当下，未来（PRC_le_ 前缀）
+# 全部采用 shared_focus 定义，方便在其他国策树中通过以下方式引用：
+#   shared_focus = PRC_le_past_present_future
+# ============================================================
+
+# 过往，当下，未来 — 根节点
+shared_focus = {
+	id = PRC_le_past_present_future
+	icon = GFX_goal_support_communism
+	x = 23
+	y = 1
+	cost = 10
+	allow_branch = {
+		has_country_flag = PRC_nl_path_1_flag
+	}
+	ai_will_do = {
+		factor = 1
+	}
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 拾掇过往碎隙 — 【红框】
+shared_focus = {
+	id = PRC_le_pick_up_past_fragments
+	icon = GFX_goal_generic_construction
+	x = -7
+	y = 1
+	relative_position_id = PRC_le_past_present_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_le_past_present_future }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 擎绘未来蓝图 — 【红框】
+shared_focus = {
+	id = PRC_le_chart_future_blueprint
+	icon = GFX_focus_generic_socialist_science
+	x = 0
+	y = 1
+	relative_position_id = PRC_le_past_present_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_le_past_present_future }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 承担当下之责 — 【红框】
+shared_focus = {
+	id = PRC_le_shoulder_present_duty
+	icon = GFX_goal_generic_national_unity
+	x = 7
+	y = 1
+	relative_position_id = PRC_le_past_present_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_le_past_present_future }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 完善经济审计
+shared_focus = {
+	id = PRC_le_improve_economic_audit
+	icon = GFX_goal_generic_intelligence_exchange
+	x = -9
+	y = 2
+	relative_position_id = PRC_le_past_present_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_le_pick_up_past_fragments }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 缔造社会主义和谐社会
+shared_focus = {
+	id = PRC_le_build_socialist_harmony
+	icon = GFX_goal_generic_consumer_goods
+	x = -7
+	y = 2
+	relative_position_id = PRC_le_past_present_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_le_pick_up_past_fragments }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 明日之星
+shared_focus = {
+	id = PRC_le_star_of_tomorrow
+	icon = GFX_goal_generic_scientific_exchange
+	x = -5
+	y = 2
+	relative_position_id = PRC_le_past_present_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_le_pick_up_past_fragments }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 统筹国企
+shared_focus = {
+	id = PRC_le_coordinate_soes
+	icon = GFX_focus_generic_industry_2
+	x = -9
+	y = 3
+	relative_position_id = PRC_le_past_present_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_le_improve_economic_audit }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 再提“人民社会”论
+shared_focus = {
+	id = PRC_le_revive_peoples_society
+	icon = GFX_goal_generic_propaganda
+	x = -7
+	y = 3
+	relative_position_id = PRC_le_past_present_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_le_build_socialist_harmony }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 走出摇篮
+shared_focus = {
+	id = PRC_le_step_out_of_cradle
+	icon = GFX_goal_generic_production
+	x = -5
+	y = 3
+	relative_position_id = PRC_le_past_present_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_le_star_of_tomorrow }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 回溯党的根源 — 与「铸造党的未来」互斥
+shared_focus = {
+	id = PRC_le_trace_party_roots
+	icon = GFX_goal_support_communism
+	x = -8
+	y = 4
+	relative_position_id = PRC_le_past_present_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_le_coordinate_soes }
+	prerequisite = { focus = PRC_le_revive_peoples_society }
+	prerequisite = { focus = PRC_le_step_out_of_cradle }
+	mutually_exclusive = { focus = PRC_le_forge_party_future }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 铸造党的未来 — 与「回溯党的根源」互斥
+shared_focus = {
+	id = PRC_le_forge_party_future
+	icon = GFX_focus_generic_socialist_science
+	x = -6
+	y = 4
+	relative_position_id = PRC_le_past_present_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_le_coordinate_soes }
+	prerequisite = { focus = PRC_le_revive_peoples_society }
+	prerequisite = { focus = PRC_le_step_out_of_cradle }
+	mutually_exclusive = { focus = PRC_le_trace_party_roots }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 旧论新述 — 虚线：两者任一
+shared_focus = {
+	id = PRC_le_new_interpretation_of_old
+	icon = GFX_focus_generic_treaty
+	x = -7
+	y = 5
+	relative_position_id = PRC_le_past_present_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_le_trace_party_roots focus = PRC_le_forge_party_future }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 多元党治
+shared_focus = {
+	id = PRC_le_pluralistic_party_governance
+	icon = GFX_goal_generic_improve_relations
+	x = -2
+	y = 2
+	relative_position_id = PRC_le_past_present_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_le_chart_future_blueprint }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 推进党部新陈代谢
+shared_focus = {
+	id = PRC_le_party_cadre_renewal
+	icon = GFX_focus_generic_self_management
+	x = 2
+	y = 2
+	relative_position_id = PRC_le_past_present_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_le_chart_future_blueprint }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 凝聚党内共识 — 与「大清退」互斥
+shared_focus = {
+	id = PRC_le_build_intraparty_consensus
+	icon = GFX_goal_generic_national_unity
+	x = -3
+	y = 3
+	relative_position_id = PRC_le_past_present_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_le_pluralistic_party_governance }
+	mutually_exclusive = { focus = PRC_le_great_retirement }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 大清退 — 与「凝聚党内共识」互斥
+shared_focus = {
+	id = PRC_le_great_retirement
+	icon = GFX_goal_generic_political_pressure
+	x = -1
+	y = 3
+	relative_position_id = PRC_le_past_present_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_le_pluralistic_party_governance }
+	mutually_exclusive = { focus = PRC_le_build_intraparty_consensus }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 嘉奖新锐
+shared_focus = {
+	id = PRC_le_reward_rising_stars
+	icon = GFX_goal_generic_alliance
+	x = 2
+	y = 3
+	relative_position_id = PRC_le_past_present_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_le_party_cadre_renewal }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 统御知识分子 — 虚线：两者任一
+shared_focus = {
+	id = PRC_le_guide_intellectuals
+	icon = GFX_goal_generic_scientific_exchange
+	x = -2
+	y = 4
+	relative_position_id = PRC_le_past_present_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_le_build_intraparty_consensus focus = PRC_le_great_retirement }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 多元化干部选调 — 与「强化党部干部培育」互斥
+shared_focus = {
+	id = PRC_le_diversify_cadre_selection
+	icon = GFX_focus_generic_improve_the_administration
+	x = 1
+	y = 4
+	relative_position_id = PRC_le_past_present_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_le_reward_rising_stars }
+	mutually_exclusive = { focus = PRC_le_strengthen_cadre_training }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 强化党部干部培育 — 与「多元化干部选调」互斥
+shared_focus = {
+	id = PRC_le_strengthen_cadre_training
+	icon = GFX_goal_generic_position_armies
+	x = 3
+	y = 4
+	relative_position_id = PRC_le_past_present_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_le_reward_rising_stars }
+	mutually_exclusive = { focus = PRC_le_diversify_cadre_selection }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 第二次百花齐放 — 与「巩固意识形态阵地」互斥
+shared_focus = {
+	id = PRC_le_second_hundred_flowers
+	icon = GFX_goal_generic_propaganda
+	x = -3
+	y = 5
+	relative_position_id = PRC_le_past_present_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_le_guide_intellectuals }
+	mutually_exclusive = { focus = PRC_le_consolidate_ideology }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 巩固意识形态阵地 — 与「第二次百花齐放」互斥
+shared_focus = {
+	id = PRC_le_consolidate_ideology
+	icon = GFX_goal_generic_forceful_treaty
+	x = -1
+	y = 5
+	relative_position_id = PRC_le_past_present_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_le_guide_intellectuals }
+	mutually_exclusive = { focus = PRC_le_second_hundred_flowers }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 革新青年团 — 虚线：两者任一
+shared_focus = {
+	id = PRC_le_reform_youth_league
+	icon = GFX_goal_support_communism
+	x = 2
+	y = 5
+	relative_position_id = PRC_le_past_present_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_le_diversify_cadre_selection focus = PRC_le_strengthen_cadre_training }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 旧党新造 — 虚线：三者任一
+shared_focus = {
+	id = PRC_le_remake_the_old_party
+	icon = GFX_goal_support_communism
+	x = 0
+	y = 6
+	relative_position_id = PRC_le_past_present_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_le_second_hundred_flowers focus = PRC_le_consolidate_ideology focus = PRC_le_reform_youth_league }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 调整央地关系
+shared_focus = {
+	id = PRC_le_adjust_central_local_ties
+	icon = GFX_goal_generic_improve_relations
+	x = 5
+	y = 2
+	relative_position_id = PRC_le_past_present_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_le_shoulder_present_duty }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 鼓励党群对话
+shared_focus = {
+	id = PRC_le_encourage_party_mass_dialogue
+	icon = GFX_goal_generic_propaganda
+	x = 9
+	y = 2
+	relative_position_id = PRC_le_past_present_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_le_shoulder_present_duty }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 整合地区工会 — 直连自「承担当下之责」
+shared_focus = {
+	id = PRC_le_integrate_local_unions
+	icon = GFX_focus_generic_industry_2
+	x = 5
+	y = 3
+	relative_position_id = PRC_le_past_present_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_le_shoulder_present_duty }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 建立舆情反馈体系
+shared_focus = {
+	id = PRC_le_public_opinion_feedback
+	icon = GFX_goal_generic_intelligence_exchange
+	x = 9
+	y = 3
+	relative_position_id = PRC_le_past_present_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_le_encourage_party_mass_dialogue }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 渐进式人大直选
+shared_focus = {
+	id = PRC_le_gradual_direct_elections
+	icon = GFX_goal_generic_neutrality_focus
+	x = 7
+	y = 4
+	relative_position_id = PRC_le_past_present_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_le_integrate_local_unions }
+	prerequisite = { focus = PRC_le_public_opinion_feedback }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 透明基层选举 — 与「暂行职团选举制」互斥
+shared_focus = {
+	id = PRC_le_transparent_grassroots_elections
+	icon = GFX_goal_generic_national_unity
+	x = 6
+	y = 5
+	relative_position_id = PRC_le_past_present_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_le_gradual_direct_elections }
+	mutually_exclusive = { focus = PRC_le_provisional_corporatist_elections }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 暂行职团选举制 — 与「透明基层选举」互斥
+shared_focus = {
+	id = PRC_le_provisional_corporatist_elections
+	icon = GFX_focus_generic_treaty
+	x = 8
+	y = 5
+	relative_position_id = PRC_le_past_present_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_le_gradual_direct_elections }
+	mutually_exclusive = { focus = PRC_le_transparent_grassroots_elections }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+# 旧国新颜 — 虚线：两者任一
+shared_focus = {
+	id = PRC_le_new_face_of_old_nation
+	icon = GFX_goal_support_communism
+	x = 7
+	y = 6
+	relative_position_id = PRC_le_past_present_future
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	prerequisite = { focus = PRC_le_transparent_grassroots_elections focus = PRC_le_provisional_corporatist_elections }
+	search_filters = { FOCUS_FILTER_POLITICAL }
+	completion_reward = {
+		# TODO: 在此填写国策完成效果
+	}
+}
+
+
