@@ -11,8 +11,8 @@
 # The table of contents is flat: one row per page, in page order.
 #   global.MIG_tip_contents_array -> one entry PER PAGE: the page index
 #
-# Page numbers are 0-based and the row index (g) is the page index, so a
-# directory button can jump straight to g. There are no category rows.
+# Page numbers are 1-based and stored as the array values (f), so a
+# directory button reads and jumps straight to f. There are no category rows.
 MIG_Initialize_Tips_and_Tricks = {
 	clear_array = global.MIG_tip_contents_array
 
@@ -39,7 +39,6 @@ MIG_Tips_Ensure_Valid_Page = {
 	if = {
 		limit = { check_variable = { global.MIG_tip_contents_array^num > 0 } }
 		set_temp_variable = { MIG_tip_last_page = global.MIG_tip_contents_array^num }
-		subtract_from_temp_variable = { MIG_tip_last_page = 1 }
 		if = {
 			limit = { check_variable = { MIG_current_tip_id > MIG_tip_last_page } }
 			set_variable = { MIG_current_tip_id = 1 }
@@ -54,9 +53,8 @@ MIG_Tips_Ensure_Valid_Page = {
 # Wraps the page counter at either end of the index.
 MIG_Tips_Overflow = {
 	if = {
-		limit = { check_variable = { global.MIG_tip_contents_array^num > 0 } }
+		limit = { check_variable = { global.MIG_tip_contents_array^num > 1 } }
 		set_temp_variable = { MIG_tip_last_page = global.MIG_tip_contents_array^num }
-		subtract_from_temp_variable = { MIG_tip_last_page = 1 }
 		if = {
 			limit = { NOT = { has_variable = MIG_current_tip_id } }
 			set_variable = { MIG_current_tip_id = 1 }

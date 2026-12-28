@@ -47,7 +47,17 @@ scripted_gui = {
 		}
 		effects = {
 			exitdbutton_start_click = {
-				MIG_Open_Tips = yes
+				if = {
+					limit = {
+						NOT = {
+							has_country_flag = gui_alert_visible_3
+							has_country_flag = gui_alert_visible_3_p
+						}
+					}
+					set_country_flag = gui_alert_visible_3
+					set_country_flag = gui_alert_visible_3_p
+					MIG_Open_Tips = yes
+				}
 				set_variable = {
 					show_up = 1
 				}
