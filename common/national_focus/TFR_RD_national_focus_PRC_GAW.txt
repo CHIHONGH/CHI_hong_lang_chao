@@ -9,8 +9,23 @@
     shared_focus = {
         id = APC_day_of_liberation
         icon = GFX_focus_APC_day_of_liberation
-        x = 58
-        y = 9
+        x = 42
+        y = 14
+        offset = {
+            x = 3
+            trigger = {
+                has_game_rule = {
+                    rule = The_PRC_Content_Choose
+                    option = PRC_Content_New
+                }
+                OR = {
+                    has_country_flag = PRC_nl_path_1_flag
+                    has_country_flag = PRC_centrist_path_flag
+                    has_country_flag = PRC_technocrat_path_flag
+                }
+                has_country_flag = PRC_nl_path_selected
+            }
+        }
         cost = 3
         allow_branch = {
             has_global_flag = pan_asian_war_ongoing
