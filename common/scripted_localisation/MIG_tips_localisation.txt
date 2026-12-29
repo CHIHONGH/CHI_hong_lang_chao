@@ -1,19 +1,9 @@
 # ============================================================================
 # migrator - scripted localisation used by the Tips & Tricks panel
 #
-# The engine expands these functions in the GUI:
-#   [MIG_GetTipTitle]            current page title
-#   [MIG_GetTipDesc]             current page body
-#   [MIG_GetTipCategory]         optional " (Category)" suffix
-#   [MIG_GetTipCategoryProper]   category name
-#   [MIG_GetTipContentsType]     entry-container selector for the contents list
-#   [MIG_GetTipContentsFolder]   category label for folder rows (uses f)
-#   [MIG_GetTipContentsContent]  title label for content rows (uses f)
-#
+# Folder IDs are > 100 (101, 102, 103); page IDs are 1-based (1..N).
 # IMPORTANT: MIG_Tips_Contents_Folder_Entry and
-# MIG_Tips_Contents_Content_Entry are intentionally NOT localization keys.
-# They are raw strings returned by MIG_GetTipContentsType and must exactly
-# match the container names in MIG_tips.gui. Do not add them to a .yml file.
+# MIG_Tips_Contents_Content_Entry are raw container names matching MIG_tips.gui.
 # ============================================================================
 
 defined_text = {
@@ -34,9 +24,7 @@ defined_text = {
 	name = MIG_GetTipCategory
 	text = {
 		trigger = {
-			NOT = {
-				check_variable = { global.MIG_tip_category_array^MIG_current_tip_id = 0 }
-			}
+			check_variable = { global.MIG_tip_category_array^MIG_current_tip_id > 100 }
 		}
 		localization_key = "MIG_tips_and_tricks_entry_brackets"
 	}
@@ -49,16 +37,12 @@ defined_text = {
 	}
 }
 
-# This function returns the NAME of the entry container. The dynamic list
-# asks for it once per row; g is that row's index in the page array.
+# TNO Country Info Screen pattern: folder IDs > 100 use Folder_Entry, else Content_Entry.
 defined_text = {
 	name = MIG_GetTipContentsType
 	text = {
 		trigger = {
-			is_in_array = {
-				array = global.MIG_tip_folder_array
-				value = g
-			}
+			check_variable = { f > 100 }
 		}
 		localization_key = "MIG_Tips_Contents_Folder_Entry"
 	}

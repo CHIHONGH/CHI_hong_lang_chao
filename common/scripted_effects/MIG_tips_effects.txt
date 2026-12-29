@@ -1,44 +1,154 @@
 # ============================================================================
-# migrator - Tips & Tricks framework
-# Content index, page validation, navigation helpers and open/close effects.
+# migrator - Tips & Tricks framework (TNO Country Info Screen pattern)
+# Folder IDs are > 100 (101, 102, 103); page IDs are 1-based (1..9):
+#   1: 免责声明          (101 开局)
+#   2: 自定义游戏规则     (101 开局)
+#   3: 多路线情况介绍     (102 变动, spoiler overlay)
+#   4: 多路线选择        (102 变动, spoiler overlay)
+#   5: 愚人节额外内容介绍 (102 变动)
+#   6: 战略形势          (103 流程)
+#   7: 陆军建设          (103 流程)
+#   8: 空天力量          (103 流程)
+#   9: 海军建设          (103 流程)
 #
-# All state is namespaced with MIG_ so this can be copied into another mod
-# without colliding with the host mod's variables, flags or effects.
+#   global.MIG_tip_pages_array     -> flat ordered list of all page IDs
+#   global.MIG_tip_category_array  -> maps page ID -> folder ID (index 0 dummy)
+#   global.MIG_tip_folder_<ID>     -> ordered page IDs belonging to folder <ID>
+#   MIG_tip_contents_array         -> per-country visible directory list
 # ============================================================================
 
-# Builds the page index. Called once from on_startup.
-#
-# The table of contents is flat: one row per page, in page order.
-#   global.MIG_tip_contents_array -> one entry PER PAGE: the page index
-#
-# Page numbers are 1-based and stored as the array values (f), so a
-# directory button reads and jumps straight to f. There are no category rows.
 MIG_Initialize_Tips_and_Tricks = {
-	clear_array = global.MIG_tip_contents_array
+	clear_array = global.MIG_tip_pages_array
+	clear_array = global.MIG_tip_category_array
+	clear_array = global.MIG_tip_folder_101
+	clear_array = global.MIG_tip_folder_102
+	clear_array = global.MIG_tip_folder_103
 
-	add_to_array = { global.MIG_tip_contents_array = 1 } # page 1
-	add_to_array = { global.MIG_tip_contents_array = 2 } # page 2
-	add_to_array = { global.MIG_tip_contents_array = 3 } # page 3
-	add_to_array = { global.MIG_tip_contents_array = 4 } # page 4
-	add_to_array = { global.MIG_tip_contents_array = 5 } # page 5
-	add_to_array = { global.MIG_tip_contents_array = 6 } # page 6
+	# All pages in order (1..9)
+	add_to_array = { global.MIG_tip_pages_array = 1 }
+	add_to_array = { global.MIG_tip_pages_array = 2 }
+	add_to_array = { global.MIG_tip_pages_array = 3 }
+	add_to_array = { global.MIG_tip_pages_array = 4 }
+	add_to_array = { global.MIG_tip_pages_array = 5 }
+	add_to_array = { global.MIG_tip_pages_array = 6 }
+	add_to_array = { global.MIG_tip_pages_array = 7 }
+	add_to_array = { global.MIG_tip_pages_array = 8 }
+	add_to_array = { global.MIG_tip_pages_array = 9 }
 
-	# Versioned flag: saves created by the earlier category layout must rebuild
-	# the flat contents array on first open.
-	set_global_flag = MIG_tips_content_initialized_v3
+	# Page ID -> Category Folder ID (index 0 is unused placeholder)
+	add_to_array = { global.MIG_tip_category_array = 0 }
+	add_to_array = { global.MIG_tip_category_array = 101 } # page 1: 免责声明
+	add_to_array = { global.MIG_tip_category_array = 101 } # page 2: 自定义游戏规则
+	add_to_array = { global.MIG_tip_category_array = 102 } # page 3: 多路线情况介绍
+	add_to_array = { global.MIG_tip_category_array = 102 } # page 4: 多路线选择
+	add_to_array = { global.MIG_tip_category_array = 102 } # page 5: 愚人节额外内容介绍
+	add_to_array = { global.MIG_tip_category_array = 103 } # page 6: 战略形势
+	add_to_array = { global.MIG_tip_category_array = 103 } # page 7: 陆军建设
+	add_to_array = { global.MIG_tip_category_array = 103 } # page 8: 空天力量
+	add_to_array = { global.MIG_tip_category_array = 103 } # page 9: 海军建设
+
+	# Folder 101: 开局 / Start
+	add_to_array = { global.MIG_tip_folder_101 = 1 }
+	add_to_array = { global.MIG_tip_folder_101 = 2 }
+
+	# Folder 102: 变动 / Changes
+	add_to_array = { global.MIG_tip_folder_102 = 3 }
+	add_to_array = { global.MIG_tip_folder_102 = 4 }
+	add_to_array = { global.MIG_tip_folder_102 = 5 }
+
+	# Folder 103: 流程 / Flow
+	add_to_array = { global.MIG_tip_folder_103 = 6 }
+	add_to_array = { global.MIG_tip_folder_103 = 7 }
+	add_to_array = { global.MIG_tip_folder_103 = 8 }
+	add_to_array = { global.MIG_tip_folder_103 = 9 }
+
+	set_global_flag = MIG_tips_content_initialized
+}
+
+# Builds the per-country visible directory list with folder 101 expanded by default.
+MIG_Tips_Init_Country_Directory = {
+	clear_array = MIG_tip_contents_array
+
+	add_to_array = { MIG_tip_contents_array = 101 }
+	add_to_array = { MIG_tip_contents_array = 1 }
+	add_to_array = { MIG_tip_contents_array = 2 }
+	add_to_array = { MIG_tip_contents_array = 102 }
+	add_to_array = { MIG_tip_contents_array = 103 }
+
+	set_country_flag = MIG_tips_dir_initialized
+}
+
+# Ensures the folder containing MIG_current_tip_id is expanded in MIG_tip_contents_array.
+MIG_Tips_Ensure_Page_Folder_Expanded = {
+	if = {
+		limit = {
+			NOT = {
+				is_in_array = {
+					array = MIG_tip_contents_array
+					value = MIG_current_tip_id
+				}
+			}
+			check_variable = { global.MIG_tip_category_array^MIG_current_tip_id > 100 }
+		}
+		set_temp_variable = { MIG_target_folder = global.MIG_tip_category_array^MIG_current_tip_id }
+		set_temp_variable = { MIG_folder_idx = -1 }
+		for_each_loop = {
+			array = MIG_tip_contents_array
+			if = {
+				limit = {
+					check_variable = { v = MIG_target_folder }
+				}
+				set_temp_variable = { MIG_folder_idx = i }
+			}
+		}
+		if = {
+			limit = { check_variable = { MIG_folder_idx > -1 } }
+			clear_array = MIG_removed_tmp
+			for_each_loop = {
+				array = MIG_tip_contents_array
+				if = {
+					limit = {
+						check_variable = { i > MIG_folder_idx }
+					}
+					add_to_array = { MIG_removed_tmp = v }
+				}
+			}
+			for_each_loop = {
+				array = MIG_removed_tmp
+				if = {
+					limit = {
+						is_in_array = { array = MIG_tip_contents_array value = v }
+					}
+					remove_from_array = { array = MIG_tip_contents_array value = v }
+				}
+			}
+			meta_effect = {
+				text = {
+					for_each_loop = {
+						array = global.MIG_tip_folder_[FOLDER]
+						add_to_array = { MIG_tip_contents_array = v }
+					}
+				}
+				FOLDER = "[?MIG_target_folder]"
+			}
+			for_each_loop = {
+				array = MIG_removed_tmp
+				add_to_array = { MIG_tip_contents_array = v }
+			}
+			clear_array = MIG_removed_tmp
+		}
+	}
 }
 
 # Makes sure MIG_current_tip_id exists and points at a real page.
-# This is what makes the topbar opener safe on a fresh country / fresh save
-# and also recovers gracefully if pages have been removed from the mod.
 MIG_Tips_Ensure_Valid_Page = {
 	if = {
 		limit = { NOT = { has_variable = MIG_current_tip_id } }
 		set_variable = { MIG_current_tip_id = 1 }
 	}
 	if = {
-		limit = { check_variable = { global.MIG_tip_contents_array^num > 0 } }
-		set_temp_variable = { MIG_tip_last_page = global.MIG_tip_contents_array^num }
+		limit = { check_variable = { global.MIG_tip_pages_array^num > 0 } }
+		set_temp_variable = { MIG_tip_last_page = global.MIG_tip_pages_array^num }
 		if = {
 			limit = { check_variable = { MIG_current_tip_id > MIG_tip_last_page } }
 			set_variable = { MIG_current_tip_id = 1 }
@@ -53,8 +163,8 @@ MIG_Tips_Ensure_Valid_Page = {
 # Wraps the page counter at either end of the index.
 MIG_Tips_Overflow = {
 	if = {
-		limit = { check_variable = { global.MIG_tip_contents_array^num > 1 } }
-		set_temp_variable = { MIG_tip_last_page = global.MIG_tip_contents_array^num }
+		limit = { check_variable = { global.MIG_tip_pages_array^num > 1 } }
+		set_temp_variable = { MIG_tip_last_page = global.MIG_tip_pages_array^num }
 		if = {
 			limit = { NOT = { has_variable = MIG_current_tip_id } }
 			set_variable = { MIG_current_tip_id = 1 }
@@ -70,35 +180,37 @@ MIG_Tips_Overflow = {
 	}
 }
 
-# Picks a random page. The result is always folded into the valid page range.
+# Picks a random page.
 MIG_Tips_Random_Page = {
 	if = {
-		limit = { check_variable = { global.MIG_tip_contents_array^num > 0 } }
-		set_temp_variable = { MIG_tip_last_page = global.MIG_tip_contents_array^num }
+		limit = { check_variable = { global.MIG_tip_pages_array^num > 0 } }
+		set_temp_variable = { MIG_tip_last_page = global.MIG_tip_pages_array^num }
 		set_variable_to_random = {
 			var = MIG_current_tip_id
 			min = 1
 			max = var:MIG_tip_last_page
 			integer = yes
 		}
-		# TNO uses the array length as the random maximum. Whether the engine
-		# returns that upper bound or not, MIG_Tips_Overflow immediately folds
-		# page count back to page 0, so every result is a valid page.
 		MIG_Tips_Overflow = yes
 	}
 }
 
-# Open / close / toggle are deliberately exposed as effects:
-# any decision, event, focus, GUI button or scripted effect running in country
-# scope can call them without knowing how the panel is drawn.
 MIG_Open_Tips = {
-	# If this framework is added to a mod whose existing save predates it,
-	# on_startup will not have run. Build the index on first open instead.
 	if = {
-		limit = { NOT = { has_global_flag = MIG_tips_content_initialized_v3 } }
+		limit = { NOT = { has_global_flag = MIG_tips_content_initialized } }
 		MIG_Initialize_Tips_and_Tricks = yes
 	}
+	if = {
+		limit = {
+			OR = {
+				NOT = { has_country_flag = MIG_tips_dir_initialized }
+				check_variable = { MIG_tip_contents_array^num = 0 }
+			}
+		}
+		MIG_Tips_Init_Country_Directory = yes
+	}
 	MIG_Tips_Ensure_Valid_Page = yes
+	MIG_Tips_Ensure_Page_Folder_Expanded = yes
 	set_country_flag = MIG_Tips_And_Tricks_Open
 	add_to_variable = { MIG_tips_and_tricks_dirty = 0.001 }
 }

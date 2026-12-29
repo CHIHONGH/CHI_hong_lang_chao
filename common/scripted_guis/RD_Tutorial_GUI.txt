@@ -1,10 +1,11 @@
 # ============================================================================
-# migrator - scripted GUI definition
+# migrator - scripted GUI definition (TNO Country Info Screen pattern)
 #
-# Visibility / refresh chain (the same idea as TNO's tips panel):
+# Folder IDs are > 100 (101, 102, 103); page IDs are 1-based (1..N).
 #   MIG_Tips_And_Tricks_Open  -> country flag, shows or hides the window
 #   MIG_tips_and_tricks_dirty -> dirty variable, forces the GUI to re-evaluate
 #   MIG_current_tip_id        -> 1-based page pointer
+#   MIG_tip_contents_array    -> per-country visible folder + page list
 # ============================================================================
 
 scripted_gui = {
@@ -46,17 +47,20 @@ scripted_gui = {
 			back_button_click = {
 				subtract_from_variable = { MIG_current_tip_id = 1 }
 				MIG_Tips_Overflow = yes
+				MIG_Tips_Ensure_Page_Folder_Expanded = yes
 				add_to_variable = { MIG_tips_and_tricks_dirty = 0.001 }
 			}
 
 			random_button_click = {
 				MIG_Tips_Random_Page = yes
+				MIG_Tips_Ensure_Page_Folder_Expanded = yes
 				add_to_variable = { MIG_tips_and_tricks_dirty = 0.001 }
 			}
 
 			forward_button_click = {
 				add_to_variable = { MIG_current_tip_id = 1 }
 				MIG_Tips_Overflow = yes
+				MIG_Tips_Ensure_Page_Folder_Expanded = yes
 				add_to_variable = { MIG_tips_and_tricks_dirty = 0.001 }
 			}
 
@@ -64,20 +68,153 @@ scripted_gui = {
 				MIG_Close_Tips = yes
 			}
 
-			# Table of contents. The flat list stores the 1-based page id in f,
-			# while the dynamic list index g is always 0-based.
+			# TNO Country Info Screen folder expand / collapse
+			Folder_button_click = {
+				## EXPANDS
+				if = {
+					limit = {
+						set_temp_variable = { check = g }
+						add_to_temp_variable = { check = 1 }
+						OR = {
+							check_variable = { MIG_tip_contents_array^check > 100 }
+							check_variable = { MIG_tip_contents_array^check = 0 }
+						}
+					}
+
+					# Removes entries after the folder
+					clear_array = MIG_removed_tmp
+					for_each_loop = {
+						array = MIG_tip_contents_array
+						if = {
+							limit = {
+								check_variable = { i > g }
+							}
+							add_to_array = { MIG_removed_tmp = v }
+						}
+					}
+					for_each_loop = {
+						array = MIG_removed_tmp
+						if = {
+							limit = {
+								is_in_array = { array = MIG_tip_contents_array value = v }
+							}
+							remove_from_array = { array = MIG_tip_contents_array value = v }
+						}
+					}
+
+					# Adds all entries inside the folder
+					meta_effect = {
+						text = {
+							for_each_loop = {
+								array = global.MIG_tip_folder_[FOLDER]
+								add_to_array = { MIG_tip_contents_array = v }
+							}
+						}
+						FOLDER = "[?f]"
+					}
+
+					# Readds previously removed entries
+					for_each_loop = {
+						array = MIG_removed_tmp
+						add_to_array = { MIG_tip_contents_array = v }
+					}
+					clear_array = MIG_removed_tmp
+				}
+				## COLLAPSES
+				else = {
+					meta_effect = {
+						text = {
+							for_each_loop = {
+								array = global.MIG_tip_folder_[FOLDER]
+								if = {
+									limit = {
+										is_in_array = { array = MIG_tip_contents_array value = v }
+									}
+									remove_from_array = { array = MIG_tip_contents_array value = v }
+								}
+							}
+						}
+						FOLDER = "[?f]"
+					}
+				}
+				add_to_variable = { MIG_tips_and_tricks_dirty = 0.001 }
+			}
+
 			Content_button_click = {
 				set_variable = { MIG_current_tip_id = f }
 				add_to_variable = { MIG_tips_and_tricks_dirty = 0.001 }
 			}
+
+			spoiler_confirm_button_click = {
+				set_country_flag = MIG_tips_spoiler_accepted
+				add_to_variable = { MIG_tips_and_tricks_dirty = 0.001 }
+			}
 		}
 
-		# Every directory row uses the same content-entry container.
+		## Frame control (TNO pattern)
+		triggers = {
+			Content_button_visible = {
+				if = {
+					limit = {
+						check_variable = { MIG_current_tip_id = f }
+					}
+					set_temp_variable = { content_frame = 2 }
+				}
+				else = {
+					set_temp_variable = { content_frame = 1 }
+				}
+			}
+			Folder_button_visible = {
+				if = {
+					limit = {
+						set_temp_variable = { f_check = g }
+						add_to_temp_variable = { f_check = 1 }
+						OR = {
+							check_variable = { MIG_tip_contents_array^f_check > 100 }
+							check_variable = { MIG_tip_contents_array^f_check = 0 }
+						}
+					}
+					set_temp_variable = { folder_frame = 1 }
+				}
+				else = {
+					set_temp_variable = { folder_frame = 2 }
+				}
+			}
+			Content_glow_visible = {
+				check_variable = { MIG_current_tip_id = f }
+			}
+			MIG_tips_spoiler_overlay_bg_visible = {
+				NOT = { has_country_flag = MIG_tips_spoiler_accepted }
+				OR = {
+					check_variable = { MIG_current_tip_id = 3 }
+					check_variable = { MIG_current_tip_id = 4 }
+				}
+			}
+			MIG_tips_spoiler_warning_visible = {
+				NOT = { has_country_flag = MIG_tips_spoiler_accepted }
+				OR = {
+					check_variable = { MIG_current_tip_id = 3 }
+					check_variable = { MIG_current_tip_id = 4 }
+				}
+			}
+			spoiler_confirm_button_visible = {
+				NOT = { has_country_flag = MIG_tips_spoiler_accepted }
+				OR = {
+					check_variable = { MIG_current_tip_id = 3 }
+					check_variable = { MIG_current_tip_id = 4 }
+				}
+			}
+		}
+
+		properties = {
+			Folder_button = { frame = folder_frame }
+			Content_button = { frame = content_frame }
+		}
+
 		dynamic_lists = {
 			MIG_tips_and_tricks_entry_gridbox = {
-				# One row per page, in page order.
-				array = global.MIG_tip_contents_array
-				entry_container = "MIG_Tips_Contents_Content_Entry"
+				array = MIG_tip_contents_array
+				entry_container = "[MIG_GetTipContentsType]"
 				value = f
 				index = g
 			}
