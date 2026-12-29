@@ -182,22 +182,24 @@ scripted_gui = {
 		effects = {
 			PRC_PLA_REFORM_OPEN_click = {
 				if = {
-					limit = { 
+					limit = {
 						has_country_flag = gui_alert_visible
 					}
 					clr_country_flag = gui_alert_visible
 				}
 				if = {
-					limit = { 
-						NOT = {
-							has_country_flag = PLA_reform_gui_enabled
-						}
+					limit = {
+						has_country_flag = RD_hub_open
+						check_variable = { RD_hub_tab = 1 }
 					}
-					set_country_flag = PLA_reform_gui_enabled
+					clr_country_flag = RD_hub_open
 				}
 				else = {
-					clr_country_flag = PLA_reform_gui_enabled
+					set_country_flag = RD_hub_open
+					set_variable = { RD_hub_tab = 1 }
+					clear_array = RD_diplo_action_tokens
 				}
+				add_to_variable = { RD_hub_dirty_var = 1 }
 			}
 		}
 	}

@@ -1,0 +1,2224 @@
+scripted_gui = {
+	############################################################
+	#   UNIFIED 2-PAGE HUB CONTROLLER (NO parent_window_name)  #
+	############################################################
+	RD_hub_gui = {
+		context_type = player_context
+		window_name = "RD_hub_window"
+		dirty = RD_hub_dirty_var
+		ai_enabled = {
+			always = yes
+		}
+		visible = {
+			tag = PRC
+			has_country_flag = RD_hub_open
+			OR = {
+				has_completed_focus = PLA_when_that_day_comes
+				has_completed_focus = PRC_nl_road_to_revolution
+			}
+		}
+
+		dynamic_lists = {
+			### ========== SECTION C: PAGE 2 - ACTION CARDS ========== ###
+
+			RD_diplo_action_grid = {
+				array = RD_diplo_action_tokens
+				index = action_i
+				value = action_v
+				entry_container = RD_diplo_action_entry
+			}
+		
+		}
+
+		effects = {
+			### ========== SECTION A: HOST & TOP TABS ========== ###
+			close_pla_click = {
+				clr_country_flag = RD_hub_open
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+			close_diplo_click = {
+				clr_country_flag = RD_hub_open
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+			hub_tab_pla_click = {
+				set_variable = { RD_hub_tab = 1 }
+				clear_array = RD_diplo_action_tokens
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+			hub_tab_diplo_click = {
+				set_variable = { RD_hub_tab = 2 }
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+
+			### ========== SECTION B: PAGE 1 - PLA MILITARY REFORM ========== ###
+
+			#军事改革按钮合集
+			button_MR_1_click = {
+				add_political_power = -100
+				add_timed_idea = {
+					idea = PLA_button_MR_1
+					days = 365
+				}
+				set_country_flag = {
+					flag = button_MR_1_click_flag
+					value = 1
+					days = 365
+				}
+			}
+			button_MR_2_click = {
+				add_political_power = -100
+				add_timed_idea = {
+					idea = PLA_button_MR_2
+					days = 180
+				}
+				set_country_flag = {
+					flag = button_MR_2_click_flag
+					value = 1
+					days = 180
+				}
+			}
+			button_MR_3_click = {
+				add_political_power = -150
+				add_timed_idea = {
+					idea = PLA_button_MR_3
+					days = 365
+				}
+				set_country_flag = {
+					flag = button_MR_3_click_flag
+					value = 1
+					days = 365
+				}
+			}
+			button_MR_4_click = {
+				add_political_power = -150
+				add_timed_idea = {
+					idea = PLA_button_MR_4
+					days = 365
+				}
+				set_country_flag = {
+					flag = button_MR_4_click_flag
+					value = 1
+					days = 365
+				}
+			}
+			button_MR_5_click = {
+				add_political_power = -150
+				add_timed_idea = {
+					idea = PLA_button_MR_5
+					days = 365
+				}
+				set_country_flag = {
+					flag = button_MR_5_click_flag
+					value = 1
+					days = 365
+				}
+			}
+			button_MR_6_click = {
+				add_political_power = -100
+				add_command_power = -50
+				add_timed_idea = {
+					idea = PLA_button_MR_6
+					days = 365
+				}
+				set_country_flag = {
+					flag = button_MR_6_click_flag
+					value = 1
+					days = 365
+				}
+			}
+
+			#科研项目合集
+			RD_PLA_research_button_1_click = {
+				add_political_power = -25
+				set_country_flag = {
+					flag = RD_PLA_researching_flag
+					value = 1
+					days = 125
+				}
+				add_timed_idea = {
+					idea = RD_PLA_research_1
+					days = 125
+				}
+			}
+			RD_PLA_research_button_2_click = {
+				add_political_power = -25
+				set_country_flag = {
+					flag = RD_PLA_researching_flag
+					value = 1
+					days = 125
+				}
+				add_timed_idea = {
+					idea = RD_PLA_research_2
+					days = 125
+				}
+			}
+			RD_PLA_research_button_3_click = {
+				add_political_power = -25
+				set_country_flag = {
+					flag = RD_PLA_researching_flag
+					value = 1
+					days = 125
+				}
+				add_timed_idea = {
+					idea = RD_PLA_research_3
+					days = 125
+				}
+			}
+			RD_PLA_research_button_4_click = {
+				add_political_power = -25
+				set_country_flag = {
+					flag = RD_PLA_researching_flag
+					value = 1
+					days = 125
+				}
+				add_timed_idea = {
+					idea = RD_PLA_research_4
+					days = 125
+				}
+			}
+			RD_PLA_research_button_5_click = {
+				add_political_power = -25
+				set_country_flag = {
+					flag = RD_PLA_researching_flag
+					value = 1
+					days = 125
+				}
+				add_timed_idea = {
+					idea = RD_PLA_research_5
+					days = 125
+				}
+			}
+			RD_PLA_research_button_6_click = {
+				add_political_power = -25
+				set_country_flag = {
+					flag = RD_PLA_researching_flag
+					value = 1
+					days = 125
+				}
+				add_timed_idea = {
+					idea = RD_PLA_research_6
+					days = 125
+				}
+			}
+			RD_PLA_research_button_7_click = {
+				add_political_power = -25
+				set_country_flag = {
+					flag = RD_PLA_researching_flag
+					value = 1
+					days = 125
+				}
+				add_timed_idea = {
+					idea = RD_PLA_research_7
+					days = 125
+				}
+			}
+			RD_PLA_research_button_8_click = {
+				add_political_power = -25
+				set_country_flag = {
+					flag = RD_PLA_researching_flag
+					value = 1
+					days = 125
+				}
+				add_timed_idea = {
+					idea = RD_PLA_research_8
+					days = 125
+				}
+			}
+			RD_PLA_research_button_9_click = {
+				add_political_power = -25
+				set_country_flag = {
+					flag = RD_PLA_researching_flag
+					value = 1
+					days = 125
+				}
+				add_timed_idea = {
+					idea = RD_PLA_research_9
+					days = 125
+				}
+			}
+
+			#政治宣传合集
+			RD_PLA_political_button_1_click = {
+				add_political_power = -50
+				set_country_flag = {
+					flag = RD_PLA_propaganda_flag_ing_1
+					value = 1
+					days = 100
+				}
+				set_country_flag = {
+					flag = RD_PLA_propaganda_flag_CD_1
+					value = 1
+					days = 200
+				}
+				set_temp_variable = {
+					RD_PLA_ppgd_temp = 2
+				}
+				PLA_add_propaganda_effect = yes
+			}
+			RD_PLA_political_button_2_click = {
+				add_political_power = -50
+				set_country_flag = {
+					flag = RD_PLA_propaganda_flag_ing_2
+					value = 1
+					days = 100
+				}
+				set_country_flag = {
+					flag = RD_PLA_propaganda_flag_CD_2
+					value = 1
+					days = 200
+				}
+				set_temp_variable = {
+					RD_PLA_ppgd_temp = 3
+				}
+				PLA_add_propaganda_effect = yes
+			}
+			RD_PLA_political_button_3_click = {
+				add_political_power = -50
+				set_country_flag = {
+					flag = RD_PLA_propaganda_flag_ing_3
+					value = 1
+					days = 100
+				}
+				set_country_flag = {
+					flag = RD_PLA_propaganda_flag_CD_3
+					value = 1
+					days = 200
+				}
+				set_temp_variable = {
+					RD_PLA_ppgd_temp = 4
+				}
+				PLA_add_propaganda_effect = yes
+			}
+			RD_PLA_political_button_4_click = {
+				set_country_flag = {
+					flag = RD_PLA_propaganda_flag_ing_4
+					value = 1
+					days = 100
+				}
+				set_country_flag = {
+					flag = RD_PLA_propaganda_flag_CD_4
+					value = 1
+					days = 200
+				}
+				add_political_power = -50
+				set_temp_variable = {
+					RD_PLA_ppgd_temp = 5
+				}
+				PLA_add_propaganda_effect = yes
+			}
+			RD_PLA_political_button_5_click = {
+				add_political_power = -50
+				set_country_flag = {
+					flag = RD_PLA_propaganda_flag_ing_5
+					value = 1
+					days = 100
+				}
+				set_country_flag = {
+					flag = RD_PLA_propaganda_flag_CD_5
+					value = 1
+					days = 200
+				}
+				set_temp_variable = {
+					RD_PLA_ppgd_temp = 6
+				}
+				PLA_add_propaganda_effect = yes
+			}
+
+			# close_click 已统一由宿主窗口 RD_hub_gui 管理
+		
+
+			### ========== SECTION C: PAGE 2 - WORLD REVOLUTION DIPLOMACY ========== ###
+
+			action_btn_click = {
+				RD_diplo_execute_selected_action = yes
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+
+			### Region Tabs ###
+			button_Region_Global_click = {
+				RD_diplo_clear_global_and_all = yes
+				set_country_flag = RD_diplo_global_selected
+				set_variable = { CHN_Display_UI = 9 }
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+			button_Region_South_Asia_click = {
+				RD_diplo_clear_global_and_all = yes
+				set_country_flag = CHN_Display_South_Asia
+				set_variable = { CHN_Display_UI = 1 }
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+			button_Region_Southeast_Asia_click = {
+				RD_diplo_clear_global_and_all = yes
+				set_country_flag = CHN_Display_Southeast_Asia
+				set_variable = { CHN_Display_UI = 2 }
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+			button_Region_East_Asia_click = {
+				RD_diplo_clear_global_and_all = yes
+				set_country_flag = CHN_Display_East_Asia
+				set_variable = { CHN_Display_UI = 3 }
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+			button_Region_West_Asia_click = {
+				RD_diplo_clear_global_and_all = yes
+				set_country_flag = CHN_Display_West_Asia
+				set_variable = { CHN_Display_UI = 4 }
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+			button_Region_Pacifica_click = {
+				RD_diplo_clear_global_and_all = yes
+				set_country_flag = CHN_Display_Pacifica
+				set_variable = { CHN_Display_UI = 5 }
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+			button_Region_Africa_click = {
+				RD_diplo_clear_global_and_all = yes
+				set_country_flag = CHN_Display_Africa
+				set_variable = { CHN_Display_UI = 6 }
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+			button_Region_Europe_click = {
+				RD_diplo_clear_global_and_all = yes
+				set_country_flag = CHN_Display_Europe
+				set_variable = { CHN_Display_UI = 7 }
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+			button_Region_America_click = {
+				RD_diplo_clear_global_and_all = yes
+				set_country_flag = CHN_Display_America
+				set_variable = { CHN_Display_UI = 8 }
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+
+			### Europe Flag Clicks ###
+			button_country_FRA_click = {
+				clr_country_flag = RD_diplo_global_selected
+				set_country_flag = CHN_Display_Europe
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+			button_country_GER_click = {
+				clr_country_flag = RD_diplo_global_selected
+				set_country_flag = CHN_Display_Europe
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+			button_country_SOV_click = {
+				clr_country_flag = RD_diplo_global_selected
+				set_country_flag = CHN_Display_Europe
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+
+			### South Asia ###
+			button_country_BAN_click = {
+				clr_country_flag = RD_diplo_global_selected
+				set_variable = { CHN_Display_RAJ = 1 }
+				set_variable = { CHN_Display_PAK = 1 }
+				set_variable = { CHN_Display_NEP = 1 }
+				set_variable = { CHN_Display_BUT = 1 }
+				set_variable = { CHN_Display_SRI = 1 }
+				set_variable = { CHN_Display_MYA = 1 }
+				clr_country_flag = Sri_Lanka_selected
+				clr_country_flag = Mynamar_selected
+				clr_country_flag = Butan_selected
+				clr_country_flag = India_selected
+				clr_country_flag = Nepal_selected
+				clr_country_flag = Pakistan_selected
+				if = {
+					limit = { check_variable = { CHN_Display_BAN < 3 } }
+					set_variable = { CHN_Display_BAN = 3 }
+					set_country_flag = Banglandash_selected
+				}
+				else_if = {
+					limit = { BAN = { is_in_faction_with = PRC } }
+					set_variable = { CHN_Display_BAN = 2 }
+					clr_country_flag = Banglandash_selected
+				}
+				else = {
+					set_variable = { CHN_Display_BAN = 1 }
+					clr_country_flag = Banglandash_selected
+				}
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+			button_country_RAJ_click = {
+				clr_country_flag = RD_diplo_global_selected
+				set_variable = { CHN_Display_PAK = 1 }
+				set_variable = { CHN_Display_NEP = 1 }
+				set_variable = { CHN_Display_BUT = 1 }
+				set_variable = { CHN_Display_BAN = 1 }
+				set_variable = { CHN_Display_SRI = 1 }
+				set_variable = { CHN_Display_MYA = 1 }
+				clr_country_flag = Sri_Lanka_selected
+				clr_country_flag = Mynamar_selected
+				clr_country_flag = Butan_selected
+				clr_country_flag = Banglandash_selected
+				clr_country_flag = Nepal_selected
+				clr_country_flag = Pakistan_selected
+				if = {
+					limit = { check_variable = { CHN_Display_RAJ = 1 } }
+					set_variable = { CHN_Display_RAJ = 2 }
+					set_country_flag = India_selected
+				}
+				else = {
+					set_variable = { CHN_Display_RAJ = 1 }
+					clr_country_flag = India_selected
+				}
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+			button_country_PAK_click = {
+				clr_country_flag = RD_diplo_global_selected
+				set_variable = { CHN_Display_RAJ = 1 }
+				set_variable = { CHN_Display_NEP = 1 }
+				set_variable = { CHN_Display_BUT = 1 }
+				set_variable = { CHN_Display_BAN = 1 }
+				set_variable = { CHN_Display_SRI = 1 }
+				set_variable = { CHN_Display_MYA = 1 }
+				clr_country_flag = Sri_Lanka_selected
+				clr_country_flag = Mynamar_selected
+				clr_country_flag = Butan_selected
+				clr_country_flag = Banglandash_selected
+				clr_country_flag = Nepal_selected
+				clr_country_flag = India_selected
+				if = {
+					limit = { check_variable = { CHN_Display_PAK < 3 } }
+					set_variable = { CHN_Display_PAK = 3 }
+					set_country_flag = Pakistan_selected
+				}
+				else_if = {
+					limit = { PAK = { is_in_faction_with = PRC } }
+					set_variable = { CHN_Display_PAK = 2 }
+					clr_country_flag = Pakistan_selected
+				}
+				else = {
+					set_variable = { CHN_Display_PAK = 1 }
+					clr_country_flag = Pakistan_selected
+				}
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+			button_country_NEP_click = {
+				clr_country_flag = RD_diplo_global_selected
+				set_variable = { CHN_Display_RAJ = 1 }
+				set_variable = { CHN_Display_PAK = 1 }
+				set_variable = { CHN_Display_BUT = 1 }
+				set_variable = { CHN_Display_BAN = 1 }
+				set_variable = { CHN_Display_SRI = 1 }
+				set_variable = { CHN_Display_MYA = 1 }
+				clr_country_flag = Sri_Lanka_selected
+				clr_country_flag = Mynamar_selected
+				clr_country_flag = Butan_selected
+				clr_country_flag = Banglandash_selected
+				clr_country_flag = Pakistan_selected
+				clr_country_flag = India_selected
+				if = {
+					limit = { check_variable = { CHN_Display_NEP < 3 } }
+					set_variable = { CHN_Display_NEP = 3 }
+					set_country_flag = Nepal_selected
+				}
+				else_if = {
+					limit = { NEP = { is_in_faction_with = PRC } }
+					set_variable = { CHN_Display_NEP = 2 }
+					clr_country_flag = Nepal_selected
+				}
+				else = {
+					set_variable = { CHN_Display_NEP = 1 }
+					clr_country_flag = Nepal_selected
+				}
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+			button_country_BUT_click = {
+				clr_country_flag = RD_diplo_global_selected
+				set_variable = { CHN_Display_RAJ = 1 }
+				set_variable = { CHN_Display_PAK = 1 }
+				set_variable = { CHN_Display_NEP = 1 }
+				set_variable = { CHN_Display_BAN = 1 }
+				set_variable = { CHN_Display_SRI = 1 }
+				set_variable = { CHN_Display_MYA = 1 }
+				clr_country_flag = Sri_Lanka_selected
+				clr_country_flag = Mynamar_selected
+				clr_country_flag = Nepal_selected
+				clr_country_flag = Banglandash_selected
+				clr_country_flag = Pakistan_selected
+				clr_country_flag = India_selected
+				if = {
+					limit = { check_variable = { CHN_Display_BUT < 3 } }
+					set_variable = { CHN_Display_BUT = 3 }
+					set_country_flag = Butan_selected
+				}
+				else_if = {
+					limit = { BHU = { is_in_faction_with = PRC } }
+					set_variable = { CHN_Display_BUT = 2 }
+					clr_country_flag = Butan_selected
+				}
+				else = {
+					set_variable = { CHN_Display_BUT = 1 }
+					clr_country_flag = Butan_selected
+				}
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+			button_country_SRI_click = {
+				clr_country_flag = RD_diplo_global_selected
+				set_variable = { CHN_Display_RAJ = 1 }
+				set_variable = { CHN_Display_PAK = 1 }
+				set_variable = { CHN_Display_NEP = 1 }
+				set_variable = { CHN_Display_BUT = 1 }
+				set_variable = { CHN_Display_BAN = 1 }
+				set_variable = { CHN_Display_MYA = 1 }
+				clr_country_flag = Butan_selected
+				clr_country_flag = Mynamar_selected
+				clr_country_flag = Nepal_selected
+				clr_country_flag = Banglandash_selected
+				clr_country_flag = Pakistan_selected
+				clr_country_flag = India_selected
+				if = {
+					limit = { check_variable = { CHN_Display_SRI < 3 } }
+					set_variable = { CHN_Display_SRI = 3 }
+					set_country_flag = Sri_Lanka_selected
+				}
+				else_if = {
+					limit = { SRL = { is_in_faction_with = PRC } }
+					set_variable = { CHN_Display_SRI = 2 }
+					clr_country_flag = Sri_Lanka_selected
+				}
+				else = {
+					set_variable = { CHN_Display_SRI = 1 }
+					clr_country_flag = Sri_Lanka_selected
+				}
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+			button_country_MYA_click = {
+				clr_country_flag = RD_diplo_global_selected
+				set_variable = { CHN_Display_RAJ = 1 }
+				set_variable = { CHN_Display_PAK = 1 }
+				set_variable = { CHN_Display_NEP = 1 }
+				set_variable = { CHN_Display_BUT = 1 }
+				set_variable = { CHN_Display_BAN = 1 }
+				set_variable = { CHN_Display_SRI = 1 }
+				clr_country_flag = India_selected
+				clr_country_flag = Pakistan_selected
+				clr_country_flag = Nepal_selected
+				clr_country_flag = Butan_selected
+				clr_country_flag = Banglandash_selected
+				clr_country_flag = Sri_Lanka_selected
+				if = {
+					limit = { check_variable = { CHN_Display_MYA < 3 } }
+					set_variable = { CHN_Display_MYA = 3 }
+					set_country_flag = Mynamar_selected
+				}
+				else_if = {
+					limit = { BRM = { has_country_flag = eadi_member } }
+					set_variable = { CHN_Display_MYA = 2 }
+					clr_country_flag = Mynamar_selected
+				}
+				else = {
+					set_variable = { CHN_Display_MYA = 1 }
+					clr_country_flag = Mynamar_selected
+				}
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+
+			### Southeast Asia ###
+			button_country_CAM_click = {
+				clr_country_flag = RD_diplo_global_selected
+				set_variable = { CHN_Display_LAO = 1 }
+				set_variable = { CHN_Display_VIE = 1 }
+				set_variable = { CHN_Display_THA = 1 }
+				clr_country_flag = Vietnam_selected
+				clr_country_flag = Laos_selected
+				clr_country_flag = Thailand_selected
+				if = {
+					limit = { check_variable = { CHN_Display_CAM = 1 } }
+					set_variable = { CHN_Display_CAM = 2 }
+					set_country_flag = Cambodia_selected
+				}
+				else = {
+					set_variable = { CHN_Display_CAM = 1 }
+					clr_country_flag = Cambodia_selected
+				}
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+			button_country_LAO_click = {
+				clr_country_flag = RD_diplo_global_selected
+				set_variable = { CHN_Display_CAM = 1 }
+				set_variable = { CHN_Display_VIE = 1 }
+				set_variable = { CHN_Display_THA = 1 }
+				clr_country_flag = Vietnam_selected
+				clr_country_flag = Cambodia_selected
+				clr_country_flag = Thailand_selected
+				if = {
+					limit = { check_variable = { CHN_Display_LAO = 1 } }
+					set_variable = { CHN_Display_LAO = 2 }
+					set_country_flag = Laos_selected
+				}
+				else = {
+					set_variable = { CHN_Display_LAO = 1 }
+					clr_country_flag = Laos_selected
+				}
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+			button_country_VIE_click = {
+				clr_country_flag = RD_diplo_global_selected
+				set_variable = { CHN_Display_CAM = 1 }
+				set_variable = { CHN_Display_LAO = 1 }
+				set_variable = { CHN_Display_THA = 1 }
+				clr_country_flag = Laos_selected
+				clr_country_flag = Cambodia_selected
+				clr_country_flag = Thailand_selected
+				if = {
+					limit = { check_variable = { CHN_Display_VIE = 1 } }
+					set_variable = { CHN_Display_VIE = 2 }
+					set_country_flag = Vietnam_selected
+				}
+				else = {
+					set_variable = { CHN_Display_VIE = 1 }
+					clr_country_flag = Vietnam_selected
+				}
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+			button_country_THA_click = {
+				clr_country_flag = RD_diplo_global_selected
+				set_variable = { CHN_Display_CAM = 1 }
+				set_variable = { CHN_Display_LAO = 1 }
+				set_variable = { CHN_Display_VIE = 1 }
+				clr_country_flag = Laos_selected
+				clr_country_flag = Cambodia_selected
+				clr_country_flag = Vietnam_selected
+				if = {
+					limit = { check_variable = { CHN_Display_THA = 1 } }
+					set_variable = { CHN_Display_THA = 2 }
+					set_country_flag = Thailand_selected
+				}
+				else = {
+					set_variable = { CHN_Display_THA = 1 }
+					clr_country_flag = Thailand_selected
+				}
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+
+			### East Asia ###
+			button_country_PRK_click = {
+				clr_country_flag = RD_diplo_global_selected
+				set_variable = { CHN_Display_KOR = 1 }
+				set_variable = { CHN_Display_JAP = 1 }
+				clr_country_flag = South_Korea_selected
+				clr_country_flag = Japan_selected
+				if = {
+					limit = { check_variable = { CHN_Display_PRK = 1 } }
+					set_variable = { CHN_Display_PRK = 2 }
+					set_country_flag = North_Korea_selected
+				}
+				else = {
+					set_variable = { CHN_Display_PRK = 1 }
+					clr_country_flag = North_Korea_selected
+				}
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+			button_country_KOR_click = {
+				clr_country_flag = RD_diplo_global_selected
+				set_variable = { CHN_Display_PRK = 1 }
+				set_variable = { CHN_Display_JAP = 1 }
+				clr_country_flag = Japan_selected
+				clr_country_flag = North_Korea_selected
+				if = {
+					limit = { check_variable = { CHN_Display_KOR = 1 } }
+					set_variable = { CHN_Display_KOR = 2 }
+					set_country_flag = South_Korea_selected
+				}
+				else = {
+					set_variable = { CHN_Display_KOR = 1 }
+					clr_country_flag = South_Korea_selected
+				}
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+			button_country_JAP_click = {
+				clr_country_flag = RD_diplo_global_selected
+				set_variable = { CHN_Display_KOR = 1 }
+				set_variable = { CHN_Display_PRK = 1 }
+				clr_country_flag = North_Korea_selected
+				clr_country_flag = South_Korea_selected
+				if = {
+					limit = { check_variable = { CHN_Display_JAP = 1 } }
+					set_variable = { CHN_Display_JAP = 2 }
+					set_country_flag = Japan_selected
+				}
+				else = {
+					set_variable = { CHN_Display_JAP = 1 }
+					clr_country_flag = Japan_selected
+				}
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+
+			### Pacifica ###
+			button_country_PEP_click = {
+				clr_country_flag = RD_diplo_global_selected
+				set_variable = { CHN_Display_INS = 1 }
+				set_variable = { CHN_Display_PHI = 1 }
+				set_variable = { CHN_Display_MAY = 1 }
+				clr_country_flag = Indonesia_selected
+				clr_country_flag = Malaysia_selected
+				clr_country_flag = Philipine_selected
+				if = {
+					limit = { check_variable = { CHN_Display_PEP = 1 } }
+					set_variable = { CHN_Display_PEP = 2 }
+					set_country_flag = Papua_selected
+				}
+				else = {
+					set_variable = { CHN_Display_PEP = 1 }
+					clr_country_flag = Papua_selected
+				}
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+			button_country_INS_click = {
+				clr_country_flag = RD_diplo_global_selected
+				set_variable = { CHN_Display_PHI = 1 }
+				set_variable = { CHN_Display_MAY = 1 }
+				set_variable = { CHN_Display_PEP = 1 }
+				clr_country_flag = Papua_selected
+				clr_country_flag = Malaysia_selected
+				clr_country_flag = Philipine_selected
+				if = {
+					limit = { check_variable = { CHN_Display_INS = 1 } }
+					set_variable = { CHN_Display_INS = 2 }
+					set_country_flag = Indonesia_selected
+				}
+				else = {
+					set_variable = { CHN_Display_INS = 1 }
+					clr_country_flag = Indonesia_selected
+				}
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+			button_country_MAY_click = {
+				clr_country_flag = RD_diplo_global_selected
+				set_variable = { CHN_Display_INS = 1 }
+				set_variable = { CHN_Display_PHI = 1 }
+				set_variable = { CHN_Display_PEP = 1 }
+				clr_country_flag = Papua_selected
+				clr_country_flag = Indonesia_selected
+				clr_country_flag = Philipine_selected
+				if = {
+					limit = { check_variable = { CHN_Display_MAY = 1 } }
+					set_variable = { CHN_Display_MAY = 2 }
+					set_country_flag = Malaysia_selected
+				}
+				else = {
+					set_variable = { CHN_Display_MAY = 1 }
+					clr_country_flag = Malaysia_selected
+				}
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+			button_country_PHI_click = {
+				clr_country_flag = RD_diplo_global_selected
+				set_variable = { CHN_Display_PEP = 1 }
+				set_variable = { CHN_Display_INS = 1 }
+				set_variable = { CHN_Display_MAY = 1 }
+				clr_country_flag = Papua_selected
+				clr_country_flag = Indonesia_selected
+				clr_country_flag = Malaysia_selected
+				if = {
+					limit = { check_variable = { CHN_Display_PHI = 1 } }
+					set_variable = { CHN_Display_PHI = 2 }
+					set_country_flag = Philipine_selected
+				}
+				else = {
+					set_variable = { CHN_Display_PHI = 1 }
+					clr_country_flag = Philipine_selected
+				}
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+
+			### West Asia ###
+			button_country_AFG_click = {
+				clr_country_flag = RD_diplo_global_selected
+				set_variable = { CHN_Display_IRA = 1 }
+				clr_country_flag = IRA_selected
+				if = {
+					limit = { check_variable = { CHN_Display_AFG = 1 } }
+					set_variable = { CHN_Display_AFG = 2 }
+					set_country_flag = AFG_selected
+				}
+				else = {
+					set_variable = { CHN_Display_AFG = 1 }
+					clr_country_flag = AFG_selected
+				}
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+			button_country_IRA_click = {
+				clr_country_flag = RD_diplo_global_selected
+				set_variable = { CHN_Display_AFG = 1 }
+				clr_country_flag = AFG_selected
+				if = {
+					limit = { check_variable = { CHN_Display_IRA = 1 } }
+					set_variable = { CHN_Display_IRA = 2 }
+					set_country_flag = IRA_selected
+				}
+				else = {
+					set_variable = { CHN_Display_IRA = 1 }
+					clr_country_flag = IRA_selected
+				}
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+
+			### Africa ###
+			button_country_COG_click = {
+				clr_country_flag = RD_diplo_global_selected
+				set_variable = { CHN_Display_SAF = 1 }
+				clr_country_flag = SAF_selected
+				if = {
+					limit = { check_variable = { CHN_Display_COG = 1 } }
+					set_variable = { CHN_Display_COG = 2 }
+					set_country_flag = COG_selected
+				}
+				else = {
+					set_variable = { CHN_Display_COG = 1 }
+					clr_country_flag = COG_selected
+				}
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+			button_country_SAF_click = {
+				clr_country_flag = RD_diplo_global_selected
+				set_variable = { CHN_Display_COG = 1 }
+				clr_country_flag = COG_selected
+				if = {
+					limit = { check_variable = { CHN_Display_SAF = 1 } }
+					set_variable = { CHN_Display_SAF = 2 }
+					set_country_flag = SAF_selected
+				}
+				else = {
+					set_variable = { CHN_Display_SAF = 1 }
+					clr_country_flag = SAF_selected
+				}
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+
+			### America ###
+			button_country_MEX_click = {
+				clr_country_flag = RD_diplo_global_selected
+				set_variable = { CHN_Display_South_America = 1 }
+				clr_country_flag = South_America_selected
+				if = {
+					limit = { check_variable = { CHN_Display_MEX = 1 } }
+					set_variable = { CHN_Display_MEX = 2 }
+					set_country_flag = MEX_selected
+				}
+				else = {
+					set_variable = { CHN_Display_MEX = 1 }
+					clr_country_flag = MEX_selected
+				}
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+			button_country_South_America_click = {
+				clr_country_flag = RD_diplo_global_selected
+				set_variable = { CHN_Display_MEX = 1 }
+				clr_country_flag = MEX_selected
+				if = {
+					limit = { check_variable = { CHN_Display_South_America = 1 } }
+					set_variable = { CHN_Display_South_America = 2 }
+					set_country_flag = South_America_selected
+				}
+				else = {
+					set_variable = { CHN_Display_South_America = 1 }
+					clr_country_flag = South_America_selected
+				}
+				RD_diplo_rebuild_action_list = yes
+				add_to_variable = { WLI_diplo_gui_variable = 1 }
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+		
+		}
+
+		triggers = {
+			### HOST & TABS ###
+			hub_tab_pla_click_enabled = {
+				has_completed_focus = PLA_when_that_day_comes
+			}
+			hub_tab_diplo_click_enabled = {
+				has_completed_focus = PRC_nl_road_to_revolution
+			}
+			hub_tab_pla_visible = {
+				if = {
+					limit = { check_variable = { RD_hub_tab = 1 } }
+					set_temp_variable = { RD_hub_tab_pla_frame = 2 }
+				}
+				else = {
+					set_temp_variable = { RD_hub_tab_pla_frame = 1 }
+				}
+				always = yes
+			}
+			hub_tab_diplo_visible = {
+				if = {
+					limit = { check_variable = { RD_hub_tab = 2 } }
+					set_temp_variable = { RD_hub_tab_diplo_frame = 2 }
+				}
+				else = {
+					set_temp_variable = { RD_hub_tab_diplo_frame = 1 }
+				}
+				always = yes
+			}
+			RD_hub_page_pla_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			RD_hub_page_diplo_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+			}
+			button_MR_1_click_enabled = {
+				has_political_power > 99
+				NOT = {
+					has_country_flag = PLA_button_MR_1_flag
+					has_country_flag = button_MR_1_click_flag
+				}
+				has_completed_focus = PLA_reform_of_military_and_political_work
+			}
+			button_MR_1_0_click_enabled = {
+				always = no
+			}
+			button_MR_1_1_click_enabled = {
+				always = no
+			}
+			button_MR_2_click_enabled = {
+				has_political_power > 99
+				NOT = {
+					has_country_flag = PLA_button_MR_2_flag
+					has_country_flag = button_MR_2_click_flag
+				}
+				has_completed_focus = PLA_Strengthen_PLA_training
+			}
+			button_MR_2_0_click_enabled = {
+				always = no
+			}
+			button_MR_2_1_click_enabled = {
+				always = no
+			}
+			button_MR_3_click_enabled = {
+				has_political_power > 149
+				NOT = {
+					has_country_flag = PLA_button_MR_3_flag
+					has_country_flag = button_MR_3_click_flag
+				}
+				has_completed_focus = PLA_Mingji_Baiqiuen
+			}
+			button_MR_3_0_click_enabled = {
+				always = no
+			}
+			button_MR_3_1_click_enabled = {
+				always = no
+			}
+			button_MR_4_click_enabled = {
+				has_political_power > 149
+				NOT = {
+					has_country_flag = PLA_button_MR_4_flag
+					has_country_flag = button_MR_4_click_flag
+					has_country_flag = PLA_button_MR_5_flag
+					has_country_flag = button_MR_5_click_flag
+				}
+				has_completed_focus = PLA_MaiBu_Congtouyue
+			}
+			button_MR_4_0_click_enabled = {
+				always = no
+			}
+			button_MR_4_1_click_enabled = {
+				always = no
+			}
+			button_MR_4_2_click_enabled = {
+				always = no
+			}
+			button_MR_5_click_enabled = {
+				has_political_power > 149
+				NOT = {
+					has_country_flag = PLA_button_MR_5_flag
+					has_country_flag = button_MR_5_click_flag
+					has_country_flag = PLA_button_MR_4_flag
+					has_country_flag = button_MR_4_click_flag
+				}
+				has_completed_focus = PLA_MaiBu_Congtouyue
+			}
+			button_MR_5_0_click_enabled = {
+				always = no
+			}
+			button_MR_5_1_click_enabled = {
+				always = no
+			}
+			button_MR_5_2_click_enabled = {
+				always = no
+			}
+			button_MR_6_click_enabled = {
+				has_political_power > 99
+				command_power > 49
+				NOT = {
+					has_country_flag = PLA_button_MR_6_flag
+					has_country_flag = button_MR_6_click_flag
+				}
+				has_completed_focus = PLA_not_forget_the_traditions_of_the_Red_Army
+			}
+			button_MR_6_0_click_enabled = {
+				always = no
+			}
+			button_MR_6_1_click_enabled = {
+				always = no
+			}
+			RD_PLA_research_button_1_click_enabled = {
+				has_political_power > 24
+				has_completed_focus = PLA_ShiYanxing_ZhuangBei
+				NOT = {
+					has_country_flag = RD_PLA_researching_flag
+					has_country_flag = PRC_project_ghost_partially_succeeded
+				}
+			}
+			RD_PLA_research_button_2_click_enabled = {
+				has_political_power > 24
+				has_completed_focus = PLA_ShiYanxing_ZhuangBei
+				NOT = {
+					has_country_flag = RD_PLA_researching_flag
+					has_country_flag = PRC_project_nib_succeeded1
+				}
+			}
+			RD_PLA_research_button_3_click_enabled = {
+				has_political_power > 24
+				has_completed_focus = PLA_ShiYanxing_ZhuangBei
+				NOT = {
+					has_country_flag = RD_PLA_researching_flag
+					has_country_flag = PRC_project_swimmer_succeeded1
+				}
+			}
+			RD_PLA_research_button_4_click_enabled = {
+				has_political_power > 24
+				has_completed_focus = PLA_ShiYanxing_ZhuangBei
+				NOT = {
+					has_country_flag = RD_PLA_researching_flag
+					has_country_flag = PRC_project_impulse_succeeded
+				}
+			}
+			RD_PLA_research_button_5_click_enabled = {
+				has_political_power > 24
+				has_completed_focus = PLA_ShiYanxing_ZhuangBei
+				NOT = {
+					has_country_flag = RD_PLA_researching_flag
+					has_country_flag = PRC_project_dark_sword_succeeded1
+				}
+			}
+			RD_PLA_research_button_6_click_enabled = {
+				has_political_power > 24
+				has_completed_focus = PLA_ShiYanxing_ZhuangBei
+				NOT = {
+					has_country_flag = RD_PLA_researching_flag
+					has_country_flag = PRC_project_song_wencong_succeeded1
+				}
+			}
+			RD_PLA_research_button_7_click_enabled = {
+				has_political_power > 24
+				has_completed_focus = PLA_ShiYanxing_ZhuangBei
+				NOT = {
+					has_country_flag = RD_PLA_researching_flag
+					has_country_flag = PRC_project_flash_partially_succeeded1
+				}
+			}
+			RD_PLA_research_button_8_click_enabled = {
+				has_political_power > 24
+				has_completed_focus = PLA_ShiYanxing_ZhuangBei
+				NOT = {
+					has_country_flag = RD_PLA_researching_flag
+					has_country_flag = PRC_project_liao_yuan_succeed
+				}
+			}
+			RD_PLA_research_button_9_click_enabled = {
+				has_political_power > 24
+				has_completed_focus = PLA_ShiYanxing_ZhuangBei
+				NOT = {
+					has_country_flag = RD_PLA_researching_flag
+					has_country_flag = PRC_project_xuan_wu_succeed
+				}
+			}
+			RD_PLA_political_button_1_click_enabled = {
+				has_political_power > 49
+				has_completed_focus = PLA_not_forget_the_traditions_of_the_Red_Army
+				NOT = {
+					has_country_flag = RD_PLA_propaganda_flag_CD_1
+					has_country_flag = RD_PLA_propaganda_flag_ing_1
+					AND = {
+						has_country_flag = RD_PLA_political_slot_left_occupied_flag
+						has_country_flag = RD_PLA_political_slot_middle_occupied_flag
+						has_country_flag = RD_PLA_political_slot_right_occupied_flag
+					}
+				}
+			}
+			RD_PLA_political_button_2_click_enabled = {
+				has_political_power > 49
+				has_completed_focus = PLA_Revisit_the_world_revolution
+				NOT = {
+					has_country_flag = RD_PLA_propaganda_flag_CD_2
+					has_country_flag = RD_PLA_propaganda_flag_ing_2
+					AND = {
+						has_country_flag = RD_PLA_political_slot_left_occupied_flag
+						has_country_flag = RD_PLA_political_slot_middle_occupied_flag
+						has_country_flag = RD_PLA_political_slot_right_occupied_flag
+					}
+				}
+			}
+			RD_PLA_political_button_3_click_enabled = {
+				has_political_power > 49
+				has_completed_focus = PLA_JunMing_Tuanjie
+				NOT = {
+					has_country_flag = RD_PLA_propaganda_flag_CD_3
+					has_country_flag = RD_PLA_propaganda_flag_ing_3
+					AND = {
+						has_country_flag = RD_PLA_political_slot_left_occupied_flag
+						has_country_flag = RD_PLA_political_slot_middle_occupied_flag
+						has_country_flag = RD_PLA_political_slot_right_occupied_flag
+					}
+				}
+			}
+			RD_PLA_political_button_4_click_enabled = {
+				has_political_power > 49
+				has_completed_focus = PLA_HengSaoQianJun
+				NOT = {
+					has_country_flag = RD_PLA_propaganda_flag_CD_4
+					has_country_flag = RD_PLA_propaganda_flag_ing_4
+					AND = {
+						has_country_flag = RD_PLA_political_slot_left_occupied_flag
+						has_country_flag = RD_PLA_political_slot_middle_occupied_flag
+						has_country_flag = RD_PLA_political_slot_right_occupied_flag
+					}
+				}
+			}
+			RD_PLA_political_button_5_click_enabled = {
+				has_political_power > 49
+				has_completed_focus = PLA_The_iron_flow_miles
+				NOT = {
+					has_country_flag = RD_PLA_propaganda_flag_CD_5
+					has_country_flag = RD_PLA_propaganda_flag_ing_5
+					AND = {
+						has_country_flag = RD_PLA_political_slot_left_occupied_flag
+						has_country_flag = RD_PLA_political_slot_middle_occupied_flag
+						has_country_flag = RD_PLA_political_slot_right_occupied_flag
+					}
+				}
+			}
+			action_btn_click_enabled = {
+				RD_diplo_action_is_available = yes
+			}
+
+			### PAGE 1: PLA REFORM (ALL LEAF WIDGETS STRICTLY GATED) ###
+			RD_PLA_political_bg_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			framework_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			title_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			progress_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			CPC_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			PLA_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			RD_PLA_small_1_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			title_RD_PLA_MR_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			RD_PLA_small_2_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			propaganda_1_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			RD_reform_bar_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			button_MR_1_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			button_MR_1_0_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+				has_country_flag = button_MR_1_click_flag
+			}
+			button_MR_1_1_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+				has_country_flag = button_MR_1_click_flag
+			}
+			button_MR_1_days_left_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+				has_country_flag = button_MR_1_click_flag
+			}
+			button_MR_2_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			button_MR_2_0_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+				has_country_flag = button_MR_2_click_flag
+			}
+			button_MR_2_1_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+				has_country_flag = PLA_button_MR_2_flag
+			}
+			button_MR_2_days_left_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+				has_country_flag = button_MR_2_click_flag
+			}
+			button_MR_3_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			button_MR_3_0_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+				has_country_flag = button_MR_3_click_flag
+			}
+			button_MR_3_1_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+				has_country_flag = PLA_button_MR_3_flag
+			}
+			button_MR_3_days_left_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+				has_country_flag = button_MR_3_click_flag
+			}
+			button_MR_4_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			button_MR_4_0_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+				has_country_flag = button_MR_4_click_flag
+			}
+			button_MR_4_1_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+				has_country_flag = PLA_button_MR_4_flag
+			}
+			button_MR_4_2_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+				OR = {
+					has_country_flag = PLA_button_MR_5_flag
+					has_country_flag = button_MR_5_click_flag
+				}
+			}
+			button_MR_4_days_left_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+				has_country_flag = button_MR_4_click_flag
+			}
+			button_MR_5_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			button_MR_5_0_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+				has_country_flag = button_MR_5_click_flag
+			}
+			button_MR_5_1_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+				has_country_flag = PLA_button_MR_5_flag
+			}
+			button_MR_5_2_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+				OR = {
+					has_country_flag = PLA_button_MR_4_flag
+					has_country_flag = button_MR_4_click_flag
+				}
+			}
+			button_MR_5_days_left_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+				has_country_flag = button_MR_5_click_flag
+			}
+			button_MR_6_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			button_MR_6_0_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+				has_country_flag = button_MR_6_click_flag
+			}
+			button_MR_6_1_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+				has_country_flag = PLA_button_MR_6_flag
+			}
+			button_MR_6_days_left_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+				has_country_flag = button_MR_6_click_flag
+			}
+			title_RD_PLA_research_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			RD_PLA_research_details_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+				has_country_flag = RD_PLA_researching_flag
+			}
+			program_1_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			program_2_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			program_3_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			program_4_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			program_5_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			program_6_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			program_7_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			program_8_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			program_9_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			RD_PLA_research_button_1_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			RD_PLA_research_button_2_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			RD_PLA_research_button_3_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			RD_PLA_research_button_4_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			RD_PLA_research_button_5_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			RD_PLA_research_button_6_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			RD_PLA_research_button_7_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			RD_PLA_research_button_8_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			RD_PLA_research_button_9_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			title_RD_PLA_political_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			RD_PLA_political_details_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			RD_PLA_political_slot_left_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			RD_PLA_political_slot_time_left_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+				has_country_flag = RD_PLA_political_slot_left_occupied_flag
+			}
+			RD_PLA_political_slot_middle_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			RD_PLA_political_slot_time_middle_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+				has_country_flag = RD_PLA_political_slot_middle_occupied_flag
+			}
+			RD_PLA_political_slot_right_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			RD_PLA_political_slot_time_right_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+				has_country_flag = RD_PLA_political_slot_right_occupied_flag
+			}
+			RD_PLA_political_button_1_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			RD_PLA_political_button_2_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			RD_PLA_political_button_3_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			RD_PLA_political_button_4_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			RD_PLA_political_button_5_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+			close_pla_visible = {
+				has_completed_focus = PLA_when_that_day_comes
+				check_variable = { RD_hub_tab = 1 }
+			}
+
+			### PAGE 2: WORLD REVOLUTION DIPLOMACY (ALL LEAF WIDGETS STRICTLY GATED) ###
+			diplo_bg_panel_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+			}
+			WLI_logo_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+			}
+			WLI_title_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+			}
+			CPC_logo_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+			}
+			help_button_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+			}
+			hub_divider_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+			}
+			WLI_zone_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+			}
+			miaobian_southasia_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = CHN_Display_South_Asia
+			}
+			button_country_RAJ_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = CHN_Display_South_Asia
+			}
+			button_country_BAN_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = CHN_Display_South_Asia
+			}
+			button_country_BUT_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = CHN_Display_South_Asia
+			}
+			button_country_MYA_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = CHN_Display_South_Asia
+			}
+			button_country_NEP_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = CHN_Display_South_Asia
+			}
+			button_country_PAK_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = CHN_Display_South_Asia
+			}
+			button_country_SRI_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = CHN_Display_South_Asia
+			}
+			button_country_VIE_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = CHN_Display_Southeast_Asia
+			}
+			button_country_LAO_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = CHN_Display_Southeast_Asia
+			}
+			button_country_CAM_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = CHN_Display_Southeast_Asia
+			}
+			button_country_THA_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = CHN_Display_Southeast_Asia
+			}
+			PRC_china_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = CHN_Display_East_Asia
+			}
+			button_country_PRK_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = CHN_Display_East_Asia
+			}
+			button_country_KOR_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = CHN_Display_East_Asia
+			}
+			button_country_JAP_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = CHN_Display_East_Asia
+			}
+			PRC_moglin_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = CHN_Display_East_Asia
+			}
+			button_country_AFG_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = CHN_Display_West_Asia
+			}
+			button_country_IRA_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = CHN_Display_West_Asia
+			}
+			button_country_MAY_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = CHN_Display_Pacifica
+			}
+			button_country_INS_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = CHN_Display_Pacifica
+			}
+			button_country_PEP_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = CHN_Display_Pacifica
+			}
+			button_country_PHI_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = CHN_Display_Pacifica
+			}
+			biankuang_icon_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = CHN_Display_Pacifica
+			}
+			button_country_COG_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = CHN_Display_Africa
+			}
+			button_country_SAF_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = CHN_Display_Africa
+			}
+			button_country_MEX_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = CHN_Display_America
+			}
+			button_country_South_America_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = CHN_Display_America
+			}
+			button_country_FRA_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = CHN_Display_Europe
+			}
+			button_country_GER_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = CHN_Display_Europe
+			}
+			button_country_SOV_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = CHN_Display_Europe
+			}
+			button_Region_South_Asia_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				if = {
+					limit = { has_country_flag = CHN_Display_South_Asia }
+					set_temp_variable = { rgn_sa_frame = 2 }
+				}
+				else = {
+					set_temp_variable = { rgn_sa_frame = 1 }
+				}
+				always = yes
+			}
+			button_Region_Southeast_Asia_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				if = {
+					limit = { has_country_flag = CHN_Display_Southeast_Asia }
+					set_temp_variable = { rgn_sea_frame = 2 }
+				}
+				else = {
+					set_temp_variable = { rgn_sea_frame = 1 }
+				}
+				always = yes
+			}
+			button_Region_East_Asia_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				if = {
+					limit = { has_country_flag = CHN_Display_East_Asia }
+					set_temp_variable = { rgn_ea_frame = 2 }
+				}
+				else = {
+					set_temp_variable = { rgn_ea_frame = 1 }
+				}
+				always = yes
+			}
+			button_Region_West_Asia_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				if = {
+					limit = { has_country_flag = CHN_Display_West_Asia }
+					set_temp_variable = { rgn_wa_frame = 2 }
+				}
+				else = {
+					set_temp_variable = { rgn_wa_frame = 1 }
+				}
+				always = yes
+			}
+			button_Region_Pacifica_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				if = {
+					limit = { has_country_flag = CHN_Display_Pacifica }
+					set_temp_variable = { rgn_pac_frame = 2 }
+				}
+				else = {
+					set_temp_variable = { rgn_pac_frame = 1 }
+				}
+				always = yes
+			}
+			button_Region_Africa_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				if = {
+					limit = { has_country_flag = CHN_Display_Africa }
+					set_temp_variable = { rgn_af_frame = 2 }
+				}
+				else = {
+					set_temp_variable = { rgn_af_frame = 1 }
+				}
+				always = yes
+			}
+			button_Region_America_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				if = {
+					limit = { has_country_flag = CHN_Display_America }
+					set_temp_variable = { rgn_am_frame = 2 }
+				}
+				else = {
+					set_temp_variable = { rgn_am_frame = 1 }
+				}
+				always = yes
+			}
+			button_Region_Europe_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				if = {
+					limit = { has_country_flag = CHN_Display_Europe }
+					set_temp_variable = { rgn_eu_frame = 2 }
+				}
+				else = {
+					set_temp_variable = { rgn_eu_frame = 1 }
+				}
+				always = yes
+			}
+			RD_WLI_desc_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+			}
+			button_Region_Global_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				if = {
+					limit = { has_country_flag = RD_diplo_global_selected }
+					set_temp_variable = { rgn_glb_frame = 2 }
+				}
+				else = {
+					set_temp_variable = { rgn_glb_frame = 1 }
+				}
+				always = yes
+			}
+			RD_diplo_target_title_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+			}
+			RD_diplo_target_subtitle_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+			}
+			RD_diplo_empty_hint_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				check_variable = { RD_diplo_action_tokens^num = 0 }
+			}
+			close_diplo_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+			}
+			action_btn_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				if = {
+					limit = { RD_diplo_action_is_active = yes }
+					set_temp_variable = { RD_action_card_frame = 3 }
+				}
+				else_if = {
+					limit = { RD_diplo_action_is_cd_or_done = yes }
+					set_temp_variable = { RD_action_card_frame = 4 }
+				}
+				else_if = {
+					limit = { RD_diplo_action_is_available = yes }
+					set_temp_variable = { RD_action_card_frame = 1 }
+				}
+				else = {
+					set_temp_variable = { RD_action_card_frame = 2 }
+				}
+				always = yes
+			}
+			action_icon_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+			}
+			action_title_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+			}
+			action_cost_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+			}
+			action_status_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+			}
+		}
+
+		properties = {
+			### ========== SECTION A: TOP TABS ========== ###
+			hub_tab_pla = {
+				frame = RD_hub_tab_pla_frame
+			}
+			hub_tab_diplo = {
+				frame = RD_hub_tab_diplo_frame
+			}
+
+			### ========== SECTION B: PAGE 1 - PLA MILITARY REFORM ========== ###
+
+			RD_reform_bar = {
+				frame = PRC_army_reform_progress
+			}
+			RD_PLA_political_slot_left = {
+				frame = RD_PLA_political_slot_left_var
+			}
+			RD_PLA_political_slot_middle = {
+				frame = RD_PLA_political_slot_middle_var
+			}
+			RD_PLA_political_slot_right = {
+				frame = RD_PLA_political_slot_right_var
+			}
+			program_1 = {
+				image = "[GetProgram1PRC]"
+			}
+			program_2 = {
+				image = "[GetProgram2PRC]"
+			}
+			program_3 = {
+				image = "[GetProgram3PRC]"
+			}
+			program_4 = {
+				image = "[GetProgram4PRC]"
+			}
+			program_5 = {
+				image = "[GetProgram5PRC]"
+			}
+			program_6 = {
+				image = "[GetProgram6PRC]"
+			}
+			program_7 = {
+				image = "[GetProgram7PRC]"
+			}
+			program_8 = {
+				image = "[GetProgram8PRC]"
+			}
+			program_9 = {
+				image = "[GetProgram9PRC]"
+			}
+		
+
+			### ========== SECTION C: PAGE 2 - WORLD REVOLUTION DIPLOMACY ========== ###
+
+			action_btn = {
+				frame = RD_action_card_frame
+			}
+			button_Region_South_Asia = {
+				frame = rgn_sa_frame
+			}
+			button_Region_Southeast_Asia = {
+				frame = rgn_sea_frame
+			}
+			button_Region_East_Asia = {
+				frame = rgn_ea_frame
+			}
+			button_Region_West_Asia = {
+				frame = rgn_wa_frame
+			}
+			button_Region_Pacifica = {
+				frame = rgn_pac_frame
+			}
+			button_Region_Africa = {
+				frame = rgn_af_frame
+			}
+			button_Region_America = {
+				frame = rgn_am_frame
+			}
+			button_Region_Europe = {
+				frame = rgn_eu_frame
+			}
+			button_Region_Global = {
+				frame = rgn_glb_frame
+			}
+			CPC_logo = {
+				frame = CPC_frame
+			}
+			button_country_RAJ = {
+				frame = CHN_Display_RAJ
+			}
+			button_country_PAK = {
+				frame = CHN_Display_PAK
+			}
+			button_country_NEP = {
+				frame = CHN_Display_NEP
+			}
+			button_country_BUT = {
+				frame = CHN_Display_BUT
+			}
+			button_country_BAN = {
+				frame = CHN_Display_BAN
+			}
+			button_country_SRI = {
+				frame = CHN_Display_SRI
+			}
+			button_country_CAM = {
+				frame = CHN_Display_CAM
+			}
+			button_country_LAO = {
+				frame = CHN_Display_LAO
+			}
+			button_country_MYA = {
+				frame = CHN_Display_MYA
+			}
+			button_country_VIE = {
+				frame = CHN_Display_VIE
+			}
+			button_country_THA = {
+				frame = CHN_Display_THA
+			}
+			button_country_PRK = {
+				frame = CHN_Display_PRK
+			}
+			button_country_KOR = {
+				frame = CHN_Display_KOR
+			}
+			button_country_PEP = {
+				frame = CHN_Display_PEP
+			}
+			button_country_PHI = {
+				frame = CHN_Display_PHI
+			}
+			button_country_INS = {
+				frame = CHN_Display_INS
+			}
+			button_country_MAY = {
+				frame = CHN_Display_MAY
+			}
+			button_country_JAP = {
+				frame = CHN_Display_JAP
+			}
+			button_country_AFG = {
+				frame = CHN_Display_AFG
+			}
+			button_country_IRA = {
+				frame = CHN_Display_IRA
+			}
+			button_country_COG = {
+				frame = CHN_Display_COG
+			}
+			button_country_SAF = {
+				frame = CHN_Display_SAF
+			}
+			button_country_MEX = {
+				frame = CHN_Display_MEX
+			}
+			button_country_South_America = {
+				frame = CHN_Display_South_America
+			}
+			button_country_FRA = {
+				image = "[FRA.GetFlag]"
+			}
+			button_country_GER = {
+				image = "[GER.GetFlag]"
+			}
+			button_country_SOV = {
+				image = "[SOV.GetFlag]"
+			}
+		
+		}
+
+		ai_weights = {
+			### ========== SECTION A: DISABLE AI ON TAB/CLOSE SWITCHES ========== ###
+			close_pla_click = { ai_will_do = { base = 0 } }
+			close_diplo_click = { ai_will_do = { base = 0 } }
+			hub_tab_pla_click = { ai_will_do = { base = 0 } }
+			hub_tab_diplo_click = { ai_will_do = { base = 0 } }
+
+			### ========== SECTION B: PAGE 1 - PLA MILITARY REFORM ========== ###
+
+			# 军事改革 6 按钮
+			button_MR_1_click = {
+				ai_will_do = {
+					base = 100
+				}
+			}
+			button_MR_2_click = {
+				ai_will_do = {
+					base = 100
+				}
+			}
+			button_MR_3_click = {
+				ai_will_do = {
+					base = 100
+				}
+			}
+			button_MR_4_click = {
+				ai_will_do = {
+					base = 100
+				}
+			}
+			button_MR_5_click = {
+				ai_will_do = {
+					base = 100
+				}
+			}
+			button_MR_6_click = {
+				ai_will_do = {
+					base = 100
+				}
+			}
+			# 科研项目 9 按钮
+			RD_PLA_research_button_1_click = {
+				ai_will_do = {
+					base = 100
+				}
+			}
+			RD_PLA_research_button_2_click = {
+				ai_will_do = {
+					base = 100
+				}
+			}
+			RD_PLA_research_button_3_click = {
+				ai_will_do = {
+					base = 100
+				}
+			}
+			RD_PLA_research_button_4_click = {
+				ai_will_do = {
+					base = 100
+				}
+			}
+			RD_PLA_research_button_5_click = {
+				ai_will_do = {
+					base = 100
+				}
+			}
+			RD_PLA_research_button_6_click = {
+				ai_will_do = {
+					base = 100
+				}
+			}
+			RD_PLA_research_button_7_click = {
+				ai_will_do = {
+					base = 100
+				}
+			}
+			RD_PLA_research_button_8_click = {
+				ai_will_do = {
+					base = 100
+				}
+			}
+			RD_PLA_research_button_9_click = {
+				ai_will_do = {
+					base = 100
+				}
+			}
+			# 政治宣传 5 按钮
+			RD_PLA_political_button_1_click = {
+				ai_will_do = {
+					base = 100
+				}
+			}
+			RD_PLA_political_button_2_click = {
+				ai_will_do = {
+					base = 100
+				}
+			}
+			RD_PLA_political_button_3_click = {
+				ai_will_do = {
+					base = 100
+				}
+			}
+			RD_PLA_political_button_4_click = {
+				ai_will_do = {
+					base = 100
+				}
+			}
+			RD_PLA_political_button_5_click = {
+				ai_will_do = {
+					base = 100
+				}
+			}
+			# 开关按钮已迁移至宿主窗口 RD_hub_gui
+		
+		}
+	}
+}

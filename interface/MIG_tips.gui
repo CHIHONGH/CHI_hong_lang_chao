@@ -61,9 +61,10 @@ guiTypes = {
 				position = { x = 10 y = 40 }
 				size = { width = 204 height = 340 }
 				clipping = yes
-				verticalScrollbar = "MIG_Tips_Contents_Scrollbar"
+				verticalScrollbar = "right_vertical_slider"
 				vertical_scroll_step = 36
-				margin = { top = 0 left = 0 bottom = 0 right = 0 }
+				smooth_scrolling = yes
+				margin = { top = 0 left = 0 bottom = 0 right = 12 }
 
 				background = {
 					name = "Background"
@@ -73,7 +74,7 @@ guiTypes = {
 				gridboxtype = {
 					name = "MIG_tips_and_tricks_entry_gridbox"
 					position = { x = 0 y = 0 }
-					size = { width = 180 height = 340 }
+					size = { width = 180 height = 100%% }
 					slotsize = { width = 180 height = 36 }
 					add_horizontal = no
 					max_slots_horizontal = 1
@@ -300,51 +301,6 @@ guiTypes = {
 			name = "exclamation"
 			position = { x = -188 y = 30 }
 			quadTextureSprite = "GFX_single_gui_alert_flipped_right"
-		}
-	}
-
-	# -----------------------------------------------------------------------
-	# Scrollbar for the table of contents. It belongs inside guiTypes, next to
-	# the other GUI definitions, or the parser rejects it.
-	# -----------------------------------------------------------------------
-	extendedScrollbarType = {
-		name = "MIG_Tips_Contents_Scrollbar"
-		position = { x = 184 y = 0 }
-		size = { width = 18 height = 330 }
-		tileSize = { width = 0 height = 0 }
-		maxValue = 1
-		minValue = 0
-		stepSize = 0.01
-		startValue = 0
-
-		background = {
-			name = "Background"
-			quadTextureSprite = "GFX_scrollbar_vertical_bg"
-		}
-
-		slider = {
-			name = "Slider"
-			quadTextureSprite = "GFX_scroll_drager"
-			position = { x = 1 y = 0 }
-		}
-
-		track = {
-			name = "Track"
-			quadTextureSprite = "GFX_scroll_track"
-			position = { x = 0 y = 0 }
-			alwaystransparent = yes
-		}
-
-		decreaseButton = {
-			name = "Decrease"
-			quadTextureSprite = "GFX_scroll_up"
-			position = { x = 1 y = 2 }
-		}
-
-		increaseButton = {
-			name = "Increase"
-			quadTextureSprite = "GFX_scroll_down"
-			position = { x = -17 y = -18 }
 		}
 	}
 }
