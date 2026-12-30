@@ -26,8 +26,16 @@ scripted_gui = {
 							check_variable = { RD_hub_tab = 2 }
 						}
 						clr_country_flag = RD_hub_open
+						clr_country_flag = RD_diplo_unlock_anim_playing
 					}
 					else = {
+						if = {
+							limit = {
+								NOT = { has_country_flag = RD_diplo_unlock_anim_seen }
+							}
+							set_country_flag = RD_diplo_unlock_anim_seen
+							set_country_flag = RD_diplo_unlock_anim_playing
+						}
 						set_country_flag = RD_hub_open
 						set_variable = { RD_hub_tab = 2 }
 						RD_diplo_rebuild_action_list = yes

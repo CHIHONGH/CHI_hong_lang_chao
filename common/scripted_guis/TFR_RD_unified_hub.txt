@@ -34,18 +34,32 @@ scripted_gui = {
 			### ========== SECTION A: HOST & TOP TABS ========== ###
 			close_pla_click = {
 				clr_country_flag = RD_hub_open
+				clr_country_flag = RD_diplo_unlock_anim_playing
 				add_to_variable = { RD_hub_dirty_var = 1 }
 			}
 			close_diplo_click = {
 				clr_country_flag = RD_hub_open
+				clr_country_flag = RD_diplo_unlock_anim_playing
+				add_to_variable = { RD_hub_dirty_var = 1 }
+			}
+			RD_diplo_unlock_dismiss_btn_click = {
+				clr_country_flag = RD_diplo_unlock_anim_playing
 				add_to_variable = { RD_hub_dirty_var = 1 }
 			}
 			hub_tab_pla_click = {
 				set_variable = { RD_hub_tab = 1 }
+				clr_country_flag = RD_diplo_unlock_anim_playing
 				clear_array = RD_diplo_action_tokens
 				add_to_variable = { RD_hub_dirty_var = 1 }
 			}
 			hub_tab_diplo_click = {
+				if = {
+					limit = {
+						NOT = { has_country_flag = RD_diplo_unlock_anim_seen }
+					}
+					set_country_flag = RD_diplo_unlock_anim_seen
+					set_country_flag = RD_diplo_unlock_anim_playing
+				}
 				set_variable = { RD_hub_tab = 2 }
 				RD_diplo_rebuild_action_list = yes
 				add_to_variable = { WLI_diplo_gui_variable = 1 }
@@ -1030,6 +1044,31 @@ scripted_gui = {
 			RD_hub_page_diplo_visible = {
 				has_completed_focus = PRC_nl_road_to_revolution
 				check_variable = { RD_hub_tab = 2 }
+			}
+			RD_diplo_unlock_bg_anim_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = RD_diplo_unlock_anim_playing
+			}
+			RD_diplo_unlock_ring_loop_anim_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = RD_diplo_unlock_anim_playing
+			}
+			RD_diplo_unlock_emblem_anim_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = RD_diplo_unlock_anim_playing
+			}
+			RD_diplo_unlock_prompt_anim_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = RD_diplo_unlock_anim_playing
+			}
+			RD_diplo_unlock_dismiss_btn_visible = {
+				has_completed_focus = PRC_nl_road_to_revolution
+				check_variable = { RD_hub_tab = 2 }
+				has_country_flag = RD_diplo_unlock_anim_playing
 			}
 			button_MR_1_click_enabled = {
 				has_political_power > 99
