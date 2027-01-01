@@ -1303,6 +1303,7 @@ scripted_gui = {
 				}
 			}
 			action_btn_click_enabled = {
+				NOT = { RD_diplo_action_is_mission = yes }
 				RD_diplo_action_is_available = yes
 			}
 
@@ -1947,7 +1948,7 @@ scripted_gui = {
 					set_temp_variable = { RD_action_card_frame = 4 }
 				}
 				else_if = {
-					limit = { RD_diplo_action_is_available = yes }
+					limit = { NOT = { RD_diplo_action_is_mission = yes } RD_diplo_action_is_available = yes }
 					set_temp_variable = { RD_action_card_frame = 1 }
 				}
 				else = {

@@ -1,12 +1,19 @@
-# Auto-generated effects & list builder for RD_hub_page_diplo action cards
+# Auto-generated effects for RD_hub_page_diplo (native [!action_btn_click] tooltips)
 
 RD_diplo_exec_PRC_choose_a_side = {
 	add_political_power = -50
 	set_country_flag = PRC_choose_a_side_flag
-	set_country_flag = { flag = RD_diplo_active_PRC_choose_a_side value = 1 days = 15 }
-	hidden_effect = { country_event = { id = rd_diplo_act.1 days = 15 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		country_event = rd_pol.42
+	}
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_PRC_choose_a_side value = 1 days = 15 }
+		country_event = { id = rd_diplo_act.1 days = 15 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_armed_neutral = {
@@ -16,57 +23,132 @@ RD_diplo_exec_PRC_armed_neutral = {
 		days = 750
 		value = 1
 	}
-	set_country_flag = { flag = RD_diplo_active_PRC_armed_neutral value = 1 days = 15 }
-	hidden_effect = { country_event = { id = rd_diplo_act.2 days = 15 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		add_offsite_building = {
+			type = industrial_complex
+			level = 3
+		}
+	}
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_PRC_armed_neutral value = 1 days = 15 }
+		country_event = { id = rd_diplo_act.2 days = 15 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_rebuilding_lraq = {
 	add_political_power = -350
-	set_country_flag = RD_diplo_done_PRC_rebuilding_lraq
 	hidden_effect = {
 		IRQ = {
 			set_cosmetic_tag = IRQ_revolutionary_government
 		}
 	}
-	set_country_flag = { flag = RD_diplo_active_PRC_rebuilding_lraq value = 1 days = 70 }
-	hidden_effect = { country_event = { id = rd_diplo_act.3 days = 70 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		set_temp_variable = {
+			var = income_var_temp
+			value = -210
+		}
+		add_income_with_inflation = yes
+		IRQ = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = IRQ
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_stability = 0.35
+			set_temp_variable = {
+				var = income_var_temp
+				value = 210
+			}
+			add_income_with_inflation = yes
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_rebuilding_lraq
+		set_country_flag = { flag = RD_diplo_active_PRC_rebuilding_lraq value = 1 days = 70 }
+		country_event = { id = rd_diplo_act.3 days = 70 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_contact_mynamar_comrades = {
 	add_political_power = -15
-	set_country_flag = RD_diplo_done_PRC_contact_mynamar_comrades
 	set_country_flag = Mynamar_contacted
-	set_country_flag = { flag = RD_diplo_active_PRC_contact_mynamar_comrades value = 1 days = 1 }
-	hidden_effect = { country_event = { id = rd_diplo_act.4 days = 1 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_contact_mynamar_comrades
+		set_country_flag = { flag = RD_diplo_active_PRC_contact_mynamar_comrades value = 1 days = 1 }
+		country_event = { id = rd_diplo_act.4 days = 1 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_myanmar_commies_reunite = {
 	add_political_power = -30
-	set_country_flag = RD_diplo_done_PRC_myanmar_commies_reunite
-	set_country_flag = { flag = RD_diplo_active_PRC_myanmar_commies_reunite value = 1 days = 10 }
-	hidden_effect = { country_event = { id = rd_diplo_act.5 days = 10 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		MND = {
+			add_stability = 0.05
+			add_war_support = 0.05
+			set_temp_variable = {
+				coalition_partner_var_temp = token:communist
+			}
+			add_to_coalition = yes
+		}
+		set_country_flag = MYA_commies_reunited
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_myanmar_commies_reunite
+		set_country_flag = { flag = RD_diplo_active_PRC_myanmar_commies_reunite value = 1 days = 10 }
+		country_event = { id = rd_diplo_act.5 days = 10 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_united_front_MYA = {
 	add_political_power = -30
-	set_country_flag = RD_diplo_done_PRC_united_front_MYA
-	set_country_flag = { flag = RD_diplo_active_PRC_united_front_MYA value = 1 days = 10 }
-	hidden_effect = { country_event = { id = rd_diplo_act.6 days = 10 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		MND = {
+			add_political_power = 100
+			set_temp_variable = {
+				coalition_partner_var_temp = token:libertarian_socialist
+			}
+			add_to_coalition = yes
+			set_temp_variable = {
+				coalition_partner_var_temp = token:social_democrat
+			}
+			add_to_coalition = yes
+		}
+		set_country_flag = MYA_commies_reunited
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_united_front_MYA
+		set_country_flag = { flag = RD_diplo_active_PRC_united_front_MYA value = 1 days = 10 }
+		country_event = { id = rd_diplo_act.6 days = 10 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_end_the_junta = {
 	add_political_power = -25
-	set_country_flag = RD_diplo_done_PRC_end_the_junta
 	hidden_effect = {
 		MND = {
 			country_event = {
@@ -75,150 +157,1327 @@ RD_diplo_exec_PRC_end_the_junta = {
 			}
 		}
 	}
-	set_country_flag = { flag = RD_diplo_active_PRC_end_the_junta value = 1 days = 30 }
-	hidden_effect = { country_event = { id = rd_diplo_act.7 days = 30 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		custom_effect_tooltip = PRC_Brm_tootip
+		add_to_variable = {
+			CPC_frame = 4
+		}
+		clamp_variable = {
+			var = CPC_frame
+			min = 0
+			max = 100
+		}
+		add_to_variable = {
+			PRC_Lib_Int_Dir_Var = 1
+		}
+		add_to_variable = {
+			PRC_WLI_consumer_factor = -0.01
+		}
+		add_to_variable = {
+			PRC_WLI_industrial_factor = 0.01
+		}
+		add_to_variable = {
+			PRC_WLI_members_num = 1
+		}
+		add_to_variable = {
+			PRC_WLI_members_eco_cost = -10
+		}
+		add_to_variable = {
+			PRC_WLI_members_pp_cost = -5
+		}
+		add_to_faction = MND
+		if = {
+			limit = {
+				has_dynamic_modifier = WLI_collective_army_modifier
+			}
+			MND = {
+				add_dynamic_modifier = {
+					modifier = WLI_collective_army_modifier
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_dynamic_modifier = WLI_economic_cooperation_modifier
+			}
+			MND = {
+				add_dynamic_modifier = {
+					modifier = WLI_economic_cooperation_modifier
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_dynamic_modifier = PRC_WLI_modifiers
+			}
+			MND = {
+				add_dynamic_modifier = {
+					modifier = PRC_WLI_modifiers
+				}
+			}
+		}
+		MND = {
+			load_focus_tree = WLI_tree
+		}
+		hidden_effect = {
+			BRM = {
+				leave_faction = yes
+			}
+			news_event = {
+				id = rd_war.75
+				hours = 7
+			}
+			every_state = {
+				limit = {
+					is_core_of = BRM
+				}
+				remove_dynamic_modifier = {
+					modifier = BRM_peoples_war
+				}
+			}
+			every_country = {
+				limit = {
+					OR = {
+						tag = KNU
+						tag = CNF
+						tag = PDF
+						tag = SSA
+						tag = MOA
+						tag = BRM
+					}
+				}
+				MND = {
+					declare_war_on = {
+						target = PREV
+						type = annex_everything
+					}
+				}
+				PRC = {
+					declare_war_on = {
+						target = PREV
+						type = annex_everything
+					}
+				}
+			}
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_end_the_junta
+		set_country_flag = { flag = RD_diplo_active_PRC_end_the_junta value = 1 days = 30 }
+		country_event = { id = rd_diplo_act.7 days = 30 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_send_weapons_to_MND = {
 	add_political_power = -20
-	set_country_flag = { flag = RD_diplo_active_PRC_send_weapons_to_MND value = 1 days = 20 }
-	hidden_effect = { country_event = { id = rd_diplo_act.8 days = 20 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		send_equipment = {
+			amount = 2000
+			target = MND
+			equipment = infantry_equipment
+		}
+		send_equipment = {
+			amount = 500
+			target = MND
+			equipment = motorized_equipment
+		}
+		send_equipment = {
+			amount = 500
+			target = MND
+			equipment = anti_air_equipment
+		}
+		send_equipment = {
+			amount = 300
+			target = MND
+			equipment = mechanized_equipment
+		}
+		MND = {
+			set_temp_variable = {
+				military_development_var_temp = 0.15
+			}
+			add_military_development = yes
+		}
+	}
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_PRC_send_weapons_to_MND value = 1 days = 20 }
+		country_event = { id = rd_diplo_act.8 days = 20 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_contact_THA_guerria = {
 	add_political_power = -25
-	set_country_flag = RD_diplo_done_PRC_contact_THA_guerria
 	hidden_effect = {
 		SIA = {
 			leave_faction = yes
 		}
 	}
-	set_country_flag = { flag = RD_diplo_active_PRC_contact_THA_guerria value = 1 days = 20 }
-	hidden_effect = { country_event = { id = rd_diplo_act.9 days = 20 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		hidden_effect = {
+			country_event = {
+				id = rd_for.35
+				hours = 9
+			}
+			country_event = {
+				id = rd_for.37
+				days = 7
+			}
+		}
+		SIA = {
+			add_popularity = {
+				ideology = communist
+				popularity = 0.05
+			}
+			add_popularity = {
+				ideology = totalitarian_socialist
+				popularity = 0.02
+			}
+			add_popularity = {
+				ideology = libertarian_socialist
+				popularity = 0.05
+			}
+		}
+		set_country_flag = THA_guerriaed
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_contact_THA_guerria
+		set_country_flag = { flag = RD_diplo_active_PRC_contact_THA_guerria value = 1 days = 20 }
+		country_event = { id = rd_diplo_act.9 days = 20 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_reform_THA_communists = {
 	add_political_power = -30
-	set_country_flag = RD_diplo_done_PRC_reform_THA_communists
-	set_country_flag = { flag = RD_diplo_active_PRC_reform_THA_communists value = 1 days = 15 }
-	hidden_effect = { country_event = { id = rd_diplo_act.10 days = 15 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		SIA = {
+			add_stability = -0.1
+			add_popularity = {
+				ideology = communist
+				popularity = 0.05
+			}
+		}
+		set_country_flag = THA_commies_reformed
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_reform_THA_communists
+		set_country_flag = { flag = RD_diplo_active_PRC_reform_THA_communists value = 1 days = 15 }
+		country_event = { id = rd_diplo_act.10 days = 15 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_thailand_communist = {
 	add_political_power = -25
-	set_country_flag = RD_diplo_done_PRC_thailand_communist
 	custom_effect_tooltip = PRC_thailand_communist_tt
 	PRT = {
 		add_stability = -0.25
 		add_war_support = -0.50
 	}
-	set_country_flag = { flag = RD_diplo_active_PRC_thailand_communist value = 1 days = 14 }
-	hidden_effect = { country_event = { id = rd_diplo_act.11 days = 14 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		custom_effect_tooltip = PRC_Sia_tootip
+		hidden_effect = {
+			SIA = {
+				leave_faction = yes
+				clr_country_flag = pdto_member
+			}
+			PRT = {
+				set_cosmetic_tag = PRC_sia
+				transfer_state = 289
+				transfer_state = 724
+				transfer_state = 890
+				load_oob = "SIA_reserves"
+				declare_war_on = {
+					target = SIA
+					type = civil_war
+				}
+			}
+			SIA = {
+				transfer_navy = {
+					target = PRT
+				}
+				transfer_units_fraction = {
+					target = PRT
+					size = 0.25
+				}
+				every_core_state = {
+					add_core_of = PRT
+				}
+			}
+			PRC = {
+				country_event = {
+					id = rd_for.41
+					days = 4
+				}
+				add_to_variable = {
+					CPC_frame = 2
+				}
+				clamp_variable = {
+					var = CPC_frame
+					min = 0
+					max = 100
+				}
+				add_to_variable = {
+					PRC_Lib_Int_Dir_Var = 1
+				}
+			}
+		}
+		add_to_variable = {
+			PRC_WLI_consumer_factor = -0.01
+		}
+		add_to_variable = {
+			PRC_WLI_industrial_factor = 0.01
+		}
+		add_to_variable = {
+			PRC_WLI_members_num = 1
+		}
+		add_to_variable = {
+			PRC_WLI_members_eco_cost = -10
+		}
+		add_to_variable = {
+			PRC_WLI_members_pp_cost = -5
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_thailand_communist
+		set_country_flag = { flag = RD_diplo_active_PRC_thailand_communist value = 1 days = 14 }
+		country_event = { id = rd_diplo_act.11 days = 14 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_laos_seize_power = {
 	add_political_power = -25
-	set_country_flag = RD_diplo_done_PRC_laos_seize_power
-	set_country_flag = { flag = RD_diplo_active_PRC_laos_seize_power value = 1 days = 7 }
-	hidden_effect = { country_event = { id = rd_diplo_act.12 days = 7 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		ROOT = {
+			set_autonomy = {
+				target = LAO
+				autonomous_state = autonomy_communist
+				freedom_level = 0.3
+			}
+		}
+		custom_effect_tooltip = PRC_Lao_tootip
+		hidden_effect = {
+			LAO = {
+				leave_faction = yes
+			}
+			LAO = {
+				clr_country_flag = pdto_member
+				set_country_flag = eadi_member
+				JAP_leave_PEC = yes
+				set_politics = {
+					ruling_party = communist
+					elections_allowed = no
+				}
+				set_cosmetic_tag = PRC_lao
+				promote_character = LAO_tonglun
+				set_popularities = {
+					communist = 100
+				}
+			}
+			PRC = {
+				add_to_faction = LAO
+				if = {
+					limit = {
+						has_dynamic_modifier = WLI_collective_army_modifier
+					}
+					LAO = {
+						add_dynamic_modifier = {
+							modifier = WLI_collective_army_modifier
+						}
+					}
+				}
+				if = {
+					limit = {
+						has_dynamic_modifier = WLI_economic_cooperation_modifier
+					}
+					LAO = {
+						add_dynamic_modifier = {
+							modifier = WLI_economic_cooperation_modifier
+						}
+					}
+				}
+				if = {
+					limit = {
+						has_dynamic_modifier = PRC_WLI_modifiers
+					}
+					LAO = {
+						add_dynamic_modifier = {
+							modifier = PRC_WLI_modifiers
+						}
+					}
+				}
+				add_to_variable = {
+					CPC_frame = 8
+				}
+				clamp_variable = {
+					var = CPC_frame
+					min = 0
+					max = 100
+				}
+				add_to_variable = {
+					PRC_Lib_Int_Dir_Var = 1
+				}
+			}
+			LAO = {
+				load_focus_tree = WLI_tree
+			}
+		}
+		add_to_variable = {
+			PRC_WLI_consumer_factor = -0.01
+		}
+		add_to_variable = {
+			PRC_WLI_industrial_factor = 0.01
+		}
+		add_to_variable = {
+			PRC_WLI_members_num = 1
+		}
+		add_to_variable = {
+			PRC_WLI_members_eco_cost = -10
+		}
+		add_to_variable = {
+			PRC_WLI_members_pp_cost = -5
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_laos_seize_power
+		set_country_flag = { flag = RD_diplo_active_PRC_laos_seize_power value = 1 days = 7 }
+		country_event = { id = rd_diplo_act.12 days = 7 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_khmer_rouge = {
 	add_political_power = -25
-	set_country_flag = RD_diplo_done_PRC_khmer_rouge
-	set_country_flag = { flag = RD_diplo_active_PRC_khmer_rouge value = 1 days = 15 }
-	hidden_effect = { country_event = { id = rd_diplo_act.13 days = 15 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		custom_effect_tooltip = PRC_Cam_tootip
+		ROOT = {
+			set_autonomy = {
+				target = CAM
+				autonomous_state = autonomy_communist
+				freedom_level = 0.3
+			}
+		}
+		hidden_effect = {
+			CAM = {
+				leave_faction = yes
+			}
+			CAM = {
+				load_focus_tree = WLI_tree
+				JAP_leave_PEC = yes
+				set_country_flag = eadi_member
+				clr_country_flag = pdto_member
+				set_cosmetic_tag = PRC_cam
+				set_party_name = {
+					ideology = communist
+					long_name = CAM_nationalist_party_long
+					name = CAM_nationalist_party
+				}
+				set_politics = {
+					ruling_party = communist
+					elections_allowed = no
+				}
+				set_popularities = {
+					totalitarian_socialist = 10
+					social_democrat = 10
+					libertarian_socialist = 10
+					communist = 70
+				}
+			}
+			PRC = {
+				add_to_faction = CAM
+				if = {
+					limit = {
+						has_dynamic_modifier = WLI_collective_army_modifier
+					}
+					CAM = {
+						add_dynamic_modifier = {
+							modifier = WLI_collective_army_modifier
+						}
+					}
+				}
+				if = {
+					limit = {
+						has_dynamic_modifier = WLI_economic_cooperation_modifier
+					}
+					CAM = {
+						add_dynamic_modifier = {
+							modifier = WLI_economic_cooperation_modifier
+						}
+					}
+				}
+				if = {
+					limit = {
+						has_dynamic_modifier = PRC_WLI_modifiers
+					}
+					CAM = {
+						add_dynamic_modifier = {
+							modifier = PRC_WLI_modifiers
+						}
+					}
+				}
+				add_to_variable = {
+					CPC_frame = 8
+				}
+				clamp_variable = {
+					var = CPC_frame
+					min = 0
+					max = 100
+				}
+				add_to_variable = {
+					PRC_Lib_Int_Dir_Var = 1
+				}
+			}
+			CAM = {
+				load_focus_tree = WLI_tree
+			}
+		}
+		add_to_variable = {
+			PRC_WLI_consumer_factor = -0.01
+		}
+		add_to_variable = {
+			PRC_WLI_industrial_factor = 0.01
+		}
+		add_to_variable = {
+			PRC_WLI_members_num = 1
+		}
+		add_to_variable = {
+			PRC_WLI_members_eco_cost = -10
+		}
+		add_to_variable = {
+			PRC_WLI_members_pp_cost = -5
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_khmer_rouge
+		set_country_flag = { flag = RD_diplo_active_PRC_khmer_rouge value = 1 days = 15 }
+		country_event = { id = rd_diplo_act.13 days = 15 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_PHIred_rebellion = {
 	add_political_power = -100
-	set_country_flag = RD_diplo_done_PRC_PHIred_rebellion
-	set_country_flag = { flag = RD_diplo_active_PRC_PHIred_rebellion value = 1 days = 35 }
-	hidden_effect = { country_event = { id = rd_diplo_act.14 days = 35 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		custom_effect_tooltip = PRC_PHIred_rebellion_tt
+		hidden_effect = {
+			if = {
+				limit = {
+					PHI = {
+						is_in_faction_with = JAP
+					}
+				}
+				PHI = {
+					leave_faction = yes
+				}
+			}
+			PHI = {
+				delete_unit = {
+				}
+			}
+			ROP = {
+				hidden_effect = {
+					every_state = {
+						limit = {
+							is_owned_by = PHI
+						}
+						add_core_of = ROP
+					}
+				}
+				set_politics = {
+					ruling_party = communist
+					elections_allowed = no
+				}
+				create_country_leader = {
+					name = "PHI_hesaixisong"
+					picture = "gfx/leaders/PHI_hesaixisong.png"
+					ideology = marxism_leninism
+				}
+				hidden_effect = {
+					set_popularities = {
+						communist = 100
+					}
+				}
+				transfer_state = 627
+				transfer_state = 628
+				add_state_core = 627
+				division_template = {
+					name = "Militia divisions"
+					is_locked = no
+					force_allow_recruiting = yes
+					regiments = {
+						militia = {
+							x = 0
+							y = 0
+						}
+						militia = {
+							x = 0
+							y = 1
+						}
+						militia = {
+							x = 0
+							y = 2
+						}
+						militia = {
+							x = 0
+							y = 3
+						}
+						militia = {
+							x = 0
+							y = 4
+						}
+					}
+					priority = 0
+				}
+				division_template = {
+					name = "Militia divisions"
+					is_locked = no
+					force_allow_recruiting = yes
+					regiments = {
+						militia = {
+							x = 0
+							y = 0
+						}
+						militia = {
+							x = 0
+							y = 1
+						}
+						militia = {
+							x = 0
+							y = 2
+						}
+						militia = {
+							x = 0
+							y = 3
+						}
+						militia = {
+							x = 0
+							y = 4
+						}
+					}
+					priority = 0
+				}
+				division_template = {
+					name = "Infantry Division"
+					is_locked = no
+					force_allow_recruiting = yes
+					regiments = {
+						motorized = { x = 0 y = 0 }
+						motorized = { x = 0 y = 1 }
+						motorized = { x = 0 y = 2 }
+						motorized = { x = 1 y = 0 }
+						motorized = { x = 1 y = 1 }
+						motorized = { x = 1 y = 2 }
+						artillery_brigade = { x = 1 y = 3 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						artillery = { x = 0 y = 1 }
+					}
+					priority = 0
+				}
+				capital_scope = {
+					create_unit = {
+						division = "division_template = \"Infantry Division\" start_experience_factor = 1 start_equipment_factor = 1.0"
+						owner = ROP
+						count = 15
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = infantry_equipment_1
+					amount = 10000
+					producer = PRC
+				}
+				add_equipment_to_stockpile = {
+					type = support_equipment_1
+					amount = 600
+					producer = PRC
+				}
+				declare_war_on = {
+					target = PHI
+					type = annex_everything
+				}
+			}
+		}
+		add_to_variable = {
+			PRC_WLI_consumer_factor = -0.01
+		}
+		add_to_variable = {
+			PRC_WLI_industrial_factor = 0.01
+		}
+		add_to_variable = {
+			PRC_WLI_members_num = 1
+		}
+		add_to_variable = {
+			PRC_WLI_members_eco_cost = -10
+		}
+		add_to_variable = {
+			PRC_WLI_members_pp_cost = -5
+		}
+		add_to_variable = {
+			CPC_frame = 2
+		}
+		clamp_variable = {
+			var = CPC_frame
+			min = 0
+			max = 100
+		}
+		add_to_variable = {
+			PRC_Lib_Int_Dir_Var = 1
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_PHIred_rebellion
+		set_country_flag = { flag = RD_diplo_active_PRC_PHIred_rebellion value = 1 days = 35 }
+		country_event = { id = rd_diplo_act.14 days = 35 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_fire_Kuala_Lumpur = {
 	add_political_power = -100
-	set_country_flag = RD_diplo_done_PRC_fire_Kuala_Lumpur
-	set_country_flag = { flag = RD_diplo_active_PRC_fire_Kuala_Lumpur value = 1 days = 35 }
-	hidden_effect = { country_event = { id = rd_diplo_act.15 days = 35 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		custom_effect_tooltip = PRC_Mal_tootip
+		hidden_effect = {
+			if = {
+				limit = {
+					MAL = {
+						is_in_faction_with = JAP
+					}
+				}
+				MAL = {
+					leave_faction = yes
+				}
+			}
+			SMA = {
+				hidden_effect = {
+					every_state = {
+						limit = {
+							is_owned_by = MAL
+						}
+						add_core_of = SMA
+					}
+				}
+				set_politics = {
+					ruling_party = communist
+					elections_allowed = no
+				}
+				create_country_leader = {
+					name = MAL_Husairi_bin_Ariffin
+					picture = GFX_MAL_Husairi_bin_Ariffin
+					ideology = marxism_leninism
+				}
+				hidden_effect = {
+					set_popularities = {
+						communist = 75
+						totalitarian_socialist = 25
+					}
+				}
+				transfer_state = 816
+				add_state_core = 816
+				transfer_state = 333
+				add_state_core = 333
+				transfer_state = 834
+				add_state_core = 834
+				division_template = {
+					name = "Militia divisions"
+					is_locked = no
+					force_allow_recruiting = yes
+					regiments = {
+						militia = {
+							x = 0
+							y = 0
+						}
+						militia = {
+							x = 0
+							y = 1
+						}
+						militia = {
+							x = 0
+							y = 2
+						}
+						militia = {
+							x = 0
+							y = 3
+						}
+						militia = {
+							x = 0
+							y = 4
+						}
+					}
+					priority = 0
+				}
+				division_template = {
+					name = "Infantry Division"
+					is_locked = no
+					force_allow_recruiting = yes
+					regiments = {
+						motorized = { x = 0 y = 0 }
+						motorized = { x = 0 y = 1 }
+						motorized = { x = 0 y = 2 }
+						motorized = { x = 1 y = 0 }
+						motorized = { x = 1 y = 1 }
+						motorized = { x = 1 y = 2 }
+						artillery_brigade = { x = 1 y = 3 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						artillery = { x = 0 y = 1 }
+					}
+					priority = 0
+				}
+				capital_scope = {
+					create_unit = {
+						division = "division_template = \"Infantry Division\" start_experience_factor = 1 start_equipment_factor = 1.0"
+						owner = SMA
+						count = 10
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = infantry_equipment_1
+					amount = 10000
+					producer = PRC
+				}
+				add_equipment_to_stockpile = {
+					type = support_equipment_1
+					amount = 600
+					producer = PRC
+				}
+				declare_war_on = {
+					target = MAL
+					type = annex_everything
+				}
+			}
+		}
+		add_to_variable = {
+			PRC_WLI_consumer_factor = -0.01
+		}
+		add_to_variable = {
+			PRC_WLI_industrial_factor = 0.01
+		}
+		add_to_variable = {
+			PRC_WLI_members_num = 1
+		}
+		add_to_variable = {
+			PRC_WLI_members_eco_cost = -10
+		}
+		add_to_variable = {
+			PRC_WLI_members_pp_cost = -5
+		}
+		add_to_variable = {
+			CPC_frame = 4
+		}
+		clamp_variable = {
+			var = CPC_frame
+			min = 0
+			max = 100
+		}
+		add_to_variable = {
+			PRC_Lib_Int_Dir_Var = 1
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_fire_Kuala_Lumpur
+		set_country_flag = { flag = RD_diplo_active_PRC_fire_Kuala_Lumpur value = 1 days = 35 }
+		country_event = { id = rd_diplo_act.15 days = 35 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_equator_awaken = {
 	add_political_power = -100
-	set_country_flag = RD_diplo_done_PRC_equator_awaken
-	set_country_flag = { flag = RD_diplo_active_PRC_equator_awaken value = 1 days = 35 }
-	hidden_effect = { country_event = { id = rd_diplo_act.16 days = 35 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		custom_effect_tooltip = PRC_equator_awaken_tt
+		hidden_effect = {
+			news_event = rd_war.76
+			if = {
+				limit = {
+					INS = {
+						is_in_faction_with = JAP
+					}
+				}
+				INS = {
+					leave_faction = yes
+				}
+			}
+			INS = {
+				delete_unit = {
+				}
+			}
+			SRI = {
+				hidden_effect = {
+					every_state = {
+						limit = {
+							is_owned_by = INS
+						}
+						add_core_of = SRI
+					}
+				}
+				set_politics = {
+					ruling_party = communist
+					elections_allowed = no
+				}
+				create_country_leader = {
+					name = INS_Dominggus_Oktavianus
+					picture = GFX_INS_Dominggus_Oktavianus
+					ideology = marxism_leninism
+				}
+				hidden_effect = {
+					set_popularities = {
+						communist = 50
+						totalitarian_socialist = 30
+						libertarian_socialist = 10
+						social_democrat = 10
+					}
+				}
+				transfer_state = 335
+				transfer_state = 667
+				transfer_state = 673
+				transfer_state = 668
+				transfer_state = 669
+				transfer_state = 738
+				transfer_state = 721
+				add_state_core = 667
+				set_state_controller = 334
+				division_template = {
+					name = "Militia divisions"
+					is_locked = no
+					force_allow_recruiting = yes
+					regiments = {
+						militia = {
+							x = 0
+							y = 0
+						}
+						militia = {
+							x = 0
+							y = 1
+						}
+						militia = {
+							x = 0
+							y = 2
+						}
+						militia = {
+							x = 0
+							y = 3
+						}
+						militia = {
+							x = 0
+							y = 4
+						}
+					}
+					priority = 0
+				}
+				division_template = {
+					name = "Infantry Division"
+					is_locked = no
+					force_allow_recruiting = yes
+					regiments = {
+						motorized = { x = 0 y = 0 }
+						motorized = { x = 0 y = 1 }
+						motorized = { x = 0 y = 2 }
+						motorized = { x = 1 y = 0 }
+						motorized = { x = 1 y = 1 }
+						motorized = { x = 1 y = 2 }
+						artillery_brigade = { x = 1 y = 3 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						artillery = { x = 0 y = 1 }
+					}
+					priority = 0
+				}
+				capital_scope = {
+					create_unit = {
+						division = "division_template = \"Infantry Division\" start_experience_factor = 1 start_equipment_factor = 1.0"
+						owner = SRI
+						count = 8
+					}
+				}
+				667 = {
+					create_unit = {
+						division = "division_template = \"Infantry Division\" start_experience_factor = 1 start_equipment_factor = 1.0"
+						owner = SRI
+						count = 1
+					}
+				}
+				721 = {
+					create_unit = {
+						division = "division_template = \"Infantry Division\" start_experience_factor = 1 start_equipment_factor = 1.0"
+						owner = SRI
+						count = 1
+					}
+				}
+				738 = {
+					create_unit = {
+						division = "division_template = \"Infantry Division\" start_experience_factor = 1 start_equipment_factor = 1.0"
+						owner = SRI
+						count = 1
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = infantry_equipment_1
+					amount = 10000
+					producer = PRC
+				}
+				add_equipment_to_stockpile = {
+					type = support_equipment_1
+					amount = 600
+					producer = PRC
+				}
+				declare_war_on = {
+					target = INS
+					type = annex_everything
+				}
+			}
+		}
+		add_to_variable = {
+			PRC_WLI_consumer_factor = -0.01
+		}
+		add_to_variable = {
+			PRC_WLI_industrial_factor = 0.01
+		}
+		add_to_variable = {
+			PRC_WLI_members_num = 1
+		}
+		add_to_variable = {
+			PRC_WLI_members_eco_cost = -10
+		}
+		add_to_variable = {
+			PRC_WLI_members_pp_cost = -5
+		}
+		add_to_variable = {
+			CPC_frame = 2
+		}
+		clamp_variable = {
+			var = CPC_frame
+			min = 0
+			max = 100
+		}
+		add_to_variable = {
+			PRC_Lib_Int_Dir_Var = 1
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_equator_awaken
+		set_country_flag = { flag = RD_diplo_active_PRC_equator_awaken value = 1 days = 35 }
+		country_event = { id = rd_diplo_act.16 days = 35 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_red_lion_city = {
 	add_political_power = -25
-	set_country_flag = RD_diplo_done_PRC_red_lion_city
-	set_country_flag = { flag = RD_diplo_active_PRC_red_lion_city value = 1 days = 15 }
-	hidden_effect = { country_event = { id = rd_diplo_act.17 days = 15 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		custom_effect_tooltip = PRC_Sig_tootip
+		ROOT = {
+			set_autonomy = {
+				target = SIG
+				autonomous_state = autonomy_communist
+				freedom_level = 0.3
+			}
+		}
+		hidden_effect = {
+			SIG = {
+				set_country_flag = eadi_member
+				clr_country_flag = pdto_member
+				load_focus_tree = WLI_tree
+				set_cosmetic_tag = PRC_repolice_gonh
+				create_country_leader = {
+					name = "新加坡人民委员会"
+					picture = "gfx/leaders/PRC/generals/PRC_lianm.png"
+					ideology = marxism_leninism
+				}
+				set_party_name = {
+					ideology = communist
+					long_name = SIG_nationalist_party_long
+					name = SIG_nationalist_party
+				}
+				set_politics = {
+					ruling_party = communist
+					elections_allowed = no
+				}
+				set_popularities = {
+					totalitarian_socialist = 10
+					social_democrat = 10
+					libertarian_socialist = 20
+					communist = 60
+				}
+			}
+			PRC = {
+				add_to_faction = SIG
+				if = {
+					limit = {
+						has_dynamic_modifier = WLI_collective_army_modifier
+					}
+					SIG = {
+						add_dynamic_modifier = {
+							modifier = WLI_collective_army_modifier
+						}
+					}
+				}
+				if = {
+					limit = {
+						has_dynamic_modifier = WLI_economic_cooperation_modifier
+					}
+					SIG = {
+						add_dynamic_modifier = {
+							modifier = WLI_economic_cooperation_modifier
+						}
+					}
+				}
+				if = {
+					limit = {
+						has_dynamic_modifier = PRC_WLI_modifiers
+					}
+					SIG = {
+						add_dynamic_modifier = {
+							modifier = PRC_WLI_modifiers
+						}
+					}
+				}
+				add_to_variable = {
+					CPC_frame = 4
+				}
+				clamp_variable = {
+					var = CPC_frame
+					min = 0
+					max = 100
+				}
+				add_to_variable = {
+					PRC_Lib_Int_Dir_Var = 1
+				}
+			}
+		}
+		add_to_variable = {
+			PRC_WLI_consumer_factor = -0.01
+		}
+		add_to_variable = {
+			PRC_WLI_industrial_factor = 0.01
+		}
+		add_to_variable = {
+			PRC_WLI_members_num = 1
+		}
+		add_to_variable = {
+			PRC_WLI_members_eco_cost = -10
+		}
+		add_to_variable = {
+			PRC_WLI_members_pp_cost = -5
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_red_lion_city
+		set_country_flag = { flag = RD_diplo_active_PRC_red_lion_city value = 1 days = 15 }
+		country_event = { id = rd_diplo_act.17 days = 15 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_iran_status_quo = {
 	add_political_power = -25
-	set_country_flag = RD_diplo_done_PRC_iran_status_quo
-	set_country_flag = { flag = RD_diplo_active_PRC_iran_status_quo value = 1 days = 35 }
-	hidden_effect = { country_event = { id = rd_diplo_act.18 days = 35 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		set_country_flag = IRA_quo_viewed
+		country_event = rd_for.54
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_iran_status_quo
+		set_country_flag = { flag = RD_diplo_active_PRC_iran_status_quo value = 1 days = 35 }
+		country_event = { id = rd_diplo_act.18 days = 35 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_coordinate_ira_leftie = {
 	add_political_power = -25
-	set_country_flag = RD_diplo_done_PRC_coordinate_ira_leftie
-	set_country_flag = { flag = RD_diplo_active_PRC_coordinate_ira_leftie value = 1 days = 35 }
-	hidden_effect = { country_event = { id = rd_diplo_act.19 days = 35 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		set_country_flag = IRA_leftie_coord
+		clr_country_flag = IRA_quo_viewed
+		PER = {
+			add_popularity = {
+				ideology = communist
+				popularity = 0.05
+			}
+			add_popularity = {
+				ideology = libertarian_socialist
+				popularity = 0.05
+			}
+		}
+		hidden_effect = {
+			country_event = {
+				id = rd_for.55
+				random_days = 5
+			}
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_coordinate_ira_leftie
+		set_country_flag = { flag = RD_diplo_active_PRC_coordinate_ira_leftie value = 1 days = 35 }
+		country_event = { id = rd_diplo_act.19 days = 35 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_ira_common_front = {
 	add_political_power = -25
-	set_country_flag = RD_diplo_done_PRC_ira_common_front
-	set_country_flag = { flag = RD_diplo_active_PRC_ira_common_front value = 1 days = 35 }
-	hidden_effect = { country_event = { id = rd_diplo_act.20 days = 35 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		set_country_flag = IRA_leftie_coord
+		PER = {
+			add_popularity = {
+				ideology = conservative
+				popularity = -0.1
+			}
+			add_stability = -0.1
+			add_war_support = -0.1
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_ira_common_front
+		set_country_flag = { flag = RD_diplo_active_PRC_ira_common_front value = 1 days = 35 }
+		country_event = { id = rd_diplo_act.20 days = 35 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_break_the_chains = {
 	add_political_power = -25
-	set_country_flag = RD_diplo_done_PRC_break_the_chains
-	set_country_flag = { flag = RD_diplo_active_PRC_break_the_chains value = 1 days = 35 }
-	hidden_effect = { country_event = { id = rd_diplo_act.21 days = 35 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		country_event = rd_for.60
+		hidden_effect = {
+			every_country = {
+				limit = {
+					PER = {
+						is_puppet_of = PREV
+					}
+				}
+				end_puppet = PER
+				PER = {
+					leave_faction = yes
+				}
+			}
+			every_country = {
+				limit = {
+					IRQ = {
+						is_puppet_of = PREV
+					}
+				}
+				end_puppet = IRQ
+				IRQ = {
+					leave_faction = yes
+				}
+			}
+		}
+		PER = {
+			dismantle_faction = yes
+			every_controlled_state = {
+				add_core_of = CPP
+			}
+			transfer_units_fraction = {
+				target = CPP
+				size = 0.7
+			}
+		}
+		CPP = {
+			transfer_state = 266
+			transfer_state = 410
+			transfer_state = 411
+			transfer_state = 412
+			transfer_state = 413
+			hidden_effect = {
+				load_oob = "PER_2020"
+			}
+			declare_war_on = {
+				target = PER
+				type = civil_war
+			}
+			declare_war_on = {
+				target = IRQ
+				type = annex_everything
+			}
+			declare_war_on = {
+				target = FIA
+				type = annex_everything
+			}
+			declare_war_on = {
+				target = BUK
+				type = annex_everything
+			}
+			declare_war_on = {
+				target = ABK
+				type = annex_everything
+			}
+		}
+		add_to_variable = {
+			CPC_frame = 5
+		}
+		clamp_variable = {
+			var = CPC_frame
+			min = 0
+			max = 100
+		}
+		add_to_variable = {
+			PRC_Lib_Int_Dir_Var = 1
+		}
+		hidden_effect = {
+			CUB = {
+				activate_mission = PER_CPP_IRQ_mission
+			}
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_break_the_chains
+		set_country_flag = { flag = RD_diplo_active_PRC_break_the_chains value = 1 days = 35 }
+		country_event = { id = rd_diplo_act.21 days = 35 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_free_Palestine = {
 	add_political_power = -15
-	set_country_flag = RD_diplo_done_PRC_free_Palestine
 	add_to_variable = {
 		CPC_frame = 3
 	}
@@ -230,49 +1489,186 @@ RD_diplo_exec_PRC_free_Palestine = {
 	add_to_variable = {
 		PRC_Lib_Int_Dir_Var = 1
 	}
-	set_country_flag = { flag = RD_diplo_active_PRC_free_Palestine value = 1 days = 1 }
 	add_timed_idea = { idea = RD_diplo_mod_PRC_free_Palestine days = 1 }
-	hidden_effect = { country_event = { id = rd_diplo_act.22 days = 1 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_free_Palestine
+		set_country_flag = { flag = RD_diplo_active_PRC_free_Palestine value = 1 days = 1 }
+		country_event = { id = rd_diplo_act.22 days = 1 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRK_find_the_gap = {
 	add_political_power = -30
-	set_country_flag = RD_diplo_done_PRK_find_the_gap
-	set_country_flag = { flag = RD_diplo_active_PRK_find_the_gap value = 1 days = 20 }
-	hidden_effect = { country_event = { id = rd_diplo_act.23 days = 20 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		custom_effect_tooltip = PRK_find_the_gap_tt
+		set_country_flag = PRK_find_the_gap_flag
+		add_to_variable = {
+			PRK_executed_decisions = 1
+		}
+		every_state = {
+			limit = {
+				OR = {
+					state = 527
+					state = 875
+				}
+			}
+			set_demilitarized_zone = yes
+		}
+		news_event = rd_war.49
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRK_find_the_gap
+		set_country_flag = { flag = RD_diplo_active_PRK_find_the_gap value = 1 days = 20 }
+		country_event = { id = rd_diplo_act.23 days = 20 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRK_stir_up_trouble = {
-	set_country_flag = RD_diplo_done_PRK_stir_up_trouble
 	add_command_power = -25
 	add_equipment_to_stockpile = {
 		type = infantry_equipment
 		amount = -2000
 	}
-	set_country_flag = { flag = RD_diplo_active_PRK_stir_up_trouble value = 1 days = 20 }
-	hidden_effect = { country_event = { id = rd_diplo_act.24 days = 20 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		add_to_variable = {
+			PRK_executed_decisions = 1
+		}
+		custom_effect_tooltip = PRK_stir_up_trouble_tt
+		set_country_flag = PRK_stir_up_trouble_flag
+		every_state = {
+			limit = {
+				OR = {
+					state = 1050
+					state = 874
+					state = 873
+				}
+			}
+			set_demilitarized_zone = yes
+		}
+		country_event = rd_war.50
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRK_stir_up_trouble
+		set_country_flag = { flag = RD_diplo_active_PRK_stir_up_trouble value = 1 days = 20 }
+		country_event = { id = rd_diplo_act.24 days = 20 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRK_aid_to_korean_insurgents = {
-	set_country_flag = RD_diplo_done_PRK_aid_to_korean_insurgents
-	set_country_flag = { flag = RD_diplo_active_PRK_aid_to_korean_insurgents value = 1 days = 20 }
-	hidden_effect = { country_event = { id = rd_diplo_act.25 days = 20 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		add_to_variable = {
+			PRK_executed_decisions = 1
+		}
+		custom_effect_tooltip = PRK_aid_to_korean_insurgents_tt
+		PRK = {
+			create_country_leader = {
+				name = "朝鲜人民代表大会"
+				desc = "POLITICS_CHAOXIAN_DESC"
+				picture = "gfx/leaders/PRC/generals/PRC_lianm.png"
+				ideology = left_wing_junta
+			}
+			remove_ideas = {
+				PRK_heavy_sanctions_idea
+				PRK_Total_Control_idea
+				PRK_Kim_Jae_ryong_hog
+				PRK_Ri_Yong_ho_for
+				PRK_O_Su_yong_eco
+				PRK_Jong_Kyong_thaek_sec
+				PRK_Choe_Pu_Il_int
+			}
+			set_party_name = {
+				ideology = totalitarian_socialist
+				long_name = PRK_nationalist_party_new_left_long
+				name = PRK_nationalist_party_new_left
+			}
+			set_cosmetic_tag = PRK_rev
+			inherit_technology = PRC
+			hidden_effect = {
+				set_technology = {
+					suicide_drone_tech1 = 0
+					suicide_drone_tech2 = 0
+					base_ballistic_missile = 0
+					improved_ballistic_missile = 0
+					base_cruise_antiship_missile = 0
+					improved_cruise_antiship_missile = 0
+					base_sam_missile = 0
+					Nuclear_Missiles = 0
+				}
+			}
+			remove_ideas = PRK_chaotic_atmosphere
+			every_owned_state = {
+				limit = {
+					is_demilitarized_zone = yes
+				}
+				set_demilitarized_zone = no
+			}
+		}
+		add_to_variable = {
+			CPC_frame = 4
+		}
+		clamp_variable = {
+			var = CPC_frame
+			min = 0
+			max = 100
+		}
+		news_event = rd_war.51
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRK_aid_to_korean_insurgents
+		set_country_flag = { flag = RD_diplo_active_PRK_aid_to_korean_insurgents value = 1 days = 20 }
+		country_event = { id = rd_diplo_act.25 days = 20 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_DPRK_industry = {
-	set_country_flag = { flag = RD_diplo_active_PRC_DPRK_industry value = 1 days = 28 }
 	add_timed_idea = { idea = RD_diplo_mod_PRC_DPRK_industry days = 28 }
-	hidden_effect = { country_event = { id = rd_diplo_act.26 days = 28 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		PRK = {
+			add_offsite_building = {
+				type = industrial_complex
+				level = 1
+			}
+			set_temp_variable = {
+				var = industrial_development_var_temp
+				value = 0.03
+			}
+			add_industrial_development = yes
+		}
+		add_to_variable = {
+			CPC_frame = 1
+		}
+		clamp_variable = {
+			var = CPC_frame
+			min = 0
+			max = 100
+		}
+		add_to_variable = {
+			PRC_Lib_Int_Dir_Var = 1
+		}
+	}
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_PRC_DPRK_industry value = 1 days = 28 }
+		country_event = { id = rd_diplo_act.26 days = 28 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_DPRK_mechanized = {
@@ -341,83 +1737,585 @@ RD_diplo_exec_PRC_DPRK_mechanized = {
 			}
 		}
 	}
-	set_country_flag = { flag = RD_diplo_active_PRC_DPRK_mechanized value = 1 days = 15 }
-	hidden_effect = { country_event = { id = rd_diplo_act.27 days = 15 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		country_event = {
+			id = china.1716
+		}
+	}
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_PRC_DPRK_mechanized value = 1 days = 15 }
+		country_event = { id = rd_diplo_act.27 days = 15 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_DPRK_arms = {
 	add_political_power = -50
-	set_country_flag = { flag = RD_diplo_active_PRC_DPRK_arms value = 1 days = 20 }
-	hidden_effect = { country_event = { id = rd_diplo_act.28 days = 20 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		PRK = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 8550
+				producer = PRC
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment
+				amount = 1050
+				producer = PRC
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment
+				amount = 995
+				producer = PRC
+			}
+			add_equipment_to_stockpile = {
+				type = motorized_equipment
+				amount = 995
+				producer = PRC
+			}
+			set_temp_variable = {
+				var = military_development_var_temp
+				value = 0.25
+			}
+			add_military_development = yes
+		}
+		add_to_variable = {
+			CPC_frame = 1
+		}
+		clamp_variable = {
+			var = CPC_frame
+			min = 0
+			max = 100
+		}
+		add_to_variable = {
+			PRC_Lib_Int_Dir_Var = 1
+		}
+	}
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_PRC_DPRK_arms value = 1 days = 20 }
+		country_event = { id = rd_diplo_act.28 days = 20 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_red_bhutan = {
 	add_political_power = -50
-	set_country_flag = RD_diplo_done_PRC_red_bhutan
-	set_country_flag = { flag = RD_diplo_active_PRC_red_bhutan value = 1 days = 28 }
-	hidden_effect = { country_event = { id = rd_diplo_act.29 days = 28 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		custom_effect_tooltip = PRC_Bhu_tootip
+		ROOT = {
+			set_autonomy = {
+				target = BHU
+				autonomous_state = autonomy_communist
+				freedom_level = 0.3
+			}
+		}
+		hidden_effect = {
+			PRC = {
+				add_to_faction = BHU
+				if = {
+					limit = {
+						has_dynamic_modifier = WLI_collective_army_modifier
+					}
+					BHU = {
+						add_dynamic_modifier = {
+							modifier = WLI_collective_army_modifier
+						}
+					}
+				}
+				if = {
+					limit = {
+						has_dynamic_modifier = WLI_economic_cooperation_modifier
+					}
+					BHU = {
+						add_dynamic_modifier = {
+							modifier = WLI_economic_cooperation_modifier
+						}
+					}
+				}
+				if = {
+					limit = {
+						has_dynamic_modifier = PRC_WLI_modifiers
+					}
+					BHU = {
+						add_dynamic_modifier = {
+							modifier = PRC_WLI_modifiers
+						}
+					}
+				}
+				add_to_variable = {
+					CPC_frame = 1
+				}
+				clamp_variable = {
+					var = CPC_frame
+					min = 0
+					max = 100
+				}
+				add_to_variable = {
+					PRC_Lib_Int_Dir_Var = 1
+				}
+			}
+			BHU = {
+				set_country_flag = eadi_member
+				clr_country_flag = pdto_member
+				set_cosmetic_tag = PRC_repolice_gonh
+				load_focus_tree = WLI_tree
+				set_party_name = {
+					ideology = communist
+					long_name = BHU_nationalist_party_long
+					name = BHU_nationalist_party
+				}
+				set_politics = {
+					ruling_party = communist
+					elections_allowed = no
+				}
+				JAP_leave_PEC = yes
+				set_popularities = {
+					totalitarian_socialist = 10
+					social_democrat = 10
+					libertarian_socialist = 20
+					communist = 10
+				}
+			}
+		}
+		add_to_variable = {
+			PRC_WLI_consumer_factor = -0.01
+		}
+		add_to_variable = {
+			PRC_WLI_industrial_factor = 0.01
+		}
+		add_to_variable = {
+			PRC_WLI_members_num = 1
+		}
+		add_to_variable = {
+			PRC_WLI_members_eco_cost = -10
+		}
+		add_to_variable = {
+			PRC_WLI_members_pp_cost = -5
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_red_bhutan
+		set_country_flag = { flag = RD_diplo_active_PRC_red_bhutan value = 1 days = 28 }
+		country_event = { id = rd_diplo_act.29 days = 28 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_red_nepal = {
 	add_political_power = -10
-	set_country_flag = RD_diplo_done_PRC_red_nepal
-	set_country_flag = { flag = RD_diplo_active_PRC_red_nepal value = 1 days = 14 }
-	hidden_effect = { country_event = { id = rd_diplo_act.30 days = 14 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		custom_effect_tooltip = PRC_Nep_tootip
+		ROOT = {
+			set_autonomy = {
+				target = NEP
+				autonomous_state = autonomy_communist
+				freedom_level = 0.3
+			}
+			add_to_variable = {
+				CPC_frame = 2
+			}
+			clamp_variable = {
+				var = CPC_frame
+				min = 0
+				max = 100
+			}
+			add_to_variable = {
+				PRC_Lib_Int_Dir_Var = 1
+			}
+		}
+		hidden_effect = {
+			NEP = {
+				set_country_flag = eadi_member
+				clr_country_flag = pdto_member
+				set_cosmetic_tag = PRC_repolice_gonh
+				load_focus_tree = WLI_tree
+				PRC = {
+					add_to_faction = NEP
+					if = {
+						limit = {
+							has_dynamic_modifier = WLI_collective_army_modifier
+						}
+						NEP = {
+							add_dynamic_modifier = {
+								modifier = WLI_collective_army_modifier
+							}
+						}
+					}
+					if = {
+						limit = {
+							has_dynamic_modifier = WLI_economic_cooperation_modifier
+						}
+						NEP = {
+							add_dynamic_modifier = {
+								modifier = WLI_economic_cooperation_modifier
+							}
+						}
+					}
+					if = {
+						limit = {
+							has_dynamic_modifier = PRC_WLI_modifiers
+						}
+						NEP = {
+							add_dynamic_modifier = {
+								modifier = PRC_WLI_modifiers
+							}
+						}
+					}
+				}
+				promote_character = NEP_jilan
+				set_politics = {
+					ruling_party = totalitarian_socialist
+					elections_allowed = no
+				}
+				add_popularity = {
+					ideology = totalitarian_socialist
+					popularity = 0.1
+				}
+				set_party_name = {
+					ideology = totalitarian_socialist
+					long_name = NEP_neo_totalitarian_socialist_party_long
+					name = NEP_neo_totalitarian_socialist_party_long
+				}
+			}
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_red_nepal
+		set_country_flag = { flag = RD_diplo_active_PRC_red_nepal value = 1 days = 14 }
+		country_event = { id = rd_diplo_act.30 days = 14 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_invite_SriLanka = {
 	add_political_power = -50
-	set_country_flag = RD_diplo_done_PRC_invite_SriLanka
-	set_country_flag = { flag = RD_diplo_active_PRC_invite_SriLanka value = 1 days = 28 }
-	hidden_effect = { country_event = { id = rd_diplo_act.31 days = 28 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		ROOT = {
+			set_autonomy = {
+				target = SRL
+				autonomous_state = autonomy_communist
+				freedom_level = 0.3
+			}
+			add_to_variable = {
+				CPC_frame = 2
+			}
+			clamp_variable = {
+				var = CPC_frame
+				min = 0
+				max = 100
+			}
+			add_to_variable = {
+				PRC_Lib_Int_Dir_Var = 1
+			}
+		}
+		SRL = {
+			create_country_leader = {
+				name = SRL_premakumar_gunaratnam
+				picture = "gfx/leaders/SRL_premakumar_gunaratnam.png"
+				ideology = marxism_leninism
+			}
+			set_party_name = {
+				ideology = communist
+				long_name = NEP_neo_communist_party_long
+				name = NEP_neo_communist_party_long
+			}
+		}
+		custom_effect_tooltip = PRC_Srl_tootip
+		hidden_effect = {
+			SRL = {
+				set_country_flag = eadi_member
+				clr_country_flag = pdto_member
+				remove_ideas = {
+					SRL_economic_ruin_idea
+					commonwealth_of_nations_member
+				}
+				add_timed_idea = {
+					idea = SRL_economic_ruin_idea
+					days = 120
+				}
+				set_cosmetic_tag = PRC_repolice_gonh
+				set_politics = {
+					ruling_party = communist
+					elections_allowed = no
+				}
+				set_popularities = {
+					totalitarian_socialist = 10
+					social_democrat = 10
+					libertarian_socialist = 20
+					communist = 60
+				}
+				JAP_leave_PEC = yes
+				load_focus_tree = WLI_tree
+			}
+			add_to_faction = SRL
+			if = {
+				limit = {
+					has_dynamic_modifier = WLI_collective_army_modifier
+				}
+				SRL = {
+					add_dynamic_modifier = {
+						modifier = WLI_collective_army_modifier
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_dynamic_modifier = WLI_economic_cooperation_modifier
+				}
+				SRL = {
+					add_dynamic_modifier = {
+						modifier = WLI_economic_cooperation_modifier
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_dynamic_modifier = PRC_WLI_modifiers
+				}
+				SRL = {
+					add_dynamic_modifier = {
+						modifier = PRC_WLI_modifiers
+					}
+				}
+			}
+		}
+		add_to_variable = {
+			PRC_WLI_consumer_factor = -0.01
+		}
+		add_to_variable = {
+			PRC_WLI_industrial_factor = 0.01
+		}
+		add_to_variable = {
+			PRC_WLI_members_num = 1
+		}
+		add_to_variable = {
+			PRC_WLI_members_eco_cost = -10
+		}
+		add_to_variable = {
+			PRC_WLI_members_pp_cost = -5
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_invite_SriLanka
+		set_country_flag = { flag = RD_diplo_active_PRC_invite_SriLanka value = 1 days = 28 }
+		country_event = { id = rd_diplo_act.31 days = 28 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_Promote_Laheer = {
 	add_political_power = -25
-	set_country_flag = RD_diplo_done_PRC_Promote_Laheer
-	set_country_flag = { flag = RD_diplo_active_PRC_Promote_Laheer value = 1 days = 25 }
-	hidden_effect = { country_event = { id = rd_diplo_act.32 days = 25 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		set_country_flag = PAK_Laheer
+		PAK = {
+			add_popularity = {
+				ideology = communist
+				popularity = 0.075
+			}
+			add_popularity = {
+				ideology = libertarian_socialist
+				popularity = 0.05
+			}
+			add_popularity = {
+				ideology = totalitarian_socialist
+				popularity = 0.05
+			}
+			add_popularity = {
+				ideology = social_democrat
+				popularity = 0.05
+			}
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_Promote_Laheer
+		set_country_flag = { flag = RD_diplo_active_PRC_Promote_Laheer value = 1 days = 25 }
+		country_event = { id = rd_diplo_act.32 days = 25 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_PAK_People_Front = {
 	add_political_power = -25
-	set_country_flag = RD_diplo_done_PRC_PAK_People_Front
-	set_country_flag = { flag = RD_diplo_active_PRC_PAK_People_Front value = 1 days = 30 }
-	hidden_effect = { country_event = { id = rd_diplo_act.33 days = 30 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		PAK = {
+			add_popularity = {
+				ideology = communist
+				popularity = 0.075
+			}
+			add_popularity = {
+				ideology = libertarian_socialist
+				popularity = 0.05
+			}
+			add_popularity = {
+				ideology = social_democrat
+				popularity = 0.05
+			}
+		}
+		add_to_variable = {
+			CPC_frame = 2
+		}
+		clamp_variable = {
+			var = CPC_frame
+			min = 0
+			max = 100
+		}
+		add_to_variable = {
+			PRC_Lib_Int_Dir_Var = 1
+		}
+		set_country_flag = PRC_PAK_People_Front_flag
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_PAK_People_Front
+		set_country_flag = { flag = RD_diplo_active_PRC_PAK_People_Front value = 1 days = 30 }
+		country_event = { id = rd_diplo_act.33 days = 30 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_PAK_advocation_to_teens = {
 	add_political_power = -25
-	set_country_flag = { flag = RD_diplo_active_PRC_PAK_advocation_to_teens value = 1 days = 30 }
-	hidden_effect = { country_event = { id = rd_diplo_act.34 days = 30 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		set_country_flag = PAK_teen_advocated
+		PAK = {
+			add_stability = -0.03
+			add_popularity = {
+				ideology = communist
+				popularity = 0.05
+			}
+		}
+	}
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_PRC_PAK_advocation_to_teens value = 1 days = 30 }
+		country_event = { id = rd_diplo_act.34 days = 30 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_unite_PAK = {
 	add_political_power = -15
-	set_country_flag = RD_diplo_done_PRC_unite_PAK
 	hidden_effect = {
 		country_event = rd_for.49
 	}
-	set_country_flag = { flag = RD_diplo_active_PRC_unite_PAK value = 1 days = 50 }
-	hidden_effect = { country_event = { id = rd_diplo_act.35 days = 50 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		custom_effect_tooltip = PRC_Pak_tootip
+		hidden_effect = {
+			country_event = rd_for.50
+			ROOT = {
+				set_autonomy = {
+					target = PAK
+					autonomous_state = autonomy_communist
+					freedom_level = 0.3
+				}
+			}
+			PRC = {
+				add_to_faction = PAK
+				if = {
+					limit = {
+						has_dynamic_modifier = WLI_collective_army_modifier
+					}
+					PAK = {
+						add_dynamic_modifier = {
+							modifier = WLI_collective_army_modifier
+						}
+					}
+				}
+				if = {
+					limit = {
+						has_dynamic_modifier = WLI_economic_cooperation_modifier
+					}
+					PAK = {
+						add_dynamic_modifier = {
+							modifier = WLI_economic_cooperation_modifier
+						}
+					}
+				}
+				if = {
+					limit = {
+						has_dynamic_modifier = PRC_WLI_modifiers
+					}
+					PAK = {
+						add_dynamic_modifier = {
+							modifier = PRC_WLI_modifiers
+						}
+					}
+				}
+				add_to_variable = {
+					CPC_frame = 4
+				}
+				clamp_variable = {
+					var = CPC_frame
+					min = 0
+					max = 100
+				}
+				add_to_variable = {
+					PRC_Lib_Int_Dir_Var = 1
+				}
+			}
+			PAK = {
+				load_focus_tree = WLI_tree
+				remove_ideas = PAK_fervent_nationalism
+				remove_ideas = commonwealth_of_nations_member
+				set_cosmetic_tag = PAK_name
+				set_politics = {
+					ruling_party = communist
+					last_election = 2019.3.24
+					election_frequency = 48
+					elections_allowed = yes
+				}
+				create_country_leader = {
+					name = PAK_Imdar_Kazi
+					picture = GFX_PAK_Imdar_Kazi
+					ideology = marxism_leninism
+				}
+				add_popularity = {
+					ideology = totalitarian_socialist
+					popularity = 0.1
+				}
+				add_popularity = {
+					ideology = libertarian_socialist
+					popularity = 0.1
+				}
+				add_popularity = {
+					ideology = communist
+					popularity = 0.1
+				}
+				clr_country_flag = Pakistan_selected
+			}
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_unite_PAK
+		set_country_flag = { flag = RD_diplo_active_PRC_unite_PAK value = 1 days = 50 }
+		country_event = { id = rd_diplo_act.35 days = 50 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_PAK_industry = {
@@ -472,10 +2370,13 @@ RD_diplo_exec_PRC_PAK_industry = {
 			}
 		}
 	}
-	set_country_flag = { flag = RD_diplo_active_PRC_PAK_industry value = 1 days = 35 }
-	hidden_effect = { country_event = { id = rd_diplo_act.36 days = 35 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_PRC_PAK_industry value = 1 days = 35 }
+		country_event = { id = rd_diplo_act.36 days = 35 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_invest_pakistan_military = {
@@ -510,10 +2411,13 @@ RD_diplo_exec_PRC_invest_pakistan_military = {
 			}
 		}
 	}
-	set_country_flag = { flag = RD_diplo_active_PRC_invest_pakistan_military value = 1 days = 35 }
-	hidden_effect = { country_event = { id = rd_diplo_act.37 days = 35 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_PRC_invest_pakistan_military value = 1 days = 35 }
+		country_event = { id = rd_diplo_act.37 days = 35 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_invest_pakistan_industry = {
@@ -573,10 +2477,13 @@ RD_diplo_exec_PRC_invest_pakistan_industry = {
 		}
 		add_industrial_development = yes
 	}
-	set_country_flag = { flag = RD_diplo_active_PRC_invest_pakistan_industry value = 1 days = 35 }
-	hidden_effect = { country_event = { id = rd_diplo_act.38 days = 35 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_PRC_invest_pakistan_industry value = 1 days = 35 }
+		country_event = { id = rd_diplo_act.38 days = 35 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_train_pakistan_army = {
@@ -620,198 +2527,923 @@ RD_diplo_exec_PRC_train_pakistan_army = {
 			producer = PRC
 		}
 	}
-	set_country_flag = { flag = RD_diplo_active_PRC_train_pakistan_army value = 1 days = 35 }
-	hidden_effect = { country_event = { id = rd_diplo_act.39 days = 35 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_PRC_train_pakistan_army value = 1 days = 35 }
+		country_event = { id = rd_diplo_act.39 days = 35 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_bangladesh_revolution = {
 	add_political_power = -25
-	set_country_flag = RD_diplo_done_PRC_bangladesh_revolution
-	set_country_flag = { flag = RD_diplo_active_PRC_bangladesh_revolution value = 1 days = 15 }
-	hidden_effect = { country_event = { id = rd_diplo_act.40 days = 15 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		ROOT = {
+			set_autonomy = {
+				target = BAN
+				autonomous_state = autonomy_communist
+				freedom_level = 0.3
+			}
+		}
+		custom_effect_tooltip = PRC_Ban_tootip
+		hidden_effect = {
+			BAN = {
+				remove_ideas = commonwealth_of_nations_member
+				set_cosmetic_tag = PRC_repolice_gonh
+				set_politics = {
+					ruling_party = communist
+					elections_allowed = no
+				}
+				create_country_leader = {
+					name = "孟加拉人民委员会"
+					picture = "gfx/leaders/PRC/generals/PRC_lianm.png"
+					ideology = marxism_leninism
+				}
+				set_politics = {
+					ruling_party = communist
+					elections_allowed = no
+				}
+				set_popularities = {
+					totalitarian_socialist = 10
+					social_democrat = 10
+					libertarian_socialist = 20
+					communist = 10
+				}
+				JAP_leave_PEC = yes
+				load_focus_tree = WLI_tree
+			}
+			PRC = {
+				add_to_faction = BAN
+				if = {
+					limit = {
+						has_dynamic_modifier = WLI_collective_army_modifier
+					}
+					BAN = {
+						add_dynamic_modifier = {
+							modifier = WLI_collective_army_modifier
+						}
+					}
+				}
+				if = {
+					limit = {
+						has_dynamic_modifier = WLI_economic_cooperation_modifier
+					}
+					BAN = {
+						add_dynamic_modifier = {
+							modifier = WLI_economic_cooperation_modifier
+						}
+					}
+				}
+				if = {
+					limit = {
+						has_dynamic_modifier = PRC_WLI_modifiers
+					}
+					BAN = {
+						add_dynamic_modifier = {
+							modifier = PRC_WLI_modifiers
+						}
+					}
+				}
+				add_to_variable = {
+					CPC_frame = 3
+				}
+				clamp_variable = {
+					var = CPC_frame
+					min = 0
+					max = 100
+				}
+				add_to_variable = {
+					PRC_Lib_Int_Dir_Var = 1
+				}
+			}
+		}
+		add_to_variable = {
+			PRC_WLI_consumer_factor = -0.01
+		}
+		add_to_variable = {
+			PRC_WLI_industrial_factor = 0.01
+		}
+		add_to_variable = {
+			PRC_WLI_members_num = 1
+		}
+		add_to_variable = {
+			PRC_WLI_members_eco_cost = -10
+		}
+		add_to_variable = {
+			PRC_WLI_members_pp_cost = -5
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_bangladesh_revolution
+		set_country_flag = { flag = RD_diplo_active_PRC_bangladesh_revolution value = 1 days = 15 }
+		country_event = { id = rd_diplo_act.40 days = 15 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_RAJ_clear_bad_mind = {
 	add_political_power = -50
-	set_country_flag = { flag = RD_diplo_active_PRC_RAJ_clear_bad_mind value = 1 days = 50 }
-	hidden_effect = { country_event = { id = rd_diplo_act.41 days = 50 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		RAJ = {
+			add_popularity = {
+				ideology = communist
+				popularity = 0.05
+			}
+		}
+	}
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_PRC_RAJ_clear_bad_mind value = 1 days = 50 }
+		country_event = { id = rd_diplo_act.41 days = 50 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_reunite_india = {
 	add_political_power = -100
-	set_country_flag = RD_diplo_done_PRC_reunite_india
 	set_country_flag = PRC_reunite_red_india
-	set_country_flag = { flag = RD_diplo_active_PRC_reunite_india value = 1 days = 56 }
-	hidden_effect = { country_event = { id = rd_diplo_act.42 days = 56 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		custom_effect_tooltip = PRC_ina_1
+		diplomatic_relation = {
+			country = NAX
+			relation = non_aggression_pact
+			active = yes
+		}
+		add_political_power = 15
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_reunite_india
+		set_country_flag = { flag = RD_diplo_active_PRC_reunite_india value = 1 days = 56 }
+		country_event = { id = rd_diplo_act.42 days = 56 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_india_maoism = {
 	add_political_power = -50
-	set_country_flag = { flag = RD_diplo_active_PRC_india_maoism value = 1 days = 28 }
-	hidden_effect = { country_event = { id = rd_diplo_act.43 days = 28 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		custom_effect_tooltip = PRC_ina
+		add_to_variable = {
+			PRC_india_maoism_count = 1
+		}
+		add_to_variable = {
+			CPC_frame = 1
+		}
+		clamp_variable = {
+			var = CPC_frame
+			min = 0
+			max = 100
+		}
+		add_to_variable = {
+			PRC_Lib_Int_Dir_Var = 1
+		}
+	}
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_PRC_india_maoism value = 1 days = 28 }
+		country_event = { id = rd_diplo_act.43 days = 28 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_AFG_commies = {
 	add_political_power = -25
-	set_country_flag = RD_diplo_done_PRC_AFG_commies
-	set_country_flag = { flag = RD_diplo_active_PRC_AFG_commies value = 1 days = 50 }
-	hidden_effect = { country_event = { id = rd_diplo_act.44 days = 50 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		set_country_flag = AFG_commies_flag
+		TAL = {
+			add_popularity = {
+				ideology = communist
+				popularity = 0.05
+			}
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_AFG_commies
+		set_country_flag = { flag = RD_diplo_active_PRC_AFG_commies value = 1 days = 50 }
+		country_event = { id = rd_diplo_act.44 days = 50 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_AFG_internal_conflict = {
 	add_political_power = -30
-	set_country_flag = RD_diplo_done_PRC_AFG_internal_conflict
 	country_event = {
 		id = rd_for.52
 		days = 3
 	}
-	set_country_flag = { flag = RD_diplo_active_PRC_AFG_internal_conflict value = 1 days = 30 }
-	hidden_effect = { country_event = { id = rd_diplo_act.45 days = 30 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		clr_country_flag = AFG_commies_flag
+		set_country_flag = AFG_conflict_boiling
+		TAL = {
+			add_stability = -0.05
+			add_popularity = {
+				ideology = communist
+				popularity = 0.05
+			}
+			add_popularity = {
+				ideology = libertarian_socialist
+				popularity = 0.05
+			}
+			add_popularity = {
+				ideology = social_democrat
+				popularity = 0.05
+			}
+			effect_tooltip = {
+				set_party_name = {
+					ideology = communist
+					long_name = TAL_communist_party_a
+					name = TAL_communist_party_a
+				}
+			}
+		}
+		add_to_variable = {
+			CPC_frame = 1
+		}
+		clamp_variable = {
+			var = CPC_frame
+			min = 0
+			max = 100
+		}
+		add_to_variable = {
+			PRC_Lib_Int_Dir_Var = 1
+		}
+		country_event = {
+			id = rd_for.53
+			days = 7
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_AFG_internal_conflict
+		set_country_flag = { flag = RD_diplo_active_PRC_AFG_internal_conflict value = 1 days = 30 }
+		country_event = { id = rd_diplo_act.45 days = 30 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_spring_thunder = {
 	add_political_power = -25
-	set_country_flag = RD_diplo_done_PRC_spring_thunder
-	set_country_flag = { flag = RD_diplo_active_PRC_spring_thunder value = 1 days = 35 }
-	hidden_effect = { country_event = { id = rd_diplo_act.46 days = 35 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		hidden_effect = {
+			every_country = {
+				limit = {
+					AFG = {
+						is_puppet_of = PREV
+					}
+					TAL = {
+						is_puppet_of = PREV
+					}
+				}
+				end_puppet = AFG
+				end_puppet = TAL
+				TAL = {
+					leave_faction = yes
+				}
+				AFG = {
+					leave_faction = yes
+				}
+			}
+		}
+		AFG = {
+			every_core_state = {
+				add_core_of = CPA
+			}
+		}
+		CPA = {
+			transfer_state = 267
+			transfer_state = 415
+			transfer_state = 824
+			transfer_state = 1355
+			transfer_state = 1054
+			transfer_state = 1056
+			declare_war_on = {
+				target = AFG
+				type = civil_war
+			}
+		}
+		if = {
+			limit = {
+				country_exists = TAL
+			}
+			TAL = {
+				transfer_units_fraction = {
+					target = CPA
+					size = 0.4
+				}
+			}
+			CPA = {
+				declare_war_on = {
+					target = TAL
+					type = civil_war
+				}
+			}
+		}
+		if = {
+			limit = {
+				country_exists = AFG
+			}
+			AFG = {
+				transfer_units_fraction = {
+					target = CPA
+					size = 0.6
+				}
+			}
+			CPA = {
+				declare_war_on = {
+					target = AFG
+					type = civil_war
+				}
+			}
+		}
+		add_to_variable = {
+			CPC_frame = 4
+		}
+		clamp_variable = {
+			var = CPC_frame
+			min = 0
+			max = 100
+		}
+		add_to_variable = {
+			PRC_Lib_Int_Dir_Var = 1
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_spring_thunder
+		set_country_flag = { flag = RD_diplo_active_PRC_spring_thunder value = 1 days = 35 }
+		country_event = { id = rd_diplo_act.46 days = 35 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_new_arab = {
 	add_political_power = -25
-	set_country_flag = RD_diplo_done_PRC_new_arab
 	set_temp_variable = {
 		var = income_var_temp
 		value = -335
 	}
 	add_income_with_inflation = yes
-	set_country_flag = { flag = RD_diplo_active_PRC_new_arab value = 1 days = 15 }
 	add_timed_idea = { idea = RD_diplo_mod_PRC_new_arab days = 15 }
-	hidden_effect = { country_event = { id = rd_diplo_act.47 days = 15 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		if = {
+			limit = {
+				country_exists = CPA
+			}
+			CPA = {
+				set_temp_variable = {
+					var = income_var_temp
+					value = 179
+				}
+				add_income_with_inflation = yes
+				random_owned_controlled_state = {
+					limit = {
+						is_core_of = CPA
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+				add_research_slot = 1
+				add_stability = 0.25
+				add_ideas = PRC_arab_ideas
+			}
+		}
+		if = {
+			limit = {
+				country_exists = CPP
+			}
+			CPP = {
+				set_temp_variable = {
+					var = industrial_development_var_temp
+					value = 0.15
+				}
+				add_industrial_development = yes
+				set_temp_variable = {
+					var = poverty_development_var_temp
+					value = 0.10
+				}
+				add_poverty_development = yes
+				set_temp_variable = {
+					var = society_development_var_temp
+					value = 0.10
+				}
+				add_society_development = yes
+				random_owned_controlled_state = {
+					limit = {
+						is_core_of = CPP
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+				set_temp_variable = {
+					var = income_var_temp
+					value = 179
+				}
+				add_income_with_inflation = yes
+				add_research_slot = 1
+				add_stability = 0.25
+				add_ideas = PRC_arab_ideas
+			}
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_new_arab
+		set_country_flag = { flag = RD_diplo_active_PRC_new_arab value = 1 days = 15 }
+		country_event = { id = rd_diplo_act.47 days = 15 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_new_west_asia = {
-	set_country_flag = RD_diplo_done_PRC_new_west_asia
 	add_political_power = -35
-	set_country_flag = { flag = RD_diplo_active_PRC_new_west_asia value = 1 days = 28 }
 	add_timed_idea = { idea = RD_diplo_mod_PRC_new_west_asia days = 28 }
-	hidden_effect = { country_event = { id = rd_diplo_act.48 days = 28 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		add_to_variable = {
+			Attempted_terrorist_plot_factor = 0.15
+		}
+		add_to_variable = {
+			Attempted_terrorist_plot_pp_factor = 0.05
+		}
+		country_event = {
+			id = rd_for.62
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_new_west_asia
+		set_country_flag = { flag = RD_diplo_active_PRC_new_west_asia value = 1 days = 28 }
+		country_event = { id = rd_diplo_act.48 days = 28 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_EFF_political_support = {
 	add_political_power = -30
-	set_country_flag = { flag = RD_diplo_active_EFF_political_support value = 1 days = 30 }
-	hidden_effect = { country_event = { id = rd_diplo_act.49 days = 30 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		EFF = {
+			add_stability = 0.1
+			add_war_support = 0.1
+			set_temp_variable = {
+				society_development_var_temp = 0.25
+			}
+			add_society_development = yes
+		}
+	}
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_EFF_political_support value = 1 days = 30 }
+		country_event = { id = rd_diplo_act.49 days = 30 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_EFF_economic_support = {
 	add_political_power = -30
-	set_country_flag = { flag = RD_diplo_active_EFF_economic_support value = 1 days = 30 }
-	hidden_effect = { country_event = { id = rd_diplo_act.50 days = 30 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		EFF = {
+			add_offsite_building = {
+				type = arms_factory
+				level = 2
+			}
+			set_temp_variable = {
+				industrial_development_var_temp = 0.2
+			}
+			add_industrial_development = yes
+		}
+	}
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_EFF_economic_support value = 1 days = 30 }
+		country_event = { id = rd_diplo_act.50 days = 30 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_EFF_military_support = {
 	add_political_power = -30
-	set_country_flag = { flag = RD_diplo_active_EFF_military_support value = 1 days = 30 }
-	hidden_effect = { country_event = { id = rd_diplo_act.51 days = 30 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		EFF = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 3000
+				producer = PRC
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment
+				amount = 500
+				producer = PRC
+			}
+			add_equipment_to_stockpile = {
+				type = modern_tank_equipment
+				amount = 40
+				producer = PRC
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_idea = PRC_china_supplies
+					}
+				}
+				add_ideas = PRC_china_supplies
+			}
+		}
+	}
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_EFF_military_support value = 1 days = 30 }
+		country_event = { id = rd_diplo_act.51 days = 30 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_RCG_political_support = {
 	add_political_power = -30
-	set_country_flag = { flag = RD_diplo_active_RCG_political_support value = 1 days = 30 }
-	hidden_effect = { country_event = { id = rd_diplo_act.52 days = 30 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		RCG = {
+			add_stability = 0.1
+			add_war_support = 0.1
+			set_temp_variable = {
+				society_development_var_temp = 0.25
+			}
+			add_society_development = yes
+		}
+	}
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_RCG_political_support value = 1 days = 30 }
+		country_event = { id = rd_diplo_act.52 days = 30 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_RCG_economic_support = {
 	add_political_power = -30
-	set_country_flag = { flag = RD_diplo_active_RCG_economic_support value = 1 days = 30 }
-	hidden_effect = { country_event = { id = rd_diplo_act.53 days = 30 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		RCG = {
+			add_offsite_building = {
+				type = arms_factory
+				level = 2
+			}
+			set_temp_variable = {
+				industrial_development_var_temp = 0.2
+			}
+			add_industrial_development = yes
+		}
+	}
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_RCG_economic_support value = 1 days = 30 }
+		country_event = { id = rd_diplo_act.53 days = 30 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_RCG_military_support = {
 	add_political_power = -30
-	set_country_flag = { flag = RD_diplo_active_RCG_military_support value = 1 days = 30 }
-	hidden_effect = { country_event = { id = rd_diplo_act.54 days = 30 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		RCG = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 3000
+				producer = PRC
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment
+				amount = 500
+				producer = PRC
+			}
+			add_equipment_to_stockpile = {
+				type = modern_tank_equipment
+				amount = 40
+				producer = PRC
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_idea = PRC_china_supplies
+					}
+				}
+				add_ideas = PRC_china_supplies
+			}
+		}
+	}
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_RCG_military_support value = 1 days = 30 }
+		country_event = { id = rd_diplo_act.54 days = 30 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRU_military_support = {
 	add_political_power = -30
-	set_country_flag = { flag = RD_diplo_active_PRU_military_support value = 1 days = 30 }
-	hidden_effect = { country_event = { id = rd_diplo_act.55 days = 30 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		PRU = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 3000
+				producer = PRC
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment
+				amount = 500
+				producer = PRC
+			}
+			add_equipment_to_stockpile = {
+				type = modern_tank_equipment
+				amount = 40
+				producer = PRC
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_idea = PRC_china_supplies
+					}
+				}
+				add_ideas = PRC_china_supplies
+			}
+		}
+	}
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_PRU_military_support value = 1 days = 30 }
+		country_event = { id = rd_diplo_act.55 days = 30 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_VEN_military_support = {
 	add_political_power = -30
-	set_country_flag = { flag = RD_diplo_active_VEN_military_support value = 1 days = 30 }
-	hidden_effect = { country_event = { id = rd_diplo_act.56 days = 30 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		VEN = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 3000
+				producer = PRC
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment
+				amount = 500
+				producer = PRC
+			}
+			add_equipment_to_stockpile = {
+				type = modern_tank_equipment
+				amount = 40
+				producer = PRC
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_idea = PRC_china_supplies
+					}
+				}
+				add_ideas = PRC_china_supplies
+			}
+		}
+	}
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_VEN_military_support value = 1 days = 30 }
+		country_event = { id = rd_diplo_act.56 days = 30 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_ELN_military_support = {
 	add_political_power = -30
-	set_country_flag = { flag = RD_diplo_active_ELN_military_support value = 1 days = 30 }
-	hidden_effect = { country_event = { id = rd_diplo_act.57 days = 30 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		ELN = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 3000
+				producer = PRC
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment
+				amount = 500
+				producer = PRC
+			}
+			add_equipment_to_stockpile = {
+				type = modern_tank_equipment
+				amount = 40
+				producer = PRC
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_idea = PRC_china_supplies
+					}
+				}
+				add_ideas = PRC_china_supplies
+			}
+		}
+	}
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_ELN_military_support value = 1 days = 30 }
+		country_event = { id = rd_diplo_act.57 days = 30 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_EFF_assist_revolution = {
 	add_political_power = -30
-	set_country_flag = RD_diplo_done_EFF_assist_revolution
-	set_country_flag = { flag = RD_diplo_active_EFF_assist_revolution value = 1 days = 30 }
-	hidden_effect = { country_event = { id = rd_diplo_act.58 days = 30 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		EFF = {
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \"EFF Militia\" start_experience_factor = 0.8 start_equipment_factor = 1.0"
+					owner = EFF
+					count = 3
+				}
+			}
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_EFF_assist_revolution
+		set_country_flag = { flag = RD_diplo_active_EFF_assist_revolution value = 1 days = 30 }
+		country_event = { id = rd_diplo_act.58 days = 30 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_USB_MEX_intervention_mission = {
 	custom_effect_tooltip = USB_MEX_intervention_mission_tt
 	custom_effect_tooltip = USB_MEX_intervention_mission_tt2
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	hidden_effect = {
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_MEX_add_bunker = {
 	add_political_power = -20
-	set_country_flag = { flag = RD_diplo_active_MEX_add_bunker value = 1 days = 20 }
 	add_timed_idea = { idea = RD_diplo_mod_MEX_add_bunker days = 20 }
-	hidden_effect = { country_event = { id = rd_diplo_act.60 days = 20 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		every_state = {
+			limit = {
+				OR = {
+					is_owned_by = MEX
+					is_owned_by = ZAP
+				}
+				OR = {
+					is_capital = yes
+					any_neighbor_state = {
+						is_owned_by = PTF
+					}
+				}
+			}
+			add_building_construction = {
+				type = bunker
+				level = 1
+				province = {
+					all_provinces = yes
+					limit_to_border = yes
+					limit_to_victory_point = yes
+				}
+				instant_build = yes
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_game_rule = { rule = The_PTF_Difficulty_Choose option = PTF_Simple_Mode }
+					has_game_rule = { rule = The_PTF_Difficulty_Choose option = PTF_Baby_Mode }
+				}
+			}
+			if = {
+				limit = {
+					country_exists = ZAP
+				}
+				ZAP = {
+					every_core_state = {
+						add_building_construction = {
+							type = bunker
+							level = 1
+							province = {
+								all_provinces = yes
+								limit_to_victory_point = yes
+							}
+						}
+					}
+				}
+			}
+			else = {
+				MEX = {
+					every_core_state = {
+						add_building_construction = {
+							type = bunker
+							level = 1
+							province = {
+								all_provinces = yes
+								limit_to_victory_point = yes
+							}
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_game_rule = { rule = The_PTF_Difficulty_Choose option = PTF_Normal_Mode }
+					has_game_rule = { rule = The_PTF_Difficulty_Choose option = PTF_Hard_Mode }
+					has_game_rule = { rule = The_PTF_Difficulty_Choose option = PTF_Extremely_Hard_Mode }
+				}
+			}
+			if = {
+				limit = {
+					country_exists = ZAP
+				}
+				ZAP = {
+					every_core_state = {
+						add_building_construction = {
+							type = bunker
+							level = 2
+							province = {
+								all_provinces = yes
+								limit_to_victory_point = yes
+							}
+						}
+					}
+				}
+			}
+			else = {
+				MEX = {
+					every_core_state = {
+						add_building_construction = {
+							type = bunker
+							level = 2
+							province = {
+								all_provinces = yes
+								limit_to_victory_point = yes
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_MEX_add_bunker value = 1 days = 20 }
+		country_event = { id = rd_diplo_act.60 days = 20 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_MEX_buff = {
@@ -848,90 +3480,981 @@ RD_diplo_exec_MEX_buff = {
 			}
 		}
 	}
-	set_country_flag = { flag = RD_diplo_active_MEX_buff value = 1 days = 30 }
 	add_timed_idea = { idea = RD_diplo_mod_MEX_buff days = 30 }
-	hidden_effect = { country_event = { id = rd_diplo_act.61 days = 30 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		if = {
+			limit = {
+				OR = {
+					has_game_rule = { rule = The_PTF_Difficulty_Choose option = PTF_Simple_Mode }
+					has_game_rule = { rule = The_PTF_Difficulty_Choose option = PTF_Baby_Mode }
+					has_game_rule = { rule = The_PTF_Difficulty_Choose option = PTF_Normal_Mode }
+				}
+			}
+			MEX_buff_normal_effect = yes
+		}
+		else = {
+			MEX_buff_hard_effect = yes
+		}
+	}
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_MEX_buff value = 1 days = 30 }
+		country_event = { id = rd_diplo_act.61 days = 30 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_MEX_train = {
 	add_political_power = -20
-	set_country_flag = { flag = RD_diplo_active_MEX_train value = 1 days = 20 }
 	add_timed_idea = { idea = RD_diplo_mod_MEX_train days = 20 }
-	hidden_effect = { country_event = { id = rd_diplo_act.62 days = 20 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		if = {
+			limit = {
+				OR = {
+					has_game_rule = { rule = The_PTF_Difficulty_Choose option = PTF_Simple_Mode }
+					has_game_rule = { rule = The_PTF_Difficulty_Choose option = PTF_Baby_Mode }
+					has_game_rule = { rule = The_PTF_Difficulty_Choose option = PTF_Normal_Mode }
+				}
+			}
+			if = {
+				limit = {
+					country_exists = ZAP
+				}
+				ZAP = {
+					capital_scope = {
+						create_unit = {
+							division = "division_template = \"rigada de Infanteria\"  start_experience_factor = 0.6 start_equipment_factor = 1.0"
+							allow_spawning_on_enemy_provs = no
+							count = 3
+							owner = ZAP
+						}
+					}
+					random_owned_controlled_state = {
+						create_unit = {
+							division = "division_template = \"rigada de Infanteria\"  start_experience_factor = 0.6 start_equipment_factor = 1.0"
+							allow_spawning_on_enemy_provs = no
+							count = 3
+							owner = ZAP
+						}
+					}
+					random_owned_controlled_state = {
+						create_unit = {
+							division = "division_template = \"rigada de Infanteria\"  start_experience_factor = 0.6 start_equipment_factor = 1.0"
+							allow_spawning_on_enemy_provs = no
+							count = 4
+							owner = ZAP
+						}
+					}
+				}
+			}
+			else = {
+				MEX = {
+					capital_scope = {
+						create_unit = {
+							division = "division_template = \"Brigada Infanteria\" start_experience_factor = 0.6 start_equipment_factor = 1."
+							allow_spawning_on_enemy_provs = no
+							count = 10
+							owner = MEX
+						}
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				has_game_rule = { rule = The_PTF_Difficulty_Choose option = PTF_Hard_Mode }
+			}
+			if = {
+				limit = {
+					country_exists = ZAP
+				}
+				ZAP = {
+					capital_scope = {
+						create_unit = {
+							division = "division_template = \"rigada de Infanteria\"  start_experience_factor = 0.6 start_equipment_factor = 1.0"
+							allow_spawning_on_enemy_provs = no
+							count = 5
+							owner = ZAP
+						}
+					}
+					random_owned_controlled_state = {
+						create_unit = {
+							division = "division_template = \"rigada de Infanteria\"  start_experience_factor = 0.6 start_equipment_factor = 1.0"
+							allow_spawning_on_enemy_provs = no
+							count = 5
+							owner = ZAP
+						}
+					}
+					random_owned_controlled_state = {
+						create_unit = {
+							division = "division_template = \"rigada de Infanteria\"  start_experience_factor = 0.6 start_equipment_factor = 1.0"
+							allow_spawning_on_enemy_provs = no
+							count = 5
+							owner = ZAP
+						}
+					}
+				}
+			}
+			else = {
+				MEX = {
+					capital_scope = {
+						create_unit = {
+							division = "division_template = \"Brigada Infanteria\" start_experience_factor = 0.6 start_equipment_factor = 1."
+							allow_spawning_on_enemy_provs = no
+							count = 15
+							owner = MEX
+						}
+					}
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = {
+					country_exists = ZAP
+				}
+				ZAP = {
+					capital_scope = {
+						create_unit = {
+							division = "division_template = \"rigada de Infanteria\"  start_experience_factor = 0.6 start_equipment_factor = 1.0"
+							allow_spawning_on_enemy_provs = no
+							count = 7
+							owner = ZAP
+						}
+					}
+					random_owned_controlled_state = {
+						create_unit = {
+							division = "division_template = \"rigada de Infanteria\"  start_experience_factor = 0.6 start_equipment_factor = 1.0"
+							allow_spawning_on_enemy_provs = no
+							count = 7
+							owner = ZAP
+						}
+					}
+					random_owned_controlled_state = {
+						create_unit = {
+							division = "division_template = \"rigada de Infanteria\"  start_experience_factor = 0.6 start_equipment_factor = 1.0"
+							allow_spawning_on_enemy_provs = no
+							count = 6
+							owner = ZAP
+						}
+					}
+				}
+			}
+			else = {
+				MEX = {
+					capital_scope = {
+						create_unit = {
+							division = "division_template = \"Brigada Infanteria\" start_experience_factor = 0.6 start_equipment_factor = 1."
+							allow_spawning_on_enemy_provs = no
+							count = 20
+							owner = MEX
+						}
+					}
+				}
+			}
+		}
+	}
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_MEX_train value = 1 days = 20 }
+		country_event = { id = rd_diplo_act.62 days = 20 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_MEX_ultra_technology = {
 	add_political_power = -40
-	set_country_flag = RD_diplo_done_MEX_ultra_technology
-	set_country_flag = { flag = RD_diplo_active_MEX_ultra_technology value = 1 days = 20 }
-	hidden_effect = { country_event = { id = rd_diplo_act.63 days = 20 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		if = {
+			limit = {
+				country_exists = ZAP
+			}
+			ZAP = {
+				inherit_technology = PRC
+				hidden_effect = {
+					set_technology = {
+						suicide_drone_tech1 = 0
+						suicide_drone_tech2 = 0
+						base_ballistic_missile = 0
+						improved_ballistic_missile = 0
+						base_cruise_antiship_missile = 0
+						improved_cruise_antiship_missile = 0
+						base_sam_missile = 0
+						Nuclear_Missiles = 0
+					}
+				}
+				remove_ideas = ai_disabled_production
+			}
+		}
+		else = {
+			MEX = {
+				inherit_technology = PRC
+				hidden_effect = {
+					set_technology = {
+						suicide_drone_tech1 = 0
+						suicide_drone_tech2 = 0
+						base_ballistic_missile = 0
+						improved_ballistic_missile = 0
+						base_cruise_antiship_missile = 0
+						improved_cruise_antiship_missile = 0
+						base_sam_missile = 0
+						Nuclear_Missiles = 0
+					}
+				}
+			}
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_MEX_ultra_technology
+		set_country_flag = { flag = RD_diplo_active_MEX_ultra_technology value = 1 days = 20 }
+		country_event = { id = rd_diplo_act.63 days = 20 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_MEX_build_an_ultimate_army = {
 	add_political_power = -25
-	set_country_flag = { flag = RD_diplo_active_MEX_build_an_ultimate_army value = 1 days = 20 }
 	add_timed_idea = { idea = RD_diplo_mod_MEX_build_an_ultimate_army days = 20 }
-	hidden_effect = { country_event = { id = rd_diplo_act.64 days = 20 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		if = {
+			limit = {
+				country_exists = ZAP
+			}
+			ZAP = {
+				army_experience = 200
+				if = {
+					limit = {
+						check_variable = {
+							PRC.MEX_build_an_ultimate_army_var = 0
+						}
+					}
+					add_offsite_building = {
+						type = industrial_complex
+						level = 5
+					}
+					add_offsite_building = {
+						type = arms_factory
+						level = 5
+					}
+					division_template = {
+						name = "Willpower Brigade"
+						regiments = {
+							special_forces = {
+								x = 0
+								y = 0
+							}
+							special_forces = {
+								x = 0
+								y = 1
+							}
+							special_forces = {
+								x = 0
+								y = 2
+							}
+							special_forces = {
+								x = 0
+								y = 3
+							}
+							special_forces = {
+								x = 1
+								y = 0
+							}
+							special_forces = {
+								x = 1
+								y = 1
+							}
+							special_forces = {
+								x = 1
+								y = 2
+							}
+							special_forces = {
+								x = 1
+								y = 3
+							}
+							modern_sp_artillery_brigade = {
+								x = 2
+								y = 0
+							}
+							modern_sp_artillery_brigade = {
+								x = 2
+								y = 1
+							}
+						}
+						support = {
+							engineer = {
+								x = 0
+								y = 0
+							}
+							signal_company = {
+								x = 0
+								y = 1
+							}
+							spaa_company = {
+								x = 0
+								y = 2
+							}
+						}
+						is_locked = yes
+						priority = 90
+					}
+					division_template = {
+						name = "Zhukov Division"
+						regiments = {
+							modern_armor = {
+								x = 0
+								y = 0
+							}
+							modern_armor = {
+								x = 0
+								y = 1
+							}
+							modern_armor = {
+								x = 0
+								y = 2
+							}
+							light_mechanized = {
+								x = 0
+								y = 3
+							}
+							light_mechanized = {
+								x = 1
+								y = 0
+							}
+							light_mechanized = {
+								x = 1
+								y = 1
+							}
+							modern_sp_artillery_brigade = {
+								x = 2
+								y = 0
+							}
+							modern_sp_artillery_brigade = {
+								x = 2
+								y = 1
+							}
+						}
+						support = {
+							engineer = {
+								x = 0
+								y = 0
+							}
+							spaa_company = {
+								x = 0
+								y = 1
+							}
+							signal_company = {
+								x = 0
+								y = 2
+							}
+							logistics_company = {
+								x = 0
+								y = 3
+							}
+						}
+						is_locked = yes
+						priority = 90
+					}
+				}
+				else_if = {
+					limit = {
+						check_variable = {
+							PRC.MEX_build_an_ultimate_army_var = 1
+						}
+					}
+					add_mastery_bonus = {
+						name = MEX_build_an_ultimate_army
+						bonus = 2
+						days = 250
+						folder = land
+					}
+				}
+				random_owned_controlled_state = {
+					create_unit = {
+						division = "division_template = \"Willpower Brigade\" start_experience_factor = 0.6 start_equipment_factor = 1"
+						allow_spawning_on_enemy_provs = no
+						count = 5
+						owner = ZAP
+					}
+				}
+				random_owned_controlled_state = {
+					create_unit = {
+						division = "division_template = \"Zhukov Division\" start_experience_factor = 0.6 start_equipment_factor = 1"
+						allow_spawning_on_enemy_provs = no
+						count = 5
+						owner = ZAP
+					}
+				}
+			}
+		}
+		else = {
+			MEX = {
+				army_experience = 200
+				if = {
+					limit = {
+						check_variable = {
+							PRC.MEX_build_an_ultimate_army_var = 0
+						}
+					}
+					add_offsite_building = {
+						type = industrial_complex
+						level = 5
+					}
+					add_offsite_building = {
+						type = arms_factory
+						level = 5
+					}
+					division_template = {
+						name = "Willpower Brigade"
+						regiments = {
+							special_forces = {
+								x = 0
+								y = 0
+							}
+							special_forces = {
+								x = 0
+								y = 1
+							}
+							special_forces = {
+								x = 0
+								y = 2
+							}
+							special_forces = {
+								x = 0
+								y = 3
+							}
+							special_forces = {
+								x = 1
+								y = 0
+							}
+							special_forces = {
+								x = 1
+								y = 1
+							}
+							special_forces = {
+								x = 1
+								y = 2
+							}
+							special_forces = {
+								x = 1
+								y = 3
+							}
+							modern_sp_artillery_brigade = {
+								x = 2
+								y = 0
+							}
+							modern_sp_artillery_brigade = {
+								x = 2
+								y = 1
+							}
+						}
+						support = {
+							engineer = {
+								x = 0
+								y = 0
+							}
+							signal_company = {
+								x = 0
+								y = 1
+							}
+							spaa_company = {
+								x = 0
+								y = 2
+							}
+						}
+						is_locked = yes
+						priority = 90
+					}
+					division_template = {
+						name = "Zhukov Division"
+						regiments = {
+							modern_armor = {
+								x = 0
+								y = 0
+							}
+							modern_armor = {
+								x = 0
+								y = 1
+							}
+							modern_armor = {
+								x = 0
+								y = 2
+							}
+							light_mechanized = {
+								x = 0
+								y = 3
+							}
+							light_mechanized = {
+								x = 1
+								y = 0
+							}
+							light_mechanized = {
+								x = 1
+								y = 1
+							}
+							modern_sp_artillery_brigade = {
+								x = 2
+								y = 0
+							}
+							modern_sp_artillery_brigade = {
+								x = 2
+								y = 1
+							}
+						}
+						support = {
+							engineer = {
+								x = 0
+								y = 0
+							}
+							spaa_company = {
+								x = 0
+								y = 1
+							}
+							signal_company = {
+								x = 0
+								y = 2
+							}
+							logistics_company = {
+								x = 0
+								y = 3
+							}
+						}
+						is_locked = yes
+						priority = 90
+					}
+				}
+				else_if = {
+					limit = {
+						check_variable = {
+							PRC.MEX_build_an_ultimate_army_var = 1
+						}
+					}
+					add_mastery_bonus = {
+						name = MEX_build_an_ultimate_army
+						bonus = 2
+						days = 250
+						folder = land
+					}
+				}
+				random_owned_controlled_state = {
+					create_unit = {
+						division = "division_template = \"Willpower Brigade\" start_experience_factor = 0.6 start_equipment_factor = 1"
+						allow_spawning_on_enemy_provs = no
+						count = 5
+						owner = MEX
+					}
+				}
+				random_owned_controlled_state = {
+					create_unit = {
+						division = "division_template = \"Zhukov Division\" start_experience_factor = 0.6 start_equipment_factor = 1"
+						allow_spawning_on_enemy_provs = no
+						count = 5
+						owner = MEX
+					}
+				}
+			}
+		}
+		add_to_variable = {
+			MEX_build_an_ultimate_army_var = 1
+		}
+	}
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_MEX_build_an_ultimate_army value = 1 days = 20 }
+		country_event = { id = rd_diplo_act.64 days = 20 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_MEX_pretrain_for_the_worst = {
 	add_political_power = -20
-	set_country_flag = { flag = RD_diplo_active_MEX_pretrain_for_the_worst value = 1 days = 20 }
 	add_timed_idea = { idea = RD_diplo_mod_MEX_pretrain_for_the_worst days = 20 }
-	hidden_effect = { country_event = { id = rd_diplo_act.65 days = 20 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		MEX_pretrain_for_the_worst_display = yes
+		add_to_variable = {
+			MEX_pretrain_for_the_worst_var = 1
+		}
+	}
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_MEX_pretrain_for_the_worst value = 1 days = 20 }
+		country_event = { id = rd_diplo_act.65 days = 20 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_MEX_prepare_accordingly = {
 	add_political_power = -20
-	set_country_flag = { flag = RD_diplo_active_MEX_prepare_accordingly value = 1 days = 20 }
 	add_timed_idea = { idea = RD_diplo_mod_MEX_prepare_accordingly days = 20 }
-	hidden_effect = { country_event = { id = rd_diplo_act.66 days = 20 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		if = {
+			limit = {
+				OR = {
+					has_game_rule = { rule = The_PTF_Difficulty_Choose option = PTF_Simple_Mode }
+					has_game_rule = { rule = The_PTF_Difficulty_Choose option = PTF_Baby_Mode }
+					has_game_rule = { rule = The_PTF_Difficulty_Choose option = PTF_Normal_Mode }
+				}
+			}
+			if = {
+				limit = {
+					country_exists = ZAP
+				}
+				ZAP = {
+					random_owned_controlled_state = {
+						add_building_construction = {
+							type = anti_air_building
+							level = 1
+							instant_build = yes
+						}
+					}
+					random_owned_controlled_state = {
+						add_building_construction = {
+							type = anti_air_building
+							level = 1
+							instant_build = yes
+						}
+					}
+					random_owned_controlled_state = {
+						add_building_construction = {
+							type = anti_air_building
+							level = 1
+							instant_build = yes
+						}
+					}
+					random_owned_controlled_state = {
+						add_building_construction = {
+							type = air_base
+							level = 1
+							instant_build = yes
+						}
+					}
+					random_owned_controlled_state = {
+						add_building_construction = {
+							type = air_base
+							level = 1
+							instant_build = yes
+						}
+					}
+					random_owned_controlled_state = {
+						add_building_construction = {
+							type = infrastructure
+							level = 1
+							instant_build = yes
+						}
+					}
+				}
+			}
+			else = {
+				MEX = {
+					random_owned_controlled_state = {
+						add_building_construction = {
+							type = anti_air_building
+							level = 1
+							instant_build = yes
+						}
+					}
+					random_owned_controlled_state = {
+						add_building_construction = {
+							type = anti_air_building
+							level = 1
+							instant_build = yes
+						}
+					}
+					random_owned_controlled_state = {
+						add_building_construction = {
+							type = anti_air_building
+							level = 1
+							instant_build = yes
+						}
+					}
+					random_owned_controlled_state = {
+						add_building_construction = {
+							type = air_base
+							level = 1
+							instant_build = yes
+						}
+					}
+					random_owned_controlled_state = {
+						add_building_construction = {
+							type = air_base
+							level = 1
+							instant_build = yes
+						}
+					}
+					random_owned_controlled_state = {
+						add_building_construction = {
+							type = infrastructure
+							level = 1
+							instant_build = yes
+						}
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_game_rule = { rule = The_PTF_Difficulty_Choose option = PTF_Hard_Mode }
+					has_game_rule = { rule = The_PTF_Difficulty_Choose option = PTF_Extremely_Hard_Mode }
+				}
+			}
+			if = {
+				limit = {
+					country_exists = ZAP
+				}
+				ZAP = {
+					random_owned_controlled_state = {
+						add_building_construction = {
+							type = anti_air_building
+							level = 2
+							instant_build = yes
+						}
+					}
+					random_owned_controlled_state = {
+						add_building_construction = {
+							type = anti_air_building
+							level = 2
+							instant_build = yes
+						}
+					}
+					random_owned_controlled_state = {
+						add_building_construction = {
+							type = anti_air_building
+							level = 2
+							instant_build = yes
+						}
+					}
+					random_owned_controlled_state = {
+						add_building_construction = {
+							type = air_base
+							level = 2
+							instant_build = yes
+						}
+					}
+					random_owned_controlled_state = {
+						add_building_construction = {
+							type = air_base
+							level = 2
+							instant_build = yes
+						}
+					}
+					random_owned_controlled_state = {
+						add_building_construction = {
+							type = infrastructure
+							level = 1
+							instant_build = yes
+						}
+					}
+					random_owned_controlled_state = {
+						add_building_construction = {
+							type = infrastructure
+							level = 1
+							instant_build = yes
+						}
+					}
+				}
+			}
+			else = {
+				MEX = {
+					random_owned_controlled_state = {
+						add_building_construction = {
+							type = anti_air_building
+							level = 2
+							instant_build = yes
+						}
+					}
+					random_owned_controlled_state = {
+						add_building_construction = {
+							type = anti_air_building
+							level = 2
+							instant_build = yes
+						}
+					}
+					random_owned_controlled_state = {
+						add_building_construction = {
+							type = anti_air_building
+							level = 2
+							instant_build = yes
+						}
+					}
+					random_owned_controlled_state = {
+						add_building_construction = {
+							type = air_base
+							level = 2
+							instant_build = yes
+						}
+					}
+					random_owned_controlled_state = {
+						add_building_construction = {
+							type = air_base
+							level = 2
+							instant_build = yes
+						}
+					}
+					random_owned_controlled_state = {
+						add_building_construction = {
+							type = infrastructure
+							level = 1
+							instant_build = yes
+						}
+					}
+					random_owned_controlled_state = {
+						add_building_construction = {
+							type = infrastructure
+							level = 1
+							instant_build = yes
+						}
+					}
+				}
+			}
+		}
+	}
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_MEX_prepare_accordingly value = 1 days = 20 }
+		country_event = { id = rd_diplo_act.66 days = 20 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_MEX_interfere_civil_war_saberta = {
 	add_political_power = -25
-	set_country_flag = RD_diplo_done_MEX_interfere_civil_war_saberta
 	set_country_flag = MEX_interfere_civil_war_saberta_flag
-	set_country_flag = { flag = RD_diplo_active_MEX_interfere_civil_war_saberta value = 1 days = 14 }
-	hidden_effect = { country_event = { id = rd_diplo_act.67 days = 14 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		custom_effect_tooltip = MEX_interfere_civil_war_saberta_tt
+		ZAP = {
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \"rigada de Infanteria\"  start_experience_factor = 0.6 start_equipment_factor = 1.0"
+					allow_spawning_on_enemy_provs = no
+					count = 1
+					owner = ZAP
+				}
+			}
+			random_owned_controlled_state = {
+				create_unit = {
+					division = "division_template = \"rigada de Infanteria\"  start_experience_factor = 0.6 start_equipment_factor = 1.0"
+					allow_spawning_on_enemy_provs = no
+					count = 1
+					owner = ZAP
+				}
+			}
+			random_owned_controlled_state = {
+				create_unit = {
+					division = "division_template = \"rigada de Infanteria\"  start_experience_factor = 0.6 start_equipment_factor = 1.0"
+					allow_spawning_on_enemy_provs = no
+					count = 1
+					owner = ZAP
+				}
+			}
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_MEX_interfere_civil_war_saberta
+		set_country_flag = { flag = RD_diplo_active_MEX_interfere_civil_war_saberta value = 1 days = 14 }
+		country_event = { id = rd_diplo_act.67 days = 14 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_MEX_interfere_civil_war_coup = {
 	add_political_power = -35
-	set_country_flag = RD_diplo_done_MEX_interfere_civil_war_coup
 	set_country_flag = MEX_interfere_civil_war_coup_flag
-	set_country_flag = { flag = RD_diplo_active_MEX_interfere_civil_war_coup value = 1 days = 7 }
-	hidden_effect = { country_event = { id = rd_diplo_act.68 days = 7 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		custom_effect_tooltip = MEX_interfere_civil_war_coup_tt
+		MEX = {
+			create_country_leader = {
+				name = MEX_pavel_blanco
+				picture = GFX_MEX_pavel_blanco
+				ideology = left_nationalism
+			}
+			set_politics = {
+				ruling_party = communist
+				election_frequency = 60
+				last_election = "2024.1.1"
+				election_allowed = no
+			}
+			white_peace = ZAP
+			diplomatic_relation = {
+				country = ZAP
+				relation = non_aggression_pact
+				active = yes
+			}
+			give_military_access = ZAP
+		}
+		ZAP = {
+			give_military_access = MEX
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_MEX_interfere_civil_war_coup
+		set_country_flag = { flag = RD_diplo_active_MEX_interfere_civil_war_coup value = 1 days = 7 }
+		country_event = { id = rd_diplo_act.68 days = 7 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_South_American_assist_revolution = {
 	add_political_power = -50
-	set_country_flag = { flag = RD_diplo_active_South_American_assist_revolution value = 1 days = 30 }
 	add_timed_idea = { idea = RD_diplo_mod_South_American_assist_revolution days = 30 }
-	hidden_effect = { country_event = { id = rd_diplo_act.69 days = 30 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		custom_effect_tooltip = South_American_assist_revolution_tt
+		ELN = {
+			add_equipment_to_stockpile = {
+				type = train_equipment
+				amount = 20
+				producer = PRC
+			}
+			add_equipment_to_stockpile = {
+				type = motorized_equipment
+				amount = 250
+				producer = PRC
+			}
+			capital_scope = {
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+				create_unit = {
+					division = "division_template = \"Brigada de Infanteria\"  start_experience_factor = 0.6 start_equipment_factor = 1.0"
+					allow_spawning_on_enemy_provs = yes
+					count = 3
+					owner = ZAP
+				}
+			}
+		}
+	}
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_South_American_assist_revolution value = 1 days = 30 }
+		country_event = { id = rd_diplo_act.69 days = 30 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_mongolia_war = {
 	add_political_power = -25
-	set_country_flag = RD_diplo_done_PRC_mongolia_war
 	hidden_effect = {
 		1389 = {
 			add_core_of = ROOT
@@ -949,41 +4472,71 @@ RD_diplo_exec_PRC_mongolia_war = {
 			add_core_of = ROOT
 		}
 	}
-	set_country_flag = { flag = RD_diplo_active_PRC_mongolia_war value = 1 days = 15 }
-	hidden_effect = { country_event = { id = rd_diplo_act.70 days = 15 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		declare_war_on = {
+			target = MON
+			type = annex_everything
+		}
+		add_to_variable = {
+			CPC_frame = 2
+		}
+		clamp_variable = {
+			var = CPC_frame
+			min = 0
+			max = 100
+		}
+		add_to_variable = {
+			PRC_Lib_Int_Dir_Var = 1
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_mongolia_war
+		set_country_flag = { flag = RD_diplo_active_PRC_mongolia_war value = 1 days = 15 }
+		country_event = { id = rd_diplo_act.70 days = 15 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_Deepen_cooperation_with_Europe = {
 	add_political_power = -25
-	set_country_flag = RD_diplo_done_PRC_Deepen_cooperation_with_Europe
-	set_country_flag = { flag = RD_diplo_active_PRC_Deepen_cooperation_with_Europe value = 1 days = 15 }
-	hidden_effect = { country_event = { id = rd_diplo_act.71 days = 15 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_Deepen_cooperation_with_Europe
+		set_country_flag = { flag = RD_diplo_active_PRC_Deepen_cooperation_with_Europe value = 1 days = 15 }
+		country_event = { id = rd_diplo_act.71 days = 15 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_Cooperate_with_PanArab_People = {
 	add_political_power = -25
-	set_country_flag = RD_diplo_done_PRC_Cooperate_with_PanArab_People
-	set_country_flag = { flag = RD_diplo_active_PRC_Cooperate_with_PanArab_People value = 1 days = 15 }
-	hidden_effect = { country_event = { id = rd_diplo_act.72 days = 15 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_Cooperate_with_PanArab_People
+		set_country_flag = { flag = RD_diplo_active_PRC_Cooperate_with_PanArab_People value = 1 days = 15 }
+		country_event = { id = rd_diplo_act.72 days = 15 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_invite_Cuba_to_join = {
 	add_political_power = -25
-	set_country_flag = RD_diplo_done_PRC_invite_Cuba_to_join
-	set_country_flag = { flag = RD_diplo_active_PRC_invite_Cuba_to_join value = 1 days = 15 }
-	hidden_effect = { country_event = { id = rd_diplo_act.73 days = 15 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_invite_Cuba_to_join
+		set_country_flag = { flag = RD_diplo_active_PRC_invite_Cuba_to_join value = 1 days = 15 }
+		country_event = { id = rd_diplo_act.73 days = 15 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_JAP_intel = {
-	set_country_flag = RD_diplo_done_PRC_JAP_intel
 	add_timed_idea = {
 		idea = PRC_JAP_intel
 		days = 250
@@ -992,34 +4545,67 @@ RD_diplo_exec_PRC_JAP_intel = {
 		target = JAP
 		amount = 1000
 	}
-	set_country_flag = { flag = RD_diplo_active_PRC_JAP_intel value = 1 days = 1 }
-	hidden_effect = { country_event = { id = rd_diplo_act.74 days = 1 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_JAP_intel
+		set_country_flag = { flag = RD_diplo_active_PRC_JAP_intel value = 1 days = 1 }
+		country_event = { id = rd_diplo_act.74 days = 1 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_JAP_secret_united = {
 	add_political_power = -75
-	set_country_flag = RD_diplo_done_PRC_JAP_secret_united
-	set_country_flag = { flag = RD_diplo_active_PRC_JAP_secret_united value = 1 days = 35 }
 	add_timed_idea = { idea = RD_diplo_mod_PRC_JAP_secret_united days = 35 }
-	hidden_effect = { country_event = { id = rd_diplo_act.75 days = 35 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		set_country_flag = PRC_JAP_secret_united
+		JAP = {
+			add_popularity = {
+				ideology = totalitarian_socialist
+				popularity = 0.1
+			}
+			add_popularity = {
+				ideology = libertarian_socialist
+				popularity = 0.1
+			}
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_JAP_secret_united
+		set_country_flag = { flag = RD_diplo_active_PRC_JAP_secret_united value = 1 days = 35 }
+		country_event = { id = rd_diplo_act.75 days = 35 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_JAP_supply_CNNC = {
 	add_political_power = -35
-	set_country_flag = RD_diplo_done_PRC_JAP_supply_CNNC
-	set_country_flag = { flag = RD_diplo_active_PRC_JAP_supply_CNNC value = 1 days = 35 }
-	hidden_effect = { country_event = { id = rd_diplo_act.76 days = 35 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		set_country_flag = PRC_JAP_supply_CNNC_flag
+		JAP = {
+			add_ideas = JAP_CNNC_activated
+		}
+		JPL = {
+			add_ideas = JPL_CNNC_activated
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_JAP_supply_CNNC
+		set_country_flag = { flag = RD_diplo_active_PRC_JAP_supply_CNNC value = 1 days = 35 }
+		country_event = { id = rd_diplo_act.76 days = 35 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_JAP_red_army = {
 	add_political_power = -100
-	set_country_flag = RD_diplo_done_PRC_JAP_red_army
 	hidden_effect = {
 		every_state = {
 			limit = {
@@ -1031,19 +4617,58 @@ RD_diplo_exec_PRC_JAP_red_army = {
 			add_core_of = JPL
 		}
 	}
-	set_country_flag = { flag = RD_diplo_active_PRC_JAP_red_army value = 1 days = 35 }
-	hidden_effect = { country_event = { id = rd_diplo_act.77 days = 35 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		custom_effect_tooltip = JAP_red_army_tootip
+		add_to_variable = {
+			PRC_WLI_consumer_factor = -0.01
+		}
+		add_to_variable = {
+			PRC_WLI_industrial_factor = 0.01
+		}
+		add_to_variable = {
+			PRC_WLI_members_num = 1
+		}
+		add_to_variable = {
+			PRC_WLI_members_eco_cost = -10
+		}
+		add_to_variable = {
+			PRC_WLI_members_pp_cost = -5
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_JAP_red_army
+		set_country_flag = { flag = RD_diplo_active_PRC_JAP_red_army value = 1 days = 35 }
+		country_event = { id = rd_diplo_act.77 days = 35 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_Establish_a_unified_command_system = {
 	add_political_power = -25
-	set_country_flag = RD_diplo_done_Establish_a_unified_command_system
-	set_country_flag = { flag = RD_diplo_active_Establish_a_unified_command_system value = 1 days = 15 }
-	hidden_effect = { country_event = { id = rd_diplo_act.78 days = 15 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		every_country = {
+			limit = {
+				NOT = {
+					tag = PRC
+				}
+				is_in_faction_with = PRC
+			}
+			add_ideas = PRC_Internationalist_Red_Army_idea
+		}
+		custom_effect_tooltip = Establish_a_unified_command_system_tt
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_Establish_a_unified_command_system
+		set_country_flag = { flag = RD_diplo_active_Establish_a_unified_command_system value = 1 days = 15 }
+		country_event = { id = rd_diplo_act.78 days = 15 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_Military_Exercises = {
@@ -1071,60 +4696,166 @@ RD_diplo_exec_Military_Exercises = {
 			}
 		}
 	}
-	set_country_flag = { flag = RD_diplo_active_Military_Exercises value = 1 days = 15 }
-	hidden_effect = { country_event = { id = rd_diplo_act.79 days = 15 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		every_country = {
+			limit = {
+				NOT = {
+					tag = PRC
+				}
+				is_in_faction_with = PRC
+			}
+			random_list = {
+				40 = {
+					random_unit_leader = {
+						add_attack = 1
+					}
+				}
+				60 = {
+					random_navy_leader = {
+					}
+				}
+			}
+			navy_experience = 15
+			army_experience = 15
+			add_command_power = 5
+		}
+		set_country_flag = PRC_joint_military_exercise_event_flag
+	}
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_Military_Exercises value = 1 days = 15 }
+		country_event = { id = rd_diplo_act.79 days = 15 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_sanction_japan = {
 	add_political_power = -35
-	set_country_flag = RD_diplo_done_PRC_sanction_japan
 	set_temp_variable = {
 		var = debt_var_temp
 		value = 150
 	}
 	add_debt = yes
-	set_country_flag = { flag = RD_diplo_active_PRC_sanction_japan value = 1 days = 25 }
-	hidden_effect = { country_event = { id = rd_diplo_act.80 days = 25 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		send_embargo = JAP
+		JAP = {
+			country_event = {
+				id = china.475
+				days = 1
+			}
+			add_ideas = PRC_PDTO_chinese_sanctions_idea
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_sanction_japan
+		set_country_flag = { flag = RD_diplo_active_PRC_sanction_japan value = 1 days = 25 }
+		country_event = { id = rd_diplo_act.80 days = 25 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_JAP_arms = {
 	add_political_power = -50
-	set_country_flag = { flag = RD_diplo_active_PRC_JAP_arms value = 1 days = 70 }
-	hidden_effect = { country_event = { id = rd_diplo_act.81 days = 70 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		custom_effect_tooltip = Japan_red_army_equipment
+		JPL = {
+			add_war_support = 0.025
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 7500
+				producer = PRC
+			}
+			add_equipment_to_stockpile = {
+				type = support_equipment
+				amount = 750
+				producer = PRC
+			}
+			add_equipment_to_stockpile = {
+				type = artillery_equipment
+				amount = 750
+				producer = PRC
+			}
+			add_equipment_to_stockpile = {
+				type = motorized_equipment
+				amount = 750
+				producer = PRC
+			}
+			set_temp_variable = {
+				var = military_development_var_temp
+				value = 0.25
+			}
+			add_military_development = yes
+		}
+	}
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_PRC_JAP_arms value = 1 days = 70 }
+		country_event = { id = rd_diplo_act.81 days = 70 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_sanction_india = {
 	add_political_power = -35
-	set_country_flag = RD_diplo_done_PRC_sanction_india
 	set_temp_variable = {
 		var = debt_var_temp
 		value = 125
 	}
 	add_debt = yes
-	set_country_flag = { flag = RD_diplo_active_PRC_sanction_india value = 1 days = 25 }
-	hidden_effect = { country_event = { id = rd_diplo_act.82 days = 25 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		send_embargo = RAJ
+		RAJ = {
+			country_event = {
+				id = china.475
+				days = 1
+			}
+			add_ideas = PRC_PDTO_chinese_sanctions_idea
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_sanction_india
+		set_country_flag = { flag = RD_diplo_active_PRC_sanction_india value = 1 days = 25 }
+		country_event = { id = rd_diplo_act.82 days = 25 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRC_sanction_australia = {
 	add_political_power = -35
-	set_country_flag = RD_diplo_done_PRC_sanction_australia
 	set_temp_variable = {
 		var = debt_var_temp
 		value = 75
 	}
 	add_debt = yes
-	set_country_flag = { flag = RD_diplo_active_PRC_sanction_australia value = 1 days = 25 }
-	hidden_effect = { country_event = { id = rd_diplo_act.83 days = 25 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		send_embargo = AST
+		AST = {
+			country_event = {
+				id = china.475
+				days = 1
+			}
+			add_ideas = PRC_PDTO_chinese_sanctions_idea
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRC_sanction_australia
+		set_country_flag = { flag = RD_diplo_active_PRC_sanction_australia value = 1 days = 25 }
+		country_event = { id = rd_diplo_act.83 days = 25 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRCnl_send_apla_weapons = {
@@ -1138,10 +4869,23 @@ RD_diplo_exec_PRCnl_send_apla_weapons = {
 		type = infantry_equipment
 		amount = -2500
 	}
-	set_country_flag = { flag = RD_diplo_active_PRCnl_send_apla_weapons value = 1 days = 30 }
-	hidden_effect = { country_event = { id = rd_diplo_act.84 days = 30 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		APA = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 2500
+				producer = PRC
+			}
+		}
+	}
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_PRCnl_send_apla_weapons value = 1 days = 30 }
+		country_event = { id = rd_diplo_act.84 days = 30 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRCnl_train_apla_militia = {
@@ -1155,19 +4899,50 @@ RD_diplo_exec_PRCnl_train_apla_militia = {
 		type = infantry_equipment
 		amount = -1500
 	}
-	set_country_flag = { flag = RD_diplo_active_PRCnl_train_apla_militia value = 1 days = 50 }
-	hidden_effect = { country_event = { id = rd_diplo_act.85 days = 50 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		APA = {
+			random_owned_controlled_state = {
+				create_unit = {
+					division = "name = \"Militia\" division_template = \"Militia Brigade\"  start_experience_factor = 0.1"
+					allow_spawning_on_enemy_provs = no
+					owner = APA
+				}
+			}
+			random_owned_controlled_state = {
+				create_unit = {
+					division = "name = \"Militia\" division_template = \"Militia Brigade\"  start_experience_factor = 0.1"
+					allow_spawning_on_enemy_provs = no
+					owner = APA
+				}
+			}
+		}
+	}
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_PRCnl_train_apla_militia value = 1 days = 50 }
+		country_event = { id = rd_diplo_act.85 days = 50 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRCnl_send_pla_advisors_apla = {
 	add_political_power = -25
-	set_country_flag = RD_diplo_done_PRCnl_send_pla_advisors_apla
-	set_country_flag = { flag = RD_diplo_active_PRCnl_send_pla_advisors_apla value = 1 days = 70 }
-	hidden_effect = { country_event = { id = rd_diplo_act.86 days = 70 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		APA = {
+			add_ideas = PRK_chinese_military_advisors
+		}
+	}
+	hidden_effect = {
+		set_country_flag = RD_diplo_done_PRCnl_send_pla_advisors_apla
+		set_country_flag = { flag = RD_diplo_active_PRCnl_send_pla_advisors_apla value = 1 days = 70 }
+		country_event = { id = rd_diplo_act.86 days = 70 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
 }
 
 RD_diplo_exec_PRCnl_arm_the_apla_airforce = {
@@ -1177,14 +4952,465 @@ RD_diplo_exec_PRCnl_arm_the_apla_airforce = {
 		value = 7.5
 	}
 	add_debt_with_inflation = yes
-	set_country_flag = { flag = RD_diplo_active_PRCnl_arm_the_apla_airforce value = 1 days = 50 }
-	hidden_effect = { country_event = { id = rd_diplo_act.87 days = 50 } }
-	RD_diplo_rebuild_action_list = yes
-	add_to_variable = { WLI_diplo_gui_variable = 1 }
+	custom_effect_tooltip = RD_diplo_hdr_on_remove
+	effect_tooltip = {
+		APA = {
+			if = {
+				limit = {
+					NOT = {
+						has_dlc = "By Blood Alone"
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = fighter_equipment_1
+					amount = 75
+					producer = PRC
+				}
+			}
+			else_if = {
+				limit = {
+					has_dlc = "By Blood Alone"
+				}
+				if = {
+					limit = {
+						NOT = {
+							has_country_flag = APA_PRC_fighter_variant_flag
+						}
+					}
+					create_equipment_variant = {
+						name = "Shenyang J-11"
+						type = small_plane_airframe_0
+						modules = {
+							fixed_main_weapon_slot = heavy_mg_4x
+							fixed_auxiliary_weapon_slot_1 = bomb_locks
+							fixed_auxiliary_weapon_slot_2 = empty
+							engine_type_slot = engine_1_1x
+							special_type_slot_1 = empty
+						}
+						obsolete = yes
+						icon = "GFX_PRC_j11"
+					}
+					set_country_flag = APA_PRC_fighter_variant_flag
+				}
+				add_equipment_to_stockpile = {
+					type = small_plane_airframe_0
+					variant_name = "Shenyang J-11"
+					amount = 75
+					producer = PRC
+				}
+			}
+		}
+	}
+	hidden_effect = {
+		set_country_flag = { flag = RD_diplo_active_PRCnl_arm_the_apla_airforce value = 1 days = 50 }
+		country_event = { id = rd_diplo_act.87 days = 50 }
+		RD_diplo_rebuild_action_list = yes
+		add_to_variable = { WLI_diplo_gui_variable = 1 }
+		add_to_variable = { RD_hub_dirty_var = 1 }
+	}
+}
+
+
+RD_diplo_exec_PRC_radiated_sun = {
+	custom_effect_tooltip = RD_diplo_hdr_mission_complete
+	effect_tooltip = {
+		add_political_power = 50
+		PRK = {
+			add_political_power = 100
+			add_stability = 0.05
+		}
+	}
+	custom_effect_tooltip = RD_diplo_hdr_mission_timeout
+	effect_tooltip = {
+		custom_effect_tooltip = PRC_radiated_sun_tt2
+		PRK = {
+			load_focus_tree = WLI_tree
+			if = {
+				limit = {
+					check_variable = {
+						PRK_executed_decisions = 2
+					}
+				}
+				remove_ideas = PRK_chaotic_atmosphere
+				create_country_leader = {
+					name = PRK_Cho_Yong_Won
+					picture = GFX_PRK_Cho_Yong_Won
+					ideology = left_nationalism
+				}
+				set_politics = {
+					ruling_party = communist
+					election_allowed = no
+					election_frequency = 60
+					last_election = "2021.7.1"
+				}
+				remove_ideas = {
+					PRK_heavy_sanctions_idea
+					PRK_Total_Control_idea
+					PRK_Kim_Jae_ryong_hog
+					PRK_Ri_Yong_ho_for
+					PRK_O_Su_yong_eco
+					PRK_Jong_Kyong_thaek_sec
+					PRK_Choe_Pu_Il_int
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = {
+						PRK_executed_decisions = 1
+					}
+				}
+				hidden_effect = {
+					remove_ideas = PRK_chaotic_atmosphere
+					add_timed_idea = {
+						idea = PRK_chaotic_atmosphere
+						days = 500
+					}
+				}
+				create_country_leader = {
+					name = PRK_Cho_Yong_Won
+					picture = GFX_PRK_Cho_Yong_Won
+					ideology = left_nationalism
+				}
+				set_politics = {
+					ruling_party = communist
+					election_allowed = no
+					election_frequency = 60
+					last_election = "2021.7.1"
+				}
+				remove_ideas = {
+					PRK_heavy_sanctions_idea
+					PRK_Total_Control_idea
+					PRK_Kim_Jae_ryong_hog
+					PRK_Ri_Yong_ho_for
+					PRK_O_Su_yong_eco
+					PRK_Jong_Kyong_thaek_sec
+					PRK_Choe_Pu_Il_int
+				}
+			}
+			else = {
+				set_cosmetic_tag = PRK_chinese_puppet_communist
+				create_country_leader = {
+					name = PRK_civ_war_juche
+					picture = GFX_portrait_PRC_army
+					ideology = left_wing_junta
+				}
+				remove_ideas = {
+					PRK_heavy_sanctions_idea
+					PRK_Total_Control_idea
+					PRK_Kim_Jae_ryong_hog
+					PRK_Ri_Yong_ho_for
+					PRK_O_Su_yong_eco
+					PRK_Jong_Kyong_thaek_sec
+					PRK_Choe_Pu_Il_int
+				}
+			}
+		}
+		if = {
+			limit = {
+				check_variable = {
+					PRK_executed_decisions = 1
+				}
+			}
+			KOR = {
+				transfer_state = 1045
+				transfer_state = 1044
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = {
+					PRK_executed_decisions = 0
+				}
+			}
+			KOR = {
+				transfer_state = 1045
+				transfer_state = 1042
+				transfer_state = 1046
+				transfer_state = 1044
+			}
+		}
+		add_to_faction = PRK
+		if = {
+			limit = {
+				has_dynamic_modifier = WLI_collective_army_modifier
+			}
+			PRK = {
+				add_dynamic_modifier = {
+					modifier = WLI_collective_army_modifier
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_dynamic_modifier = WLI_economic_cooperation_modifier
+			}
+			PRK = {
+				add_dynamic_modifier = {
+					modifier = WLI_economic_cooperation_modifier
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_dynamic_modifier = PRC_WLI_modifiers
+			}
+			PRK = {
+				add_dynamic_modifier = {
+					modifier = PRC_WLI_modifiers
+				}
+			}
+		}
+	}
+}
+
+
+RD_diplo_exec_PRC_red_ROK = {
+	custom_effect_tooltip = RD_diplo_hdr_mission_complete
+	effect_tooltip = {
+		add_days_mission_timeout = {
+			mission = PRC_GAW_war_exhaustion
+			days = 25
+		}
+	}
+	custom_effect_tooltip = RD_diplo_hdr_mission_timeout
+	effect_tooltip = {
+		division_template = {
+			name = "Militia divisions"
+			is_locked = no
+			force_allow_recruiting = yes
+			regiments = {
+				militia = {
+					x = 0
+					y = 0
+				}
+				militia = {
+					x = 0
+					y = 1
+				}
+				militia = {
+					x = 0
+					y = 2
+				}
+				militia = {
+					x = 0
+					y = 3
+				}
+				militia = {
+					x = 0
+					y = 4
+				}
+			}
+			priority = 0
+		}
+		hidden_effect = {
+			remove_mission = PRC_red_ROK
+		}
+		869 = {
+			create_unit = {
+				division = "name = \"Militia\" division_template = \"Militia divisions\"  start_experience_factor = 0.1"
+				allow_spawning_on_enemy_provs = yes
+				owner = PRC
+			}
+		}
+		1412 = {
+			create_unit = {
+				division = "name = \"Militia\" division_template = \"Militia divisions\"  start_experience_factor = 0.1"
+				allow_spawning_on_enemy_provs = yes
+				owner = PRC
+				count = 2
+			}
+		}
+		1409 = {
+			create_unit = {
+				division = "name = \"Militia\" division_template = \"Militia divisions\"  start_experience_factor = 0.1"
+				allow_spawning_on_enemy_provs = yes
+				owner = PRC
+			}
+		}
+	}
+}
+
+
+RD_diplo_exec_PTF_MEX_intervention_mission = {
+	custom_effect_tooltip = RD_diplo_hdr_mission_timeout
+	effect_tooltip = {
+		custom_effect_tooltip = PTF_MEX_intervention_mission_tt
+		set_country_flag = PTF_MEX_intervention_flag
+		PTF = {
+			activate_decision = USA_operation_green_decision
+		}
+		effect_tooltip = {
+			MEX_ZAP_fuck_off_PTF = yes
+		}
+	}
+}
+
+
+RD_diplo_exec_PTF_MEX_war_mission = {
+	custom_effect_tooltip = RD_diplo_hdr_mission_complete
+	effect_tooltip = {
+		if = {
+			limit = {
+				country_exists = PTF
+			}
+			effect_tooltip = {
+				PTF = {
+					white_peace = MEX
+					white_peace = ZAP
+					add_timed_idea = {
+						idea = JAP_shame_defeat
+						days = 365
+					}
+				}
+				if = {
+					limit = {
+						country_exists = ZAP
+					}
+					ZAP = {
+						remove_dynamic_modifier = {
+							modifier = PRC_MEX_modifier
+						}
+						load_focus_tree = WLI_tree
+					}
+					add_to_faction = ZAP
+				}
+				else = {
+					MEX = {
+						remove_dynamic_modifier = {
+							modifier = PRC_MEX_modifier
+						}
+						load_focus_tree = WLI_tree
+					}
+					add_to_faction = MEX
+				}
+			}
+		}
+		else = {
+			effect_tooltip = {
+				USB = {
+					white_peace = MEX
+					white_peace = ZAP
+					add_timed_idea = {
+						idea = JAP_shame_defeat
+						days = 365
+					}
+				}
+				if = {
+					limit = {
+						country_exists = ZAP
+					}
+					ZAP = {
+						remove_dynamic_modifier = {
+							modifier = PRC_MEX_modifier
+						}
+						load_focus_tree = WLI_tree
+					}
+					add_to_faction = ZAP
+				}
+				else = {
+					MEX = {
+						remove_dynamic_modifier = {
+							modifier = PRC_MEX_modifier
+						}
+						load_focus_tree = WLI_tree
+					}
+					add_to_faction = MEX
+				}
+			}
+		}
+	}
+	custom_effect_tooltip = RD_diplo_hdr_mission_timeout
+	effect_tooltip = {
+		if = {
+			limit = {
+				country_exists = PTF
+			}
+			effect_tooltip = {
+				PTF = {
+					white_peace = MEX
+					white_peace = ZAP
+					add_timed_idea = {
+						idea = JAP_shame_defeat
+						days = 365
+					}
+				}
+				if = {
+					limit = {
+						country_exists = ZAP
+					}
+					ZAP = {
+						remove_dynamic_modifier = {
+							modifier = PRC_MEX_modifier
+						}
+						load_focus_tree = WLI_tree
+					}
+					add_to_faction = ZAP
+				}
+				else = {
+					MEX = {
+						remove_dynamic_modifier = {
+							modifier = PRC_MEX_modifier
+						}
+						load_focus_tree = WLI_tree
+					}
+					add_to_faction = MEX
+				}
+			}
+		}
+		else = {
+			effect_tooltip = {
+				USB = {
+					white_peace = MEX
+					white_peace = ZAP
+					add_timed_idea = {
+						idea = JAP_shame_defeat
+						days = 365
+					}
+				}
+				if = {
+					limit = {
+						country_exists = ZAP
+					}
+					ZAP = {
+						remove_dynamic_modifier = {
+							modifier = PRC_MEX_modifier
+						}
+						load_focus_tree = WLI_tree
+					}
+					add_to_faction = ZAP
+				}
+				else = {
+					MEX = {
+						remove_dynamic_modifier = {
+							modifier = PRC_MEX_modifier
+						}
+						load_focus_tree = WLI_tree
+					}
+					add_to_faction = MEX
+				}
+			}
+		}
+	}
 }
 
 RD_diplo_execute_selected_action = {
 	if = {
+		limit = { check_variable = { action_v = 70 } }
+		RD_diplo_exec_PTF_MEX_war_mission = yes
+	}
+	else_if = {
+		limit = { check_variable = { action_v = 61 } }
+		RD_diplo_exec_PTF_MEX_intervention_mission = yes
+	}
+	else_if = {
+		limit = { check_variable = { action_v = 30 } }
+		RD_diplo_exec_PRC_red_ROK = yes
+	}
+	else_if = {
+		limit = { check_variable = { action_v = 23 } }
+		RD_diplo_exec_PRC_radiated_sun = yes
+	}
+	else_if = {
 		limit = { check_variable = { action_v = 1 } }
 		RD_diplo_exec_PRC_choose_a_side = yes
 	}
@@ -1726,4 +5952,3 @@ RD_diplo_clear_global_and_all = {
 	clear_america_data = yes
 	clear_europe_data = yes
 }
-
